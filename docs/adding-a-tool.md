@@ -2,7 +2,7 @@
 
 1. Create `src/app/tools/<id>/` using a unique kebab-case route ID. The Echo demo in `src/app/tools/echo/` is a working example.
 2. Export a named `ToolDefinition` from `tool.ts`. Choose a category, a Material Symbols icon name, English search keywords, a sensitivity flag, and the payload kinds the tool accepts and produces. The types live in `src/app/core/registry/tool-definition.ts`.
-3. Implement the standalone component and return its class from `loadComponent` using a dynamic `import()`. Keep any parsing in worker-safe TypeScript under `engine/`. An optional synchronous `detect` function may inspect the input prefix and return a detection with a scoped reason key. Keep the definition and detector free of imports of the component and engine.
+3. Implement the standalone component and return its class from `loadComponent` using a dynamic `import()`. Keep any parsing in worker-safe TypeScript under `engine/`. For tools with a detector, follow the paste detection rules below.
 4. Include `i18n/{en,es,fr,de,it,pt}.json` in the tool folder. Put the catalogue title in `title` and include the remaining UI and detector strings in each language. Implement `loadTranslations(lang)` with a dynamic JSON import as in Echo. Register `provideTranslocoScope('<id>')` in the tool component and use keys such as `'<id>.title'` with `TranslocoPipe`.
 5. Add one named re-export to `src/app/core/registry/tools.ts`. For example, a tool with the ID `text-count` would add the following line.
 
@@ -11,6 +11,20 @@
    ```
 
 The registry supplies both the catalogue entry and the route at `#/tools/<id>`. Open the home page to check search by title and keyword, then follow the card and reload the tool URL.
+
+## Paste detection
+
+The optional `detect` function in `tool.ts` runs eagerly on the first 64 KiB of input
+measured in UTF-8. Keep it pure, synchronous, dependency-free and under 5 ms
+at that size. Use cheap prefix or format checks with bounded work. Return
+`null` for no match, or return your tool ID, a confidence from 0 to 1, and a
+reason key scoped to your tool (for example `echo.prefix`). Add the reason
+to all six tool translation files.
+
+In the routed component's constructor, call
+`inject(PendingInputService).consume('<id>')` and pass the result to the
+normal input handler if it is defined. The service delivers the full text
+once, in memory.
 
 ## Shareable state
 

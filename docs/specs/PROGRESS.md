@@ -6,7 +6,7 @@ Last updated: 2026-12-12 by Codex
 | Phase | Status | Done / Total |
 |---|---|---|
 | P0 Scaffolding | DONE | 4/4 |
-| P1 Core platform | IN_PROGRESS | 6/10 |
+| P1 Core platform | IN_PROGRESS | 7/10 |
 | P2 Everyday tools | TODO | 0/9 |
 | P3 Runtime diagnostics | TODO | 0/6 |
 | P4 Build and configuration | TODO | 0/6 |
@@ -28,7 +28,7 @@ Last updated: 2026-12-12 by Codex
 | P1.S4 | Shared UI kit | DONE | P1.S2, P1.S3 | 52/66 |  | Host build and E2E suite passed; see host-e2e log |
 | P1.S5 | Web Worker infrastructure | DONE | P1.S1 | 62/63 |  | Host build and E2E suite passed; see host-e2e log |
 | P1.S6 | Shareable state in the URL hash | DONE | P1.S4 | 56/57 |  | Host build and E2E suite passed; see host-e2e log |
-| P1.S7 | Paste detection | TODO | P1.S4 | | | |
+| P1.S7 | Paste detection | DONE | P1.S4 | 95/95 |  | Fixed the synthetic paste payload in Firefox and retained all assertions. Targeted units (7/7), full units (61/61), full Chromium and Firefox E2E (34/34), build, lint and i18n passed. Local E2E used installed browsers and required `MOZ_DISABLE_CONTENT_SANDBOX=1` for Firefox process startup. |
 | P1.S8 | Command palette | TODO | P1.S4 | | | |
 | P1.S9 | PWA and offline mode | TODO | P1.S4 | | | |
 | P1.S10 | Privacy badge and privacy page | TODO | P1.S4 | | | |

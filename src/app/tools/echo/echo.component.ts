@@ -1,5 +1,6 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+import { PendingInputService } from '../../core/detection/pending-input.service';
 import { ToolStateService } from '../../core/state/tool-state.service';
 import { createBundledWorker } from '../../core/worker/create-bundled-worker';
 import { runEngine } from '../../core/worker/run-engine';
@@ -96,6 +97,7 @@ export class Echo {
   private active?: AbortController;
 
   constructor() {
+    const pendingInput = inject(PendingInputService).consume('echo');
     inject(ToolStateService).register({
       getState: () => ({ text: this.text(), useEditor: this.useEditor() }),
       setState: (state) => {
@@ -117,6 +119,7 @@ export class Echo {
       this.cancel();
       this.client.terminate();
     });
+    if (pendingInput !== undefined) void this.process(pendingInput);
   }
 
   protected cancel(): void {

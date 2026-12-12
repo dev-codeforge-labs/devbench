@@ -10,6 +10,10 @@
       "data": "Daten"
     }
   },
+  "paste": {
+    "label": "Text einfügen, um ein Werkzeug zu finden",
+    "noSuggestions": "Kein Werkzeug hat diesen Text erkannt."
+  },
   "notFound": "Seite nicht gefunden",
   "shell": {
     "skip": "Zum Hauptinhalt springen",

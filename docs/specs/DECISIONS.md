@@ -169,3 +169,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Use one Playwright worker on Windows to limit concurrent browser resource use. Keep both projects, their assertions, and their existing timeouts. Other platforms keep Playwright's default worker count.
 - **Alternatives:** Increasing test timeouts leaves the concurrent browser load in place.
 - **Affects:** P1.S6 host verification.
+
+### #28 — Paste detection preview and timing
+- **Date:** 2026-12-12 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Measure the 64 KB detector preview as 65,536 UTF-8 bytes and stop at a complete character. Deliver the original text to the selected tool.
+- **Decision:** Bound detector input and warn in development after a call exceeds 5 ms. The synchronous contract gives the service no way to preempt a call. Keep valid matches independent of the runtime measurement.
+- **Affects:** P1.S7.

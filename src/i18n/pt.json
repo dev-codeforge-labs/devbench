@@ -10,6 +10,10 @@
       "data": "Dados"
     }
   },
+  "paste": {
+    "label": "Cole texto para encontrar uma ferramenta",
+    "noSuggestions": "Nenhuma ferramenta reconheceu este texto."
+  },
   "notFound": "Página não encontrada",
   "shell": {
     "skip": "Saltar para o conteúdo principal",
