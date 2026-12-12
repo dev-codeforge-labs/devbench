@@ -1,0 +1,57 @@
+<label class="filter">
+  {{ 'ui.filterRows' | transloco }}
+  <input type="search" #filterInput [value]="query()" (input)="filter(filterInput.value)" />
+</label>
+
+@if (virtual()) {
+  <cdk-virtual-scroll-viewport
+    [itemSize]="rowHeight"
+    role="region"
+    [attr.aria-label]="label()"
+    tabindex="0"
+  >
+    <ng-container [ngTemplateOutlet]="table" ngTemplateOutletInjector="outlet" />
+  </cdk-virtual-scroll-viewport>
+} @else {
+  <ng-container [ngTemplateOutlet]="table" />
+}
+
+@if (visibleRows().length === 0) {
+  <p role="status">{{ 'ui.noRows' | transloco }}</p>
+}
+
+<ng-template #table>
+  <table
+    cdk-table
+    [dataSource]="visibleRows()"
+    [fixedLayout]="virtual()"
+    [attr.aria-label]="label()"
+    [attr.aria-rowcount]="virtual() ? visibleRows().length + 1 : null"
+  >
+    @for (column of columns(); track column.id) {
+      <ng-container [cdkColumnDef]="column.id">
+        <th
+          cdk-header-cell
+          *cdkHeaderCellDef
+          scope="col"
+          [attr.aria-sort]="sort()?.id === column.id ? sort()?.direction : null"
+        >
+          <button type="button" (click)="sortBy(column.id)">
+            {{ column.label }}
+            @if (sort()?.id === column.id) {
+              <span aria-hidden="true">{{ sort()?.direction === 'ascending' ? '▲' : '▼' }}</span>
+            }
+          </button>
+        </th>
+        <td cdk-cell *cdkCellDef="let row">{{ column.value(row) }}</td>
+      </ng-container>
+    }
+    <tr cdk-header-row *cdkHeaderRowDef="columnIds(); sticky: virtual()" aria-rowindex="1"></tr>
+    <tr
+      cdk-row
+      *cdkRowDef="let row; columns: columnIds(); let index = index"
+      [attr.aria-rowindex]="virtual() ? index + 2 : null"
+      [style.height.px]="virtual() ? rowHeight : null"
+    ></tr>
+  </table>
+</ng-template>

@@ -144,3 +144,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Install the already approved MIT-licensed `@jsverse/transloco` 8.4.1. Pin the configuration reader used by its CLI utilities to MIT-licensed `cosmiconfig` 7.1.0, whose `yaml` dependency is ISC. It exposes the synchronous configuration lookup the utilities use. The default configuration reader pulls in `argparse` under Python-2.0, outside the allow-list. These configuration utilities are absent from the browser bundle.
 - **Verification:** Use npm's long listing in the licence audit so it resolves nested packages at their installed paths. The allow-list and rejection rules continue to apply to every production dependency.
 - **Affects:** P1.S2.
+
+### #24 — Shared editor, file size and bundle budgets
+- **Date:** 2026-12-12 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Use the MIT-licensed CodeMirror view, state, commands, language, Java, JSON, SQL, XML, YAML, legacy modes and One Dark theme packages. Load them through the shared editor's dynamic import. Echo exposes the editor through an optional toggle to preserve the demo's existing textarea workflow and exercise the editor on a production tool route.
+- **Decision:** Interpret the 200 MB per-file limit as 200,000,000 bytes. Use the same threshold for the picker and drop area.
+- **Decision:** Angular's initial budget measures raw bytes. Set its error threshold to 350 kB and independently enforce the 350 kB gzip initial JavaScript limit on production build output in the bundle test.
+- **Affects:** P1.S4.

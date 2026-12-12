@@ -25,5 +25,27 @@
   "settings": {
     "history": "Cronologia",
     "historyPlaceholder": "Le impostazioni della cronologia verranno mostrate qui."
+  },
+  "ui": {
+    "editorUnavailable": "Impossibile caricare l’editor di codice. L’area di testo è ancora disponibile.",
+    "chooseFile": "Scegli un file",
+    "dropFile": "Oppure trascina qui un file",
+    "fileTooLarge": "Il file supera il limite di 200 MB.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "copyFailed": "Impossibile copiare negli appunti.",
+    "download": "Scarica",
+    "options": "Opzioni",
+    "filterRows": "Filtra le righe",
+    "noRows": "Nessuna riga corrispondente",
+    "chartData": "Mostra i dati del grafico",
+    "chartLabel": "Etichetta",
+    "chartValue": "Valore",
+    "useCodeEditor": "Usa l’editor di codice",
+    "severity": {
+      "info": "Informazione",
+      "warn": "Avviso",
+      "error": "Errore"
+    }
   }
 }

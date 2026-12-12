@@ -16,7 +16,10 @@ export class ThemeService {
   private readonly browser = this.document.defaultView;
   private readonly preference = this.browser?.matchMedia?.('(prefers-color-scheme: dark)');
   private readonly selected = signal<ThemeMode>('system');
+  private readonly darkMode = signal(false);
+
   readonly mode = this.selected.asReadonly();
+  readonly dark = this.darkMode.asReadonly();
 
   constructor() {
     try {
@@ -51,6 +54,7 @@ export class ThemeService {
   private readonly apply = (): void => {
     const mode = this.selected();
     const dark = mode === 'dark' || (mode === 'system' && this.preference?.matches === true);
+    this.darkMode.set(dark);
     this.document.documentElement.classList.toggle('dark', dark);
   };
 }

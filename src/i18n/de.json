@@ -25,5 +25,27 @@
   "settings": {
     "history": "Verlauf",
     "historyPlaceholder": "Die Verlaufseinstellungen werden hier angezeigt."
+  },
+  "ui": {
+    "editorUnavailable": "Der Code-Editor konnte nicht geladen werden. Das Textfeld ist weiterhin verfügbar.",
+    "chooseFile": "Datei auswählen",
+    "dropFile": "Oder eine Datei hier ablegen",
+    "fileTooLarge": "Die Datei überschreitet das Limit von 200 MB.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen.",
+    "download": "Herunterladen",
+    "options": "Optionen",
+    "filterRows": "Zeilen filtern",
+    "noRows": "Keine passenden Zeilen",
+    "chartData": "Diagrammdaten anzeigen",
+    "chartLabel": "Beschriftung",
+    "chartValue": "Wert",
+    "useCodeEditor": "Code-Editor verwenden",
+    "severity": {
+      "info": "Information",
+      "warn": "Warnung",
+      "error": "Fehler"
+    }
   }
 }

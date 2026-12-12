@@ -25,5 +25,27 @@
   "settings": {
     "history": "History",
     "historyPlaceholder": "History settings will appear here."
+  },
+  "ui": {
+    "editorUnavailable": "The code editor could not load. The text area is still available.",
+    "chooseFile": "Choose a file",
+    "dropFile": "Or drop a file here",
+    "fileTooLarge": "The file exceeds the 200 MB limit.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy to the clipboard.",
+    "download": "Download",
+    "options": "Options",
+    "filterRows": "Filter rows",
+    "noRows": "No matching rows",
+    "chartData": "View chart data",
+    "chartLabel": "Label",
+    "chartValue": "Value",
+    "useCodeEditor": "Use code editor",
+    "severity": {
+      "info": "Info",
+      "warn": "Warning",
+      "error": "Error"
+    }
   }
 }

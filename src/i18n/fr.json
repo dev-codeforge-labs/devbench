@@ -25,5 +25,27 @@
   "settings": {
     "history": "Historique",
     "historyPlaceholder": "Les paramètres de l’historique s’afficheront ici."
+  },
+  "ui": {
+    "editorUnavailable": "L’éditeur de code n’a pas pu se charger. La zone de texte reste disponible.",
+    "chooseFile": "Choisir un fichier",
+    "dropFile": "Ou déposer un fichier ici",
+    "fileTooLarge": "Le fichier dépasse la limite de 200 Mo.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Impossible de copier dans le presse-papiers.",
+    "download": "Télécharger",
+    "options": "Options",
+    "filterRows": "Filtrer les lignes",
+    "noRows": "Aucune ligne correspondante",
+    "chartData": "Afficher les données du graphique",
+    "chartLabel": "Libellé",
+    "chartValue": "Valeur",
+    "useCodeEditor": "Utiliser l’éditeur de code",
+    "severity": {
+      "info": "Information",
+      "warn": "Avertissement",
+      "error": "Erreur"
+    }
   }
 }
