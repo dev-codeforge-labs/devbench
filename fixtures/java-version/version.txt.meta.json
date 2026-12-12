@@ -1,0 +1,7 @@
+{
+    "command":  "java -version",
+    "tool":  "java",
+    "toolVersion":  "21.0.10",
+    "producedAt":  "2026-12-12T16:51:54.0127220Z",
+    "synthetic":  false
+}
