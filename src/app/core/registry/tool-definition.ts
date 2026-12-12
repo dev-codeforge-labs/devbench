@@ -1,8 +1,10 @@
 import type { Type } from '@angular/core';
+import type { Lang } from '../i18n/detect-language';
+
+export type { Lang } from '../i18n/detect-language';
 
 export const categories = ['everyday', 'java', 'security', 'data'] as const;
 export type ToolCategory = (typeof categories)[number];
-export type Lang = 'en' | 'es' | 'fr' | 'de' | 'it' | 'pt';
 
 export const payloadKinds = [
   'text',

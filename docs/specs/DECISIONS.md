@@ -138,3 +138,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Context:** `gpt-6.3-astra` is rejected with "not supported when using Codex with a ChatGPT account", although the local model cache lists it.
 - **Decision:** T1 for Codex is `gpt-6.2-astra`. A probe with this account accepted `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.2-sol` and `gpt-6-luna`. P0.S2 is reopened: its three attempts never started working.
 - **Affects:** every T1 subtask when run with Codex.
+
+### #23 — Transloco dependency and licence audit
+- **Date:** 2026-12-12 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Install the already approved MIT-licensed `@jsverse/transloco` 8.4.1. Pin the configuration reader used by its CLI utilities to MIT-licensed `cosmiconfig` 7.1.0, whose `yaml` dependency is ISC. It exposes the synchronous configuration lookup the utilities use. The default configuration reader pulls in `argparse` under Python-2.0, outside the allow-list. These configuration utilities are absent from the browser bundle.
+- **Verification:** Use npm's long listing in the licence audit so it resolves nested packages at their installed paths. The allow-list and rejection rules continue to apply to every production dependency.
+- **Affects:** P1.S2.

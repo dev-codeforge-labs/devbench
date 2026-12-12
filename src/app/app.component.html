@@ -1,4 +1,20 @@
 <main>
-  <h1><a href="#/">DevBench</a></h1>
+  <header>
+    <h1><a href="#/">DevBench</a></h1>
+    <div>
+      <label for="app-language">{{ 'language' | transloco }}</label>
+      <select id="app-language" #selector (change)="locale.setLanguage(selector.value)">
+        @for (option of languages; track option[0]) {
+          <option
+            [value]="option[0]"
+            [attr.lang]="option[0]"
+            [selected]="locale.language() === option[0]"
+          >
+            {{ option[1] }}
+          </option>
+        }
+      </select>
+    </div>
+  </header>
   <router-outlet />
 </main>

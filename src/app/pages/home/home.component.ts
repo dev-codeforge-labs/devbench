@@ -1,17 +1,19 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import labels from '../../../i18n/en.json';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { firstValueFrom } from 'rxjs';
+import { LocaleService } from '../../core/i18n/locale.service';
 import { ToolRegistry } from '../../core/registry/tool-registry.service';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, TranslocoPipe],
   template: `
-    <label for="catalogue-search">{{ labels.search }}</label>
+    <label for="catalogue-search">{{ 'catalogue.search' | transloco }}</label>
     <input id="catalogue-search" type="search" #search (input)="query.set(search.value)" />
     @for (group of groups(); track group.category) {
       <section>
-        <h2>{{ labels.categories[group.category] }}</h2>
+        <h2>{{ 'catalogue.categories.' + group.category | transloco }}</h2>
         <ul>
           @for (tool of group.tools; track tool.id) {
             <li>
@@ -22,7 +24,7 @@ import { ToolRegistry } from '../../core/registry/tool-registry.service';
       </section>
     } @empty {
       @if (!titles.isLoading()) {
-        <p role="status">{{ labels.noMatches }}</p>
+        <p role="status">{{ 'catalogue.noMatches' | transloco }}</p>
       }
     }
   `,
@@ -54,16 +56,20 @@ import { ToolRegistry } from '../../core/registry/tool-registry.service';
 })
 export class Home {
   private readonly registry = inject(ToolRegistry);
-  protected readonly labels = labels.catalogue;
+  private readonly transloco = inject(TranslocoService);
+  private readonly locale = inject(LocaleService);
   protected readonly query = signal('');
   protected readonly titles = resource({
     defaultValue: new Map<string, string>(),
-    loader: async () =>
+    params: () => this.locale.language(),
+    loader: async ({ params: language }) =>
       new Map(
         await Promise.all(
           this.registry.tools.map(async (tool) => {
-            const { title } = await tool.loadTranslations('en');
-            return [tool.id, typeof title === 'string' ? title : tool.id] as const;
+            const title = await firstValueFrom(
+              this.transloco.selectTranslate<string>('title', {}, `${tool.id}/${language}`),
+            );
+            return [tool.id, title] as const;
           }),
         ),
       ),

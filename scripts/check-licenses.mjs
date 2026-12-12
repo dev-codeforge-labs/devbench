@@ -25,7 +25,7 @@ function collect(tree, result=[]) {
 export function checkProductionLicenses(tree) { return collect(tree).filter(({license}) => !isAllowed(license)); }
 function main() {
   let tree;
-  try { tree=JSON.parse((platform() === 'win32' ? execSync('npm.cmd ls --omit=dev --all --json',{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}) : execFileSync('npm',['ls','--omit=dev','--all','--json'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}))); }
+  try { tree=JSON.parse((platform() === 'win32' ? execSync('npm.cmd ls --omit=dev --all --long --json',{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}) : execFileSync('npm',['ls','--omit=dev','--all','--long','--json'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}))); }
   catch(error) { if (!error.stdout) { console.error(`Unable to inspect production dependencies: ${error.message}`); process.exitCode=1; return; } tree=JSON.parse(error.stdout.toString()); }
   const rejected=checkProductionLicenses(tree);
   if (rejected.length) { console.error('Disallowed or unknown production dependency licences:'); for (const x of rejected) console.error(`  ${x.name}@${x.version}: ${x.license ?? 'unknown'}`); process.exitCode=1; }

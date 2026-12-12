@@ -1,4 +1,5 @@
 {
+  "language": "Langue",
   "catalogue": {
     "search": "Rechercher des outils",
     "noMatches": "Aucun outil correspondant",

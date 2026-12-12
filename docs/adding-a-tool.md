@@ -3,7 +3,7 @@
 1. Create `src/app/tools/<id>/` using a unique kebab-case route ID. The Echo demo in `src/app/tools/echo/` is a working example.
 2. Export a named `ToolDefinition` from `tool.ts`. Choose a category, a Material Symbols icon name, English search keywords, a sensitivity flag, and the payload kinds the tool accepts and produces. The types live in `src/app/core/registry/tool-definition.ts`.
 3. Implement the standalone component and return its class from `loadComponent` using a dynamic `import()`. Keep any parsing in worker-safe TypeScript under `engine/`. An optional synchronous `detect` function may inspect the input prefix and return a detection with a scoped reason key. Keep the definition and detector free of imports of the component and engine.
-4. Include `i18n/{en,es,fr,de,it,pt}.json` in the tool folder. Put the catalogue title in `title` and include the remaining UI and detector strings in each language. Implement `loadTranslations(lang)` with a dynamic JSON import as in Echo.
+4. Include `i18n/{en,es,fr,de,it,pt}.json` in the tool folder. Put the catalogue title in `title` and include the remaining UI and detector strings in each language. Implement `loadTranslations(lang)` with a dynamic JSON import as in Echo. Register `provideTranslocoScope('<id>')` in the tool component and use keys such as `'<id>.title'` with `TranslocoPipe`.
 5. Add one named re-export to `src/app/core/registry/tools.ts`. For example, a tool with the ID `text-count` would add the following line.
 
    ```ts

@@ -1,13 +1,15 @@
 import { Component, signal } from '@angular/core';
-import labels from './i18n/en.json';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-echo',
+  imports: [TranslocoPipe],
+  providers: [provideTranslocoScope('echo')],
   template: `
-    <h2>{{ labels.title }}</h2>
-    <label for="echo-input">{{ labels.input }}</label>
+    <h2>{{ 'echo.title' | transloco }}</h2>
+    <label for="echo-input">{{ 'echo.input' | transloco }}</label>
     <textarea id="echo-input" #input (input)="text.set(input.value)"></textarea>
-    <h3 id="echo-output">{{ labels.output }}</h3>
+    <h3 id="echo-output">{{ 'echo.output' | transloco }}</h3>
     <output for="echo-input" aria-labelledby="echo-output">{{ text() }}</output>
   `,
   styles: `
@@ -28,6 +30,5 @@ import labels from './i18n/en.json';
   `,
 })
 export class Echo {
-  protected readonly labels = labels;
   protected readonly text = signal('');
 }

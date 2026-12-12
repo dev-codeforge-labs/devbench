@@ -1,3 +1,4 @@
+import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -6,8 +7,9 @@ import { appConfig } from './app.config';
 import { NotFound } from './pages/not-found/not-found.component';
 
 describe('app routes', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     TestBed.configureTestingModule({ providers: appConfig.providers });
+    await TestBed.inject(ApplicationInitStatus).donePromise;
   });
 
   it('unknown tool id routes to not-found', async () => {

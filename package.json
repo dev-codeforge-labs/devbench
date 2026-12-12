@@ -10,7 +10,7 @@
                     "test:ci":  "ng test --watch=false",
                     "test:coverage":  "ng test --watch=false --coverage",
                     "lint":  "ng lint",
-                    "check:i18n":  "node -e \"console.log(\u0027not implemented yet\u0027)\"",
+                    "check:i18n":  "node scripts/check-i18n.mjs",
                     "check:licenses":  "node scripts/check-licenses.mjs",
                     "pree2e":  "playwright install chromium firefox",
                     "e2e":  "playwright test"
@@ -26,6 +26,7 @@
                          "@angular/material":  "~22.3.0",
                          "@angular/platform-browser":  "~22.3.0",
                          "@angular/router":  "~22.3.0",
+                         "@jsverse/transloco":  "~8.4.1",
                          "rxjs":  "~7.8.0",
                          "tslib":  "^2.3.0"
                      },
@@ -47,6 +48,11 @@
                             "typescript-eslint":  "^8.72.2",
                             "vitest":  "^5.0.0"
                         },
+    "overrides":  {
+        "@jsverse/transloco-utils": {
+            "cosmiconfig": "7.1.0"
+        }
+    },
     "engines":  {
                     "node":  "\u003e=24"
                 }
