@@ -1,0 +1,52 @@
+{
+  "plan": "docs/specs/PLAN.md",
+  "progress": "docs/specs/PROGRESS.md",
+  "stop_file": "docs/specs/STOP.md",
+  "log_dir": ".orchestrator/logs",
+  "unit_test_command": "npm run test:ci",
+  "phase_test_command": [
+    "npm run lint",
+    "npm run check:i18n",
+    "npm run build",
+    "npm run e2e"
+  ],
+  "final_test_command": [
+    "npm run lint",
+    "npm run check:i18n",
+    "npm run check:licenses",
+    "npm run build",
+    "npm run e2e"
+  ],
+  "max_attempts": 3,
+  "timeout_minutes": 90,
+  "test_timeout_minutes": 40,
+  "default_provider": "claude",
+  "git": {
+    "commit": true,
+    "init_if_missing": true,
+    "commit_blocked": true,
+    "co_authored_by": null
+  },
+  "providers": {
+    "claude": {
+      "command": [
+        "claude", "-p",
+        "--model", "{model}",
+        "{effort_args}",
+        "--permission-mode", "acceptEdits",
+        "--allowedTools", "Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch"
+      ]
+    },
+    "codex": {
+      "command": [
+        "codex", "exec",
+        "--skip-git-repo-check",
+        "--model", "{model}",
+        "{effort_args}",
+        "--sandbox", "workspace-write",
+        "-c", "sandbox_workspace_write.network_access=true",
+        "-"
+      ]
+    }
+  }
+}

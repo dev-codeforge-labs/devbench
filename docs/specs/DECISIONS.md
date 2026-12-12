@@ -1,0 +1,134 @@
+# Decisions
+
+Append-only. Each entry records the date, context, decision, the alternatives considered, who decided and the affected subtasks. Agents append new entries during execution (who: `agent (<provider>/<model>)`).
+
+---
+
+### #1 — Framework: Angular 22
+- **Date:** 2026-12-12 · **Who:** user (discovery)
+- **Context:** A static SPA with more than 30 tools, each loaded on demand.
+- **Decision:** Angular 22.3 (latest stable on npm on 2026-12-12), standalone components, zoneless change detection, signals, and lazy routes per tool.
+- **Alternatives:** Vite with no framework (lightest, but routing, state and components by hand), React (not the user's stack).
+- **Affects:** all.
+
+### #2 — Hash routing
+- **Date:** 2026-12-12 · **Who:** user
+- **Context:** GitHub Pages does not rewrite paths, so a deep link to `/tools/jwt` would return 404.
+- **Decision:** `withHashLocation()`: URLs look like `#/tools/<id>?s=...`. The shared state goes inside the hash query and never reaches the server.
+- **Alternatives:** path routing with a `404.html` copy (real 404 status codes, more fragile).
+- **Affects:** P1.S1, P1.S6.
+
+### #3 — Scope filter: no visual designers, matrices or cost estimators
+- **Date:** 2026-12-12 · **Who:** user, on the agent's recommendation
+- **Context:** Ideas evaluated in discovery.
+- **Decision:** Leave out Docker/Kubernetes/Terraform designers, agent-workflow designers, cloud cost estimators and hand-maintained compatibility matrices. Reference data that is shipped must be generated from authoritative sources by a script (for example #14).
+- **Why:** low value compared with text plus validation, and data that goes stale quickly.
+
+### #4 — i18n: six languages with Transloco and bundled translations
+- **Date:** 2026-12-12 · **Who:** user
+- **Decision:** English, Spanish, French, German, Italian and Portuguese. Transloco with translations loaded through `import()` (bundled chunks), never `fetch`, to keep `connect-src 'none'`. The language comes from `navigator.languages` (first primary-subtag match), falling back to English; manual selector persisted in `localStorage`. A unit test fails on any missing or extra key.
+- **Alternatives:** Angular's native i18n (one build per locale; changing language reloads the page and loses state).
+- **Affects:** P1.S2 and every tool subtask.
+
+### #5 — Translations written by the executing agent
+- **Date:** 2026-12-12 · **Who:** user
+- **Decision:** Each subtask delivers its UI strings in all six languages. Technical tokens (flag names, headers, class names, CLI options) stay untranslated.
+- **Affects:** every subtask with UI.
+
+### #6 — Content Security Policy via `<meta>`
+- **Date:** 2026-12-12 · **Who:** agent recommendation, user confirmed
+- **Context:** GitHub Pages does not allow custom response headers.
+- **Decision:** CSP in a `<meta http-equiv>` tag as in NFR-1. `frame-ancestors` and `report-uri` cannot be set from `<meta>`, and that is accepted. The service worker's own fetches are not governed by the page's `connect-src`. Angular's critical-CSS inlining (`optimization.styles.inlineCritical`) is **disabled**: under a strict CSP it injects an `onload` handler that is blocked, which leaves the SPA with no styles (this happened in a previous project of the user's). P0.S2 checks this in a real browser.
+- **Affects:** P0.S2, P1.S9, P1.S10.
+
+### #7 — `style-src 'unsafe-inline'`
+- **Date:** 2026-12-12 · **Who:** agent (assumption, confirmed as part of the summary)
+- **Context:** Angular component styles, Angular Material and CodeMirror inject `<style>` elements. A nonce has no value on a static site, where it would be a constant.
+- **Decision:** Allow `'unsafe-inline'` for styles only. Scripts stay strict (`'self'` plus Trusted Types).
+- **Risk:** CSS injection, mitigated by never rendering user input as HTML (NFR-2).
+
+### #8 — Trusted Types
+- **Date:** 2026-12-12 · **Who:** agent (assumption)
+- **Decision:** Enforce `require-trusted-types-for 'script'` with the policies `angular`, `angular#bundler` and `devbench-worker`. If a third-party library (CodeMirror, Material) violates it, P0.S2 or P1.S4 must first try to fix it with a named policy. Removing enforcement is a **stop condition**: it needs the user's approval.
+
+### #9 — UI library: Angular Material and CDK
+- **Date:** 2026-12-12 · **Who:** user
+- **Decision:** Angular Material 22 (Material 3 theming, light and dark) and CDK (overlay, a11y, virtual scroll, tree). Icons from a self-hosted Material Symbols font subset. No external fonts.
+
+### #10 — Code editor: CodeMirror 6
+- **Date:** 2026-12-12 · **Who:** agent (assumption, confirmed in the summary)
+- **Decision:** CodeMirror 6, lazy-loaded and shared across tools. Monaco is rejected for its size and because its workers and AMD loading conflict with the CSP.
+
+### #11 — Minimal, permissively licensed dependencies
+- **Date:** 2026-12-12 · **Who:** agent (assumption, confirmed)
+- **Decision:** Third-party runtime dependencies are limited to: `@codemirror/*`, `js-yaml`, `diff`, `pkijs`, `asn1js`, `fflate`, `sql-formatter`, plus Angular, Material and Transloco. MD5 and CRC32 are written in pure TypeScript, because WASM would need `'wasm-unsafe-eval'`. Parsers for cron, CIDR, thread dumps, GC logs, class files, dependency trees, `curl` and `.properties` are written in-house. A new runtime dependency needs an entry here; its licence must be MIT, Apache-2.0, BSD, ISC or 0BSD, and `npm run check:licenses` enforces it.
+
+### #12 — Agents never run git commands that change the repository (partly superseded by #20)
+- **Date:** 2026-12-12 · **Who:** user
+- **Context:** The user always handles git manually. The orchestrator's default behaviour of one commit per subtask is overridden.
+- **Decision:** Agents never run `git add/commit/stash/reset/checkout/push` or anything else that changes git state. Progress is tracked in `PROGRESS.md` (the `Commit` column stays empty). `tools/orchestrate.py` was edited so that its prompts forbid commits, and it warns if `HEAD` moves.
+
+### #13 — Real fixtures only
+- **Date:** 2026-12-12 · **Who:** agent recommendation (the user's standing rule)
+- **Decision:** Parsers are tested on complete, real tool output (SPEC §6). A test double must never omit something the real tool always emits.
+
+### #14 — Spring Boot deprecation data generated from official metadata
+- **Date:** 2026-12-12 · **Who:** agent (assumption)
+- **Decision:** `scripts/generate-spring-metadata.mjs` downloads (at development time, by the agent, with network access) the `spring-boot`, `spring-boot-autoconfigure` and `spring-boot-actuator-autoconfigure` jars for the 2.7.x, 3.x and latest 4.x lines from Maven Central. It extracts `META-INF/spring-configuration-metadata.json` (and the `additional-` files) and writes `src/assets/data/spring-properties.json` (deprecations, replacements and levels). Runtime never touches the network.
+- **Affects:** P4.S5.
+
+### #15 — Oracle execution plan fixtures are synthetic
+- **Date:** 2026-12-12 · **Who:** agent (assumption)
+- **Decision:** An Oracle database in Docker (several GB, licence click-through) is impractical. Oracle `DBMS_XPLAN` fixtures are hand-written following the documented format exactly and marked `"synthetic": true`. PostgreSQL plans are real (`postgres:17` in Docker).
+
+### #16 — JDK 8 fixtures via Docker
+- **Date:** 2026-12-12 · **Who:** agent (assumption)
+- **Context:** The user maintains legacy Java applications, so JDK 8 legacy GC logs and thread dumps matter. Only JDK 21 is installed locally.
+- **Decision:** The generators run `eclipse-temurin:8-jdk` (and `:11`, `:17`, `:25` where useful) in Docker. If Docker is not available when needed, that is a **stop condition**.
+
+### #17 — Model matrix
+- **Date:** 2026-12-12 · **Who:** agent; the user prefers Opus over Fable for Claude
+- **Decision:** T1 = `claude-opus-5-5` / `gpt-6.3-astra` / `gemini-3.1-pro-preview`; T2 = `claude-sonnet-5-5` / `gpt-6.2-sol` / `gemini-3.8-flash`; T3 = `claude-haiku-5-5` / `gpt-6-luna` / `gemini-3.5-flash`. Codex IDs were read from the local `~/.codex/models_cache.json` (Codex CLI 0.172.0), and Gemini IDs from the installed Gemini CLI 0.71.1 model constants.
+
+### #18 — Licence of the project: MIT
+- **Date:** 2026-12-12 · **Who:** agent (assumption; the user can change it before publishing)
+- **Affects:** P8.S3.
+
+### #19 — Mobile is secondary
+- **Date:** 2026-12-12 · **Who:** agent (assumption)
+- **Decision:** Responsive down to 768 px (tablet). Smaller screens remain usable but are not optimised.
+
+### #20 — The orchestrator commits verified work (supersedes the "user commits manually" part of #12)
+- **Date:** 2026-12-12 · **Who:** user
+- **Context:** Agent sandboxes (for example Codex `workspace-write`) can forbid writing to `.git`, and the user wants a checkpoint per subtask.
+- **Decision:** `tools/orchestrate.py` creates the commits itself, outside the agent sandbox, **by default**. Agents still never run git commands that change the repository (#12 stays for agents). Behaviour:
+  - one commit per subtask after the orchestrator has verified it (`DONE` plus the full unit suite green): `feat(P1.S2): <title>` (`chore` for phase P0), with `Requirements:` and `Agent:` lines in the body;
+  - `fix(P1): make phase tests pass` when a phase-level fix succeeds;
+  - `wip(P1.S2): <title> (BLOCKED, partial work)` for a BLOCKED subtask, so the tree stays clean (`git.commit_blocked`);
+  - if the root is not in a repository, it runs `git init` and makes an initial commit (`git.init_if_missing`);
+  - it refuses to start if the working tree is dirty (unless `--allow-dirty`), requires `user.name` and `user.email`, never skips hooks, and never pushes, amends or resets. A failing commit or hook writes `STOP.md` and halts;
+  - the run-log directory is never committed;
+  - **`Co-Authored-By` is off by default.** Enable it with `--co-authored-by "Name <email>"` or `git.co_authored_by` in `orchestrator.json`;
+  - disable all commits with `--no-commit` or `"git": {"commit": false}`.
+- **Consequence:** the `Commit` column of `PROGRESS.md` is not filled in (the hash would dirty the tree after the commit); use `git log`. In manual mode (no orchestrator) nothing commits automatically.
+- **Affects:** every subtask; `AGENTS.md`, `orchestrator.json`.
+
+### #20 — Angular workspace runtime support packages
+- **Date:** 2026-12-12 · **Who:** agent (OpenAI/GPT-6)
+- **Context:** The Angular CLI scaffold declares RxJS and tslib, which Angular uses at runtime.
+- **Decision:** Keep the generated direct dependencies on RxJS (Apache-2.0) and tslib (0BSD) under DECISIONS #11. No additional application libraries are introduced by this assumption.
+- **Alternatives:** Relying on packages installed indirectly by Angular would hide these runtime requirements from the workspace manifest.
+- **Affects:** P0.S1.
+
+### #21 — P0.S1 repository protection criterion
+- **Date:** 2026-12-12 · **Who:** agent (OpenAI/GPT-6)
+- **Context:** PLAN P0.S1 says "No git command run", while AGENTS.md expressly permits read-only commands and DECISIONS #12 prohibits changes to Git state. An initial read-only status check returned that the workspace was not a Git repository.
+- **Decision:** Apply the repository protection policy in AGENTS.md and DECISIONS #12. The initial check changed no Git state, and Angular generation used --skip-git.
+- **Alternatives:** The literal P0.S1 wording would treat an unsuccessful read-only status check as an acceptance failure despite the explicit permission.
+- **Affects:** P0.S1.
+
+### #21 — Orchestrator synchronised with the current agentic-app-spec skill
+- **Date:** 2026-12-12 · **Who:** user
+- **Context:** `tools/` held an older orchestrator that passed prompts as arguments, which Windows `.cmd` launchers truncate.
+- **Decision:** `tools/` now holds the skill's `orchestrate.py`, `test_orchestrate.py` and `usage_orchestrate.md`. It sends prompts on stdin, supports provider fallback on usage limits, `VERIFY_E2E`, test-integrity checks and protected files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `orchestrator.json`, `tools/`; `DECISIONS.md` append-only). Cross-provider review stays off. Orchestrator commits behave as in #20.
+- **Affects:** all subtasks.

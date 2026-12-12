@@ -1,0 +1,78 @@
+# Progress
+
+Last updated: 2026-12-12 by Codex
+
+## Phases
+| Phase | Status | Done / Total |
+|---|---|---|
+| P0 Scaffolding | IN_PROGRESS | 1/4 |
+| P1 Core platform | TODO | 0/10 |
+| P2 Everyday tools | TODO | 0/9 |
+| P3 Runtime diagnostics | TODO | 0/6 |
+| P4 Build and configuration | TODO | 0/6 |
+| P5 JVM internals | TODO | 0/6 |
+| P6 Security and operations | TODO | 0/5 |
+| P7 Data and workflow | TODO | 0/5 |
+| P8 Release | TODO | 0/3 |
+
+## Subtasks
+| ID | Title | Status | Depends on | Tests (pass/total) | Commit | Notes |
+|---|---|---|---|---|---|---|
+| P0.S1 | Angular workspace and unit-test harness | DONE | — | 3/3 | | Lint and coverage enforcement verified. |
+| P0.S2 | Strict CSP, Trusted Types and E2E harness | TODO | P0.S1 | | | |
+| P0.S3 | CI, Pages deployment and licence check | TODO | P0.S1 | | | |
+| P0.S4 | Fixture toolkit | TODO | P0.S1 | | | |
+| P1.S1 | Tool registry, routing and catalogue | TODO | P0.S1, P0.S2 | | | |
+| P1.S2 | Internationalisation (six languages) | TODO | P1.S1 | | | |
+| P1.S3 | Application shell and themes | TODO | P1.S1 | | | |
+| P1.S4 | Shared UI kit | TODO | P1.S2, P1.S3 | | | |
+| P1.S5 | Web Worker infrastructure | TODO | P1.S1 | | | |
+| P1.S6 | Shareable state in the URL hash | TODO | P1.S4 | | | |
+| P1.S7 | Paste detection | TODO | P1.S4 | | | |
+| P1.S8 | Command palette | TODO | P1.S4 | | | |
+| P1.S9 | PWA and offline mode | TODO | P1.S4 | | | |
+| P1.S10 | Privacy badge and privacy page | TODO | P1.S4 | | | |
+| P2.S1 | Universal decoder (reference tool) | TODO | P1.S5, P1.S6, P1.S7, P1.S8, P1.S9, P1.S10 | | | |
+| P2.S2 | JWT inspector | TODO | P2.S1 | | | |
+| P2.S3 | JSON and YAML workbench | TODO | P2.S1 | | | |
+| P2.S4 | Hashes and checksums | TODO | P2.S1 | | | |
+| P2.S5 | UUID and ULID | TODO | P2.S1 | | | |
+| P2.S6 | Time and durations | TODO | P2.S1 | | | |
+| P2.S7 | Cron (Unix, Quartz, Spring) | TODO | P2.S6 | | | |
+| P2.S8 | Text, JSON and YAML diff | TODO | P2.S3 | | | |
+| P2.S9 | Java string escaping | TODO | P2.S1 | | | |
+| P3.S1 | Thread dump and stack trace fixtures | TODO | P0.S4 | | | |
+| P3.S2 | Thread dump parser | TODO | P3.S1, P2.S1 | | | |
+| P3.S3 | Thread dump analysis | TODO | P3.S2 | | | |
+| P3.S4 | Thread dump UI | TODO | P3.S3 | | | |
+| P3.S5 | Stack trace analyzer | TODO | P3.S1, P2.S1 | | | |
+| P3.S6 | Secret detector and redactor | TODO | P2.S1 | | | |
+| P4.S1 | Dependency tree fixtures | TODO | P0.S4 | | | |
+| P4.S2 | Dependency tree parser | TODO | P4.S1, P2.S1 | | | |
+| P4.S3 | Dependency analysis and UI | TODO | P4.S2 | | | |
+| P4.S4 | Spring configuration: parse, compare, convert | TODO | P2.S3, P2.S9, P3.S6 | | | |
+| P4.S5 | Spring Boot property metadata (deprecations) | TODO | P4.S4 | | | |
+| P4.S6 | javax → jakarta helper | TODO | P2.S1 | | | |
+| P5.S1 | GC log and class file fixtures | TODO | P0.S4, P3.S1 | | | |
+| P5.S2 | GC log parser | TODO | P5.S1, P2.S1 | | | |
+| P5.S3 | GC analysis and UI | TODO | P5.S2 | | | |
+| P5.S4 | JVM flags calculator and linter | TODO | P2.S1 | | | |
+| P5.S5 | Class file parser | TODO | P5.S1, P2.S1 | | | |
+| P5.S6 | JAR inspector and class UI | TODO | P5.S5 | | | |
+| P6.S1 | Certificate fixtures | TODO | P0.S4 | | | |
+| P6.S2 | Certificate inspector | TODO | P6.S1, P2.S1 | | | |
+| P6.S3 | Key and CSR generator | TODO | P6.S2 | | | |
+| P6.S4 | CIDR calculator | TODO | P2.S1 | | | |
+| P6.S5 | HTTP header and CSP analyzer | TODO | P2.S1 | | | |
+| P7.S1 | SQL execution plan viewer | TODO | P2.S1, P0.S4 | | | |
+| P7.S2 | Hibernate SQL log formatter | TODO | P2.S1, P0.S4 | | | |
+| P7.S3 | curl converter | TODO | P2.S1 | | | |
+| P7.S4 | Tool chaining ("Send to…") | TODO | P2.S1, P2.S3, P2.S8 | | | |
+| P7.S5 | Local history (opt-in) | TODO | P7.S4 | | | |
+| P8.S1 | Accessibility and i18n audit | TODO | P7.S5, P7.S1, P7.S2, P7.S3, P6.S3, P6.S4, P6.S5, P5.S3, P5.S4, P5.S6, P4.S3, P4.S5, P4.S6, P3.S4, P3.S5, P2.S7 | | | |
+| P8.S2 | Performance and large-input audit | TODO | P7.S5, P7.S1, P7.S2, P7.S3, P6.S3, P6.S4, P6.S5, P5.S3, P5.S4, P5.S6, P4.S3, P4.S5, P4.S6, P3.S4, P3.S5, P2.S7 | | | |
+| P8.S3 | Documentation and publishing readiness | TODO | P8.S1, P8.S2 | | | |
+
+Status legend: TODO · IN_PROGRESS · VERIFY_E2E (E2E pending host verification) · DONE · BLOCKED
+
+The `Commit` column stays empty: the orchestrator commits after verification and the hash is not written back (DECISIONS #20); use `git log`.
