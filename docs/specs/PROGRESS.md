@@ -19,7 +19,7 @@ Last updated: 2026-12-12 by Codex
 | ID | Title | Status | Depends on | Tests (pass/total) | Commit | Notes |
 |---|---|---|---|---|---|---|
 | P0.S1 | Angular workspace and unit-test harness | DONE | — | 3/3 | | Lint and coverage enforcement verified. |
-| P0.S2 | Strict CSP, Trusted Types and E2E harness | TODO | P0.S1 | | | |
+| P0.S2 | Strict CSP, Trusted Types and E2E harness | BLOCKED | P0.S1 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
 | P0.S3 | CI, Pages deployment and licence check | TODO | P0.S1 | | | |
 | P0.S4 | Fixture toolkit | TODO | P0.S1 | | | |
 | P1.S1 | Tool registry, routing and catalogue | TODO | P0.S1, P0.S2 | | | |
