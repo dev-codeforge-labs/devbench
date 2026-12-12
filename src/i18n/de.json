@@ -26,6 +26,18 @@
     "history": "Verlauf",
     "historyPlaceholder": "Die Verlaufseinstellungen werden hier angezeigt."
   },
+  "share": {
+    "action": "Link teilen",
+    "warning": "Dieser Zustand kann vertrauliche Informationen enthalten. Wer den Link hat, kann sie lesen.",
+    "confirm": "Link trotzdem erstellen",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "working": "Link wird erstellt…",
+    "url": "Link zu diesem Zustand",
+    "tooLarge": "Der Link überschreitet das Limit von 32 KB. Kürze die Eingabe und versuche es erneut.",
+    "createFailed": "Der Freigabelink konnte nicht erstellt werden.",
+    "restoreFailed": "Der geteilte Zustand konnte nicht wiederhergestellt werden."
+  },
   "ui": {
     "editorUnavailable": "Der Code-Editor konnte nicht geladen werden. Das Textfeld ist weiterhin verfügbar.",
     "chooseFile": "Datei auswählen",

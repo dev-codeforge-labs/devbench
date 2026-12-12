@@ -1,14 +1,24 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ToolStateService } from '../../core/state/tool-state.service';
+import { ShareDialog } from '../dialogs/share-dialog';
 
 @Component({
   selector: 'app-tool-page',
-  imports: [TranslocoPipe],
+  imports: [ShareDialog, TranslocoPipe],
   template: `
     <header>
       <h2>{{ title() }}</h2>
       <ng-content select="[tool-header]" />
-      <div class="actions"><ng-content select="[tool-actions]" /></div>
+      <div class="actions">
+        <ng-content select="[tool-actions]" />
+        @if (state?.registered()) {
+          <app-share-dialog />
+        }
+      </div>
+      @if (state?.restorationFailed()) {
+        <p role="alert">{{ 'share.restoreFailed' | transloco }}</p>
+      }
     </header>
     <div class="panes">
       <section [attr.aria-label]="inputLabel() || null">
@@ -49,6 +59,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
   `,
 })
 export class ToolPage {
+  protected readonly state = inject(ToolStateService, { optional: true });
   readonly title = input.required<string>();
   readonly inputLabel = input('');
   readonly outputLabel = input('');

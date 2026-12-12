@@ -26,6 +26,18 @@
     "history": "Histórico",
     "historyPlaceholder": "As definições do histórico serão apresentadas aqui."
   },
+  "share": {
+    "action": "Compartilhar link",
+    "warning": "Este estado pode conter informações sensíveis. Qualquer pessoa com o link pode lê-las.",
+    "confirm": "Criar link mesmo assim",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "working": "Criando link…",
+    "url": "Link para este estado",
+    "tooLarge": "O link ultrapassa o limite de 32 KB. Reduza o tamanho da entrada e tente novamente.",
+    "createFailed": "Não foi possível criar o link de compartilhamento.",
+    "restoreFailed": "Não foi possível restaurar o estado compartilhado."
+  },
   "ui": {
     "editorUnavailable": "Não foi possível carregar o editor de código. A área de texto continua disponível.",
     "chooseFile": "Escolher um ficheiro",

@@ -26,6 +26,18 @@
     "history": "Historique",
     "historyPlaceholder": "Les paramètres de l’historique s’afficheront ici."
   },
+  "share": {
+    "action": "Partager le lien",
+    "warning": "Cet état peut contenir des informations sensibles. Toute personne disposant du lien peut les lire.",
+    "confirm": "Créer le lien quand même",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "working": "Création du lien…",
+    "url": "Lien vers cet état",
+    "tooLarge": "Le lien dépasse la limite de 32 Ko. Réduisez la taille de la saisie et réessayez.",
+    "createFailed": "Impossible de créer le lien de partage.",
+    "restoreFailed": "Impossible de restaurer l’état partagé."
+  },
   "ui": {
     "editorUnavailable": "L’éditeur de code n’a pas pu se charger. La zone de texte reste disponible.",
     "chooseFile": "Choisir un fichier",

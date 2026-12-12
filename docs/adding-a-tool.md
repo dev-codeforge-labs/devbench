@@ -11,3 +11,11 @@
    ```
 
 The registry supplies both the catalogue entry and the route at `#/tools/<id>`. Open the home page to check search by title and keyword, then follow the card and reload the tool URL.
+
+## Shareable state
+
+To enable the **Share link** action in `ToolPage`, inject `ToolStateService` in the
+routed tool's constructor and call `register({ getState, setState })`. Return a
+JSON-serializable snapshot of the input and options from `getState`. Validate the
+decoded value in `setState` before updating signals or running the tool. Throw if
+the shape is invalid so the page can explain that restoration failed.

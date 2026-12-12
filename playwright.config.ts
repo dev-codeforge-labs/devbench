@@ -6,6 +6,8 @@ const serve = 'node scripts/serve-e2e.mjs';
 
 export default defineConfig({
   testDir: './e2e',
+  // Concurrent browser workers can exhaust resources during page setup on Windows hosts.
+  workers: process.platform === 'win32' ? 1 : undefined,
   use: { baseURL },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },

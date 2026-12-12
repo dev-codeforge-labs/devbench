@@ -26,6 +26,18 @@
     "history": "History",
     "historyPlaceholder": "History settings will appear here."
   },
+  "share": {
+    "action": "Share link",
+    "warning": "This state may contain sensitive information. Anyone with the link can read it.",
+    "confirm": "Create link anyway",
+    "cancel": "Cancel",
+    "close": "Close",
+    "working": "Creating link…",
+    "url": "Link to this state",
+    "tooLarge": "The link exceeds the 32 KB limit. Reduce the input and try again.",
+    "createFailed": "The share link could not be created.",
+    "restoreFailed": "The shared state could not be restored."
+  },
   "ui": {
     "editorUnavailable": "The code editor could not load. The text area is still available.",
     "chooseFile": "Choose a file",

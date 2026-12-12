@@ -156,3 +156,16 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Interpret the FR-7 threshold in bytes, using UTF-8 for text. Exactly 262,144 bytes runs inline. Larger inputs use the worker. A terminal result or error acknowledges cancellation once the handler has finished, keeping the protocol within the three response types in PLAN.md.
 - **Decision:** Echo reads the whole file and displays its final 4,096 UTF-16 code units for large previews. This keeps rendering bounded during the 50 MB responsiveness check.
 - **Affects:** P1.S5.
+
+### #26 — Share link size and Echo state
+- **Date:** 2026-12-12 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Interpret the 32 KB limit as 32,768 bytes of the complete share URL. Keep the application path for Pages deployments and put the tool route and its state in the fragment.
+- **Decision:** Echo registers its editable text and editor preference. A dropped File is processed as before and is outside the JSON snapshot.
+- **Affects:** P1.S6.
+
+### #27 — Serialize browser verification on Windows
+- **Date:** 2026-12-12 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Context:** The two-worker Windows host run timed out during Chromium axe evaluation and Firefox page and fixture setup across existing tests. The share test passed in Chromium.
+- **Decision:** Use one Playwright worker on Windows to limit concurrent browser resource use. Keep both projects, their assertions, and their existing timeouts. Other platforms keep Playwright's default worker count.
+- **Alternatives:** Increasing test timeouts leaves the concurrent browser load in place.
+- **Affects:** P1.S6 host verification.

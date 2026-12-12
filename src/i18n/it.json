@@ -26,6 +26,18 @@
     "history": "Cronologia",
     "historyPlaceholder": "Le impostazioni della cronologia verranno mostrate qui."
   },
+  "share": {
+    "action": "Condividi link",
+    "warning": "Questo stato potrebbe contenere informazioni sensibili. Chiunque abbia il link può leggerle.",
+    "confirm": "Crea comunque il link",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "working": "Creazione del link…",
+    "url": "Link a questo stato",
+    "tooLarge": "Il link supera il limite di 32 KB. Riduci la dimensione dell’input e riprova.",
+    "createFailed": "Impossibile creare il link di condivisione.",
+    "restoreFailed": "Impossibile ripristinare lo stato condiviso."
+  },
   "ui": {
     "editorUnavailable": "Impossibile caricare l’editor di codice. L’area di testo è ancora disponibile.",
     "chooseFile": "Scegli un file",

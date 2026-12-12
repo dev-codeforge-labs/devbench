@@ -1,5 +1,6 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+import { ToolStateService } from '../../core/state/tool-state.service';
 import { createBundledWorker } from '../../core/worker/create-bundled-worker';
 import { runEngine } from '../../core/worker/run-engine';
 import { WorkerClient } from '../../core/worker/worker-client';
@@ -15,7 +16,12 @@ import { ToolPage } from '../../shared/tool-page/tool-page.component';
   template: `
     <app-tool-page [title]="'echo.title' | transloco">
       <label tool-header>
-        <input type="checkbox" #editorToggle (change)="useEditor.set(editorToggle.checked)" />
+        <input
+          type="checkbox"
+          #editorToggle
+          [checked]="useEditor()"
+          (change)="useEditor.set(editorToggle.checked)"
+        />
         {{ 'ui.useCodeEditor' | transloco }}
       </label>
       <div tool-input>
@@ -90,6 +96,23 @@ export class Echo {
   private active?: AbortController;
 
   constructor() {
+    inject(ToolStateService).register({
+      getState: () => ({ text: this.text(), useEditor: this.useEditor() }),
+      setState: (state) => {
+        if (
+          typeof state !== 'object' ||
+          state === null ||
+          !('text' in state) ||
+          typeof state.text !== 'string' ||
+          !('useEditor' in state) ||
+          typeof state.useEditor !== 'boolean'
+        ) {
+          throw new TypeError('Invalid Echo state');
+        }
+        this.useEditor.set(state.useEditor);
+        void this.process(state.text);
+      },
+    });
     inject(DestroyRef).onDestroy(() => {
       this.cancel();
       this.client.terminate();
