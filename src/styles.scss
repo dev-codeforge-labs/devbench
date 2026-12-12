@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  src: url('./assets/fonts/material-symbols-outlined.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+.material-symbols-outlined {
+  font: normal 400 24px/1 'Material Symbols Outlined';
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background-color: #f5f7fa;
+  color: #20252b;
+}

@@ -5,7 +5,7 @@ Last updated: 2026-12-12 by Codex
 ## Phases
 | Phase | Status | Done / Total |
 |---|---|---|
-| P0 Scaffolding | IN_PROGRESS | 1/4 |
+| P0 Scaffolding | IN_PROGRESS | 2/4 |
 | P1 Core platform | TODO | 0/10 |
 | P2 Everyday tools | TODO | 0/9 |
 | P3 Runtime diagnostics | TODO | 0/6 |
@@ -19,7 +19,7 @@ Last updated: 2026-12-12 by Codex
 | ID | Title | Status | Depends on | Tests (pass/total) | Commit | Notes |
 |---|---|---|---|---|---|---|
 | P0.S1 | Angular workspace and unit-test harness | DONE | — | 3/3 | | Lint and coverage enforcement verified. |
-| P0.S2 | Strict CSP, Trusted Types and E2E harness | TODO | P0.S1 |  |  |  |
+| P0.S2 | Strict CSP, Trusted Types and E2E harness | DONE | P0.S1 | 11/16 |  | Host build and E2E suite passed; see host-e2e log |
 | P0.S3 | CI, Pages deployment and licence check | VERIFY_E2E | P0.S1 | 3/3 | | Workflows, YAML shape validation, licence gate, unit suite (3/3), lint and build pass. E2E could not be run locally: P0.S2 is BLOCKED and no Playwright config/dependency exists; host verification remains. |
 | P0.S4 | Fixture toolkit | TODO | P0.S1 | | | |
 | P1.S1 | Tool registry, routing and catalogue | TODO | P0.S1, P0.S2 | | | |

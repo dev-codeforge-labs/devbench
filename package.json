@@ -12,6 +12,7 @@
                     "lint":  "ng lint",
                     "check:i18n":  "node -e \"console.log(\u0027not implemented yet\u0027)\"",
                     "check:licenses":  "node scripts/check-licenses.mjs",
+                    "pree2e":  "playwright install chromium firefox",
                     "e2e":  "playwright test"
                 },
     "private":  true,
@@ -33,6 +34,10 @@
                             "@angular/cli":  "~22.3.1",
                             "@angular/compiler-cli":  "~22.3.0",
                             "@eslint/js":  "^10.0.0",
+                            "@axe-core/playwright":  "^4.14.1",
+                            "@playwright/test":  "^1.66.0",
+                            "@types/node":  "^26.6.12",
+                            "@types/trusted-types":  "^2.0.7",
                             "@vitest/coverage-v8":  "^5.0.0",
                             "angular-eslint":  "^22.8.0",
                             "eslint":  "^10.0.0",
