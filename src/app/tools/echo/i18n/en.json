@@ -2,5 +2,9 @@
   "title": "Echo",
   "input": "Input",
   "output": "Output",
-  "prefix": "Starts with echo:"
+  "prefix": "Starts with echo:",
+  "cancel": "Cancel",
+  "progress": "File progress",
+  "failed": "Could not process the input.",
+  "fileTail": "Showing the end of the file."
 }

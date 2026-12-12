@@ -2,5 +2,9 @@
   "title": "Écho",
   "input": "Entrée",
   "output": "Sortie",
-  "prefix": "Commence par echo:"
+  "prefix": "Commence par echo:",
+  "cancel": "Annuler",
+  "progress": "Progression de la lecture",
+  "failed": "Impossible de traiter l’entrée.",
+  "fileTail": "Fin du fichier affichée."
 }

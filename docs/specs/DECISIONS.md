@@ -151,3 +151,8 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Interpret the 200 MB per-file limit as 200,000,000 bytes. Use the same threshold for the picker and drop area.
 - **Decision:** Angular's initial budget measures raw bytes. Set its error threshold to 350 kB and independently enforce the 350 kB gzip initial JavaScript limit on production build output in the bundle test.
 - **Affects:** P1.S4.
+### #25 — Worker dispatch and cancellation
+- **Date:** 2026-12-12 · **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Interpret the FR-7 threshold in bytes, using UTF-8 for text. Exactly 262,144 bytes runs inline. Larger inputs use the worker. A terminal result or error acknowledges cancellation once the handler has finished, keeping the protocol within the three response types in PLAN.md.
+- **Decision:** Echo reads the whole file and displays its final 4,096 UTF-16 code units for large previews. This keeps rendering bounded during the 50 MB responsiveness check.
+- **Affects:** P1.S5.

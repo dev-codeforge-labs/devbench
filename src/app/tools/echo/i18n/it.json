@@ -2,5 +2,9 @@
   "title": "Eco",
   "input": "Input",
   "output": "Output",
-  "prefix": "Inizia con echo:"
+  "prefix": "Inizia con echo:",
+  "cancel": "Annulla",
+  "progress": "Avanzamento della lettura",
+  "failed": "Impossibile elaborare l’input.",
+  "fileTail": "È visualizzata la fine del file."
 }
