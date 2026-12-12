@@ -1,0 +1,13 @@
+{
+  "catalogue": {
+    "search": "Buscar herramientas",
+    "noMatches": "Ninguna herramienta coincide",
+    "categories": {
+      "everyday": "Herramientas de uso diario",
+      "java": "Java",
+      "security": "Seguridad",
+      "data": "Datos"
+    }
+  },
+  "notFound": "Página no encontrada"
+}

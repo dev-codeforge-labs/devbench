@@ -6,7 +6,7 @@ Last updated: 2026-12-12 by Codex
 | Phase | Status | Done / Total |
 |---|---|---|
 | P0 Scaffolding | DONE | 4/4 |
-| P1 Core platform | TODO | 0/10 |
+| P1 Core platform | IN_PROGRESS | 1/10 |
 | P2 Everyday tools | TODO | 0/9 |
 | P3 Runtime diagnostics | TODO | 0/6 |
 | P4 Build and configuration | TODO | 0/6 |
@@ -22,7 +22,7 @@ Last updated: 2026-12-12 by Codex
 | P0.S2 | Strict CSP, Trusted Types and E2E harness | DONE | P0.S1 | 11/16 |  | Host build and E2E suite passed; see host-e2e log |
 | P0.S3 | CI, Pages deployment and licence check | DONE | P0.S1 | 3/3 |  | Host build and E2E suite passed; see host-e2e log |
 | P0.S4 | Fixture toolkit | DONE | P0.S1 | 6/6 | | Fixture loader, metadata validator and real java-version sample added. Full unit suite (6/6), lint, build and i18n check passed. |
-| P1.S1 | Tool registry, routing and catalogue | TODO | P0.S1, P0.S2 | | | |
+| P1.S1 | Tool registry, routing and catalogue | DONE | P0.S1, P0.S2 | 35/43 |  | Host build and E2E suite passed; see host-e2e log |
 | P1.S2 | Internationalisation (six languages) | TODO | P1.S1 | | | |
 | P1.S3 | Application shell and themes | TODO | P1.S1 | | | |
 | P1.S4 | Shared UI kit | TODO | P1.S2, P1.S3 | | | |
