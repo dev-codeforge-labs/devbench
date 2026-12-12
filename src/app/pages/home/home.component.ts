@@ -1,4 +1,4 @@
-import { Component, computed, inject, resource, signal } from '@angular/core';
+import { Component, computed, inject, input, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
@@ -49,12 +49,13 @@ import { ToolRegistry } from '../../core/registry/tool-registry.service';
     li a {
       display: block;
       padding: 1rem;
-      border: 1px solid #aeb8c4;
+      border: 1px solid var(--mat-sys-outline);
       border-radius: 0.4rem;
     }
   `,
 })
 export class Home {
+  readonly category = input<string>();
   private readonly registry = inject(ToolRegistry);
   private readonly transloco = inject(TranslocoService);
   private readonly locale = inject(LocaleService);
@@ -75,6 +76,8 @@ export class Home {
       ),
   });
   protected readonly groups = computed(() =>
-    this.registry.groups(this.query(), this.titles.value()),
+    this.registry
+      .groups(this.query(), this.titles.value())
+      .filter((group) => !this.category() || group.category === this.category()),
   );
 }

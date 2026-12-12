@@ -10,5 +10,20 @@
       "data": "Données"
     }
   },
-  "notFound": "Page introuvable"
+  "notFound": "Page introuvable",
+  "shell": {
+    "skip": "Aller au contenu principal",
+    "categories": "Catégories",
+    "settings": "Paramètres"
+  },
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "settings": {
+    "history": "Historique",
+    "historyPlaceholder": "Les paramètres de l’historique s’afficheront ici."
+  }
 }

@@ -10,5 +10,20 @@
       "data": "Dati"
     }
   },
-  "notFound": "Pagina non trovata"
+  "notFound": "Pagina non trovata",
+  "shell": {
+    "skip": "Vai al contenuto principale",
+    "categories": "Categorie",
+    "settings": "Impostazioni"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema"
+  },
+  "settings": {
+    "history": "Cronologia",
+    "historyPlaceholder": "Le impostazioni della cronologia verranno mostrate qui."
+  }
 }

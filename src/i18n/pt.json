@@ -10,5 +10,20 @@
       "data": "Dados"
     }
   },
-  "notFound": "Página não encontrada"
+  "notFound": "Página não encontrada",
+  "shell": {
+    "skip": "Saltar para o conteúdo principal",
+    "categories": "Categorias",
+    "settings": "Definições"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "settings": {
+    "history": "Histórico",
+    "historyPlaceholder": "As definições do histórico serão apresentadas aqui."
+  }
 }

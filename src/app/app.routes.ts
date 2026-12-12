@@ -22,6 +22,10 @@ class ToolRoute {
 export const routes: Routes = [
   { path: '', pathMatch: 'full', component: Home },
   { path: 'tools/:id', component: ToolRoute, resolve: { tool: resolveTool } },
+  {
+    path: 'settings',
+    loadComponent: () => import('./pages/settings/settings.component').then((m) => m.Settings),
+  },
   { path: 'not-found', component: NotFound },
   { path: '**', component: NotFound },
 ];

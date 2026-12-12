@@ -10,5 +10,20 @@
       "data": "Daten"
     }
   },
-  "notFound": "Seite nicht gefunden"
+  "notFound": "Seite nicht gefunden",
+  "shell": {
+    "skip": "Zum Hauptinhalt springen",
+    "categories": "Kategorien",
+    "settings": "Einstellungen"
+  },
+  "theme": {
+    "label": "Design",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System"
+  },
+  "settings": {
+    "history": "Verlauf",
+    "historyPlaceholder": "Die Verlaufseinstellungen werden hier angezeigt."
+  }
 }

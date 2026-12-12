@@ -10,5 +10,20 @@
       "data": "Data"
     }
   },
-  "notFound": "Page not found"
+  "notFound": "Page not found",
+  "shell": {
+    "skip": "Skip to main content",
+    "categories": "Categories",
+    "settings": "Settings"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "settings": {
+    "history": "History",
+    "historyPlaceholder": "History settings will appear here."
+  }
 }
