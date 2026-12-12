@@ -6,7 +6,7 @@ Single source of truth: every subtask's `models` block is derived from this tabl
 
 | Tier | Use for | Claude Code | Codex | Gemini CLI |
 |---|---|---|---|---|
-| T1 | Architecture, security, parsers of complex real-world formats, concurrency (workers), cross-cutting core | `claude-opus-5-5` | `gpt-6.3-astra` | `gemini-3.1-pro-preview` |
+| T1 | Architecture, security, parsers of complex real-world formats, concurrency (workers), cross-cutting core | `claude-opus-5-5` | `gpt-6.2-astra` | `gemini-3.1-pro-preview` |
 | T2 | Standard tools: engine + UI following the established patterns | `claude-sonnet-5-5` | `gpt-6.2-sol` | `gemini-3.8-flash` |
 | T3 | Boilerplate, config, fixtures from an existing generator pattern, docs | `claude-haiku-5-5` | `gpt-6-luna` | `gemini-3.5-flash` |
 
@@ -107,7 +107,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -241,7 +241,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -398,7 +398,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -642,7 +642,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -870,7 +870,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -1042,7 +1042,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -1079,7 +1079,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -1189,7 +1189,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -1281,7 +1281,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -1354,7 +1354,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -1521,7 +1521,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -1630,7 +1630,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 
@@ -1758,7 +1758,7 @@ tier: T1
 effort: high
 models:
   claude-code: claude-opus-5-5
-  codex: gpt-6.3-astra
+  codex: gpt-6.2-astra
   gemini: gemini-3.1-pro-preview
 ```
 

@@ -132,3 +132,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Context:** `tools/` held an older orchestrator that passed prompts as arguments, which Windows `.cmd` launchers truncate.
 - **Decision:** `tools/` now holds the skill's `orchestrate.py`, `test_orchestrate.py` and `usage_orchestrate.md`. It sends prompts on stdin, supports provider fallback on usage limits, `VERIFY_E2E`, test-integrity checks and protected files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `orchestrator.json`, `tools/`; `DECISIONS.md` append-only). Cross-provider review stays off. Orchestrator commits behave as in #20.
 - **Affects:** all subtasks.
+
+### #22 — Codex T1 model is gpt-6.2-astra (supersedes the Codex T1 entry of #17)
+- **Date:** 2026-12-12 · **Who:** user
+- **Context:** `gpt-6.3-astra` is rejected with "not supported when using Codex with a ChatGPT account", although the local model cache lists it.
+- **Decision:** T1 for Codex is `gpt-6.2-astra`. A probe with this account accepted `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.2-sol` and `gpt-6-luna`. P0.S2 is reopened: its three attempts never started working.
+- **Affects:** every T1 subtask when run with Codex.
