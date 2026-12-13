@@ -77,5 +77,18 @@
     "privacySummary": "Your input is processed locally in your browser.",
     "changeTheme": "Change theme",
     "changeLanguage": "Change language"
+  },
+  "privacy": {
+    "clear": "Offline · 0 requests",
+    "alert": "Privacy alert",
+    "counts": "CSP violations: {{ violations }} · Cross-origin resource entries: {{ resources }}",
+    "policyTitle": "Content Security Policy (CSP)",
+    "policyExplanation": "The page’s CSP restricts where resources can load from. The directive connect-src 'none' blocks page connections such as fetch, XMLHttpRequest and WebSocket.",
+    "serviceWorker": "The service worker has its own context and can retrieve DevBench’s static files from the same origin.",
+    "missingPolicy": "The page has no CSP meta tag.",
+    "verifyTitle": "Verify in DevTools",
+    "verifyNetwork": "Open the Network panel, reload the page and use a tool. Check that requests go only to the same origin.",
+    "verifyConsole": "Check the Console for CSP violations. The badge counts blocked policy violations and resource entries from other origins.",
+    "verifyPolicy": "Inspect the Content-Security-Policy meta tag in the document head and compare it with the policy shown above."
   }
 }

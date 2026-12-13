@@ -77,5 +77,18 @@
     "privacySummary": "Vos données sont traitées localement dans votre navigateur.",
     "changeTheme": "Changer de thème",
     "changeLanguage": "Changer de langue"
+  },
+  "privacy": {
+    "clear": "Hors ligne · 0 requête",
+    "alert": "Alerte de confidentialité",
+    "counts": "Violations de la CSP : {{ violations }} · Entrées de ressources d’autres origines : {{ resources }}",
+    "policyTitle": "Politique de sécurité du contenu (CSP)",
+    "policyExplanation": "La CSP de la page limite les origines de chargement des ressources. La directive connect-src 'none' bloque les connexions de la page telles que fetch, XMLHttpRequest et WebSocket.",
+    "serviceWorker": "Le service worker possède son propre contexte et peut récupérer les fichiers statiques de DevBench depuis la même origine.",
+    "missingPolicy": "La page ne contient aucune balise meta de CSP.",
+    "verifyTitle": "Vérifier dans DevTools",
+    "verifyNetwork": "Ouvrez le panneau Réseau, rechargez la page et utilisez un outil. Vérifiez que les requêtes visent uniquement la même origine.",
+    "verifyConsole": "Recherchez les violations de la CSP dans la console. Le badge compte les violations bloquées par la politique et les entrées de ressources d’autres origines.",
+    "verifyPolicy": "Inspectez la balise meta Content-Security-Policy dans l’en-tête du document et comparez-la à la politique affichée ci-dessus."
   }
 }

@@ -28,6 +28,10 @@ export const routes: Routes = [
     path: 'settings',
     loadComponent: () => import('./pages/settings/settings.component').then((m) => m.Settings),
   },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./pages/privacy/privacy.component').then((m) => m.Privacy),
+  },
   { path: 'not-found', component: NotFound },
   { path: '**', component: NotFound },
 ];

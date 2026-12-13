@@ -2,6 +2,7 @@ import { afterNextRender, Component, DOCUMENT, inject, Injector, signal } from '
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSelect } from './core/i18n/language-select.component';
+import { PrivacyBadge } from './core/privacy/privacy-badge.component';
 import { UpdateBanner } from './core/pwa/update-banner.component';
 import { categories } from './core/registry/tool-definition';
 import { ThemeSelect } from './core/theme/theme-select.component';
@@ -16,6 +17,7 @@ import { ThemeSelect } from './core/theme/theme-select.component';
     LanguageSelect,
     ThemeSelect,
     UpdateBanner,
+    PrivacyBadge,
   ],
   host: { '(document:keydown)': 'onPaletteShortcut($event)' },
   styleUrl: './app.component.scss',
