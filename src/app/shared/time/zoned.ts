@@ -10,7 +10,7 @@ export function canonicalTimeZone(zone: string): string {
   return new Intl.DateTimeFormat('en', { timeZone: zone }).resolvedOptions().timeZone;
 }
 
-function offsetReader(zone: string): (epochMilliseconds: number) => number {
+export function offsetReader(zone: string): (epochMilliseconds: number) => number {
   const formatter = new Intl.DateTimeFormat('en', { timeZone: zone, timeZoneName: 'longOffset' });
   return (milliseconds) => {
     const name = formatter.formatToParts(milliseconds).find(({ type }) => type === 'timeZoneName');

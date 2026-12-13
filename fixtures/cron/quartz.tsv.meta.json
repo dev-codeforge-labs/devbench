@@ -1,0 +1,7 @@
+{
+  "tool": "quartz",
+  "toolVersion": "2.5.2",
+  "command": "java -cp \"tmp/cron-libs/*\" fixtures/generators/cron/CronReference.java quartz",
+  "producedAt": "2026-12-13T15:34:21.202Z",
+  "synthetic": false
+}

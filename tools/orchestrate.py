@@ -174,9 +174,12 @@ DEFAULT_CONFIG = {
         "gemini": {
             # Gemini appends stdin to the -p text, so -p carries only a fixed,
             # single-line pointer and the real prompt arrives on stdin.
+            # --skip-trust: in a folder that was never trusted interactively, Gemini
+            # otherwise ignores yolo and exits with code 55.
             "stdin_prompt": True,
             "command": [
-                "gemini", "-p", "Follow the task instructions provided on standard input.",
+                "gemini", "--skip-trust",
+                "-p", "Follow the task instructions provided on standard input.",
                 "--model", "{model}",
                 "{effort_args}",
                 "--approval-mode", "yolo",

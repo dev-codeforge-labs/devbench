@@ -1,0 +1,7 @@
+{
+  "tool": "spring-context",
+  "toolVersion": "7.1.0",
+  "command": "java -cp \"tmp/cron-libs/*\" fixtures/generators/cron/CronReference.java spring",
+  "producedAt": "2026-12-13T15:34:19.500Z",
+  "synthetic": false
+}

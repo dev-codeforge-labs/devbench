@@ -41,6 +41,7 @@ Never edit `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `orchestrator.json` or the roo
 ## Engineering rules
 
 - Code, identifiers, comments and documentation in **English**. UI strings in all six languages (`en es fr de it pt`); technical tokens untranslated.
+- All files are UTF-8 without BOM. On Windows, do not rewrite files with PowerShell 5.1 `Get-Content`/`Set-Content`: it misreads UTF-8 and corrupts accents and symbols. Use your editing tool, or Node.
 - Engines (`tools/<id>/engine/`) are pure TypeScript with no Angular or DOM, and are worker-safe. Components only orchestrate.
 - Never render user input as HTML: no `innerHTML`, no `bypassSecurityTrust*` (lint enforces it).
 - Never add `fetch`/`XMLHttpRequest`/`WebSocket` at run time, and never load anything from another origin. Translations and data are loaded with `import()`.

@@ -6,7 +6,7 @@ Single source of truth: every subtask's `models` block is derived from this tabl
 
 | Tier | Use for | Claude Code | Codex | Gemini CLI |
 |---|---|---|---|---|
-| T1 | Architecture, security, parsers of complex real-world formats, concurrency (workers), cross-cutting core | `claude-opus-5-5` | `gpt-6.2-astra` | `gemini-3.1-pro-preview` |
+| T1 | Architecture, security, parsers of complex real-world formats, concurrency (workers), cross-cutting core | `claude-opus-5-5` | `gpt-6.2-astra` | `gemini-4-hydrogen` |
 | T2 | Standard tools: engine + UI following the established patterns | `claude-sonnet-5-5` | `gpt-6.2-sol` | `gemini-3.8-flash` |
 | T3 | Boilerplate, config, fixtures from an existing generator pattern, docs | `claude-haiku-5-5` | `gpt-6-luna` | `gemini-3.5-flash` |
 
@@ -108,7 +108,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** prove that the production build runs under the NFR-1 CSP in real browsers, and set up Playwright.
@@ -242,7 +242,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** implement the `ToolDefinition` contract (SPEC §4.2), the registry, hash routing and the home catalogue.
@@ -399,7 +399,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** typed, cancellable workers with progress, plus file reading helpers.
@@ -643,7 +643,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** the layered decoder, built as the reference implementation of a tool; remove the demo `echo` tool.
@@ -871,7 +871,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** a correct cron engine for three dialects, with explanation and next runs.
@@ -1043,7 +1043,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** a robust model built from text and JSON dumps.
@@ -1080,7 +1080,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** the insights: grouping, lock graph, deadlocks, hot locks, multi-dump comparison.
@@ -1190,7 +1190,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** a secret scanner used as a tool and as the share-link guard.
@@ -1282,7 +1282,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** a unified dependency model from Maven and Gradle output.
@@ -1355,7 +1355,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** a faithful model of Spring properties across files and profiles.
@@ -1522,7 +1522,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** a normalised event stream from unified and legacy logs.
@@ -1631,7 +1631,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** parse `.class` files per JVMS chapter 4.
@@ -1759,7 +1759,7 @@ effort: high
 models:
   claude-code: claude-opus-5-5
   codex: gpt-6.2-astra
-  gemini: gemini-3.1-pro-preview
+  gemini: gemini-4-hydrogen
 ```
 
 **Goal:** parse, explain and verify certificates locally.

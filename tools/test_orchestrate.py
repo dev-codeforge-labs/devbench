@@ -25,6 +25,12 @@ class UsageLimitTest(unittest.TestCase):
         self.assertTrue(o.is_usage_limit("You’ve hit your limit · resets 3pm", pats))
         self.assertTrue(o.is_usage_limit("Weekly limit reached", pats))
 
+    def test_gemini_trusts_the_workspace(self):
+        # Without it, headless Gemini exits with code 55 in an untrusted folder.
+        cmd = o.build_command(P["gemini"], "prompt", "some-model", "medium")
+        self.assertIn("--skip-trust", cmd)
+        self.assertEqual(cmd[cmd.index("--approval-mode") + 1], "yolo")
+
     def test_gemini_messages(self):
         pats = P["gemini"]["usage_limit_patterns"]
         self.assertTrue(o.is_usage_limit('{"status": "RESOURCE_EXHAUSTED"}', pats))

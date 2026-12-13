@@ -1,0 +1,81 @@
+<app-tool-page [title]="'cron.title' | transloco">
+  <div tool-input>
+    <label
+      >{{ 'cron.dialect' | transloco }}
+      <select [(ngModel)]="dialect">
+        @for (d of dialects; track d) {
+          <option [value]="d">{{ 'cron.' + d | transloco }}</option>
+        }
+      </select>
+    </label>
+    <label
+      >{{ 'cron.expression' | transloco }}
+      <input class="expression" [(ngModel)]="text" spellcheck="false" maxlength="4096" />
+    </label>
+    @if (parsed().error; as error) {
+      <p role="alert">{{ 'cron.' + error.code | transloco: { position: error.position + 1 } }}</p>
+    }
+    <label
+      >{{ 'cron.zone' | transloco }}
+      <input [(ngModel)]="zone" list="cron-zones" spellcheck="false" />
+    </label>
+    <datalist id="cron-zones">
+      <option value="UTC"></option>
+      @for (z of zones; track z) {
+        <option [value]="z"></option>
+      }
+    </datalist>
+    <label
+      >{{ 'cron.count' | transloco }}
+      <input type="number" min="1" max="100" [(ngModel)]="count" />
+    </label>
+  </div>
+  <div tool-output>
+    @if (schedule(); as schedule) {
+      <h3>{{ 'cron.next' | transloco }}</h3>
+      @if (schedule.error) {
+        <p role="alert">{{ 'cron.' + schedule.error | transloco }}</p>
+      }
+      @if (schedule.runs; as runs) {
+        <ol>
+          @for (run of runs; track run.iso) {
+            <li>
+              <time [attr.datetime]="run.iso">{{ run.local }}</time>
+            </li>
+          } @empty {
+            <li>{{ 'cron.noRuns' | transloco }}</li>
+          }
+        </ol>
+      }
+    }
+    @if (description(); as desc) {
+      <h3>{{ 'cron.explanation' | transloco }}</h3>
+      @for (p of desc.summary; track p.key) {
+        <p>{{ 'cron.' + p.key | transloco: p.params }}</p>
+      }
+      <dl>
+        @for (f of desc.fields; track f.name) {
+          <dt>{{ 'cron.' + f.name | transloco }}</dt>
+          @for (p of f.terms; track $index) {
+            <dd>{{ 'cron.' + p.key | transloco: p.params }}</dd>
+          }
+        }
+      </dl>
+      <h3>{{ 'cron.conversions' | transloco }}</h3>
+      <p>{{ 'cron.overlap' | transloco }}</p>
+      <dl>
+        @for (c of conversions(); track c.target) {
+          <dt>{{ 'cron.' + c.target | transloco }}</dt>
+          <dd>
+            @if (c.expression; as expression) {
+              <code>{{ expression }}</code><app-copy-button [value]="expression" />
+            }
+            @for (issue of c.issues; track issue) {
+              <p>{{ 'cron.' + issue | transloco }}</p>
+            }
+          </dd>
+        }
+      </dl>
+    }
+  </div>
+</app-tool-page>

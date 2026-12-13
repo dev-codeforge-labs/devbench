@@ -224,3 +224,23 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Interpret day-only amounts as fixed 24-hour durations in Auto mode. Treat years and months as calendar units and interpret whole ISO weeks as calendar days in Auto mode. The Calendar period option disambiguates day-only periods. Accept human amounts using active-locale unit names and common abbreviations. Mixed-sign calendar fields retain the Java Period and human representations.
 - **Sources:** [JDK 21 ZonedDateTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/ZonedDateTime.html), [Duration](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Duration.html), [Period](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Period.html).
 - **Affects:** P2.S6, shared time utilities for P2.S7.
+
+### #36 - Cron dialects, calendar days and reference versions
+- **Date:** 2026-12-13 | **Who:** agent (OpenAI/GPT-6)
+- **Finding:** Maven Central reported Spring Framework 7.1.0 as its latest release. In that tag, the CronExpression constructor retains both day fields. Its nextOrSameInternal method advances through every field, and nextOrSame repeats until the candidate is stable. Both day predicates must therefore hold. The captured Friday-the-13th schedule exercises the intersection.
+- **Decision:** Use Unix crontab day-field OR when neither field starts with a wildcard. Use Quartz's documented 1970-2099 year range and exactly one unspecified day field. Interpret L-n as a day within the selected month and return only instants strictly after the cursor. This avoids repeating an instant when a large Spring last-day offset reaches into a previous month.
+- **Decision:** Skip local times in a forward clock change. In an overlap, emit both matching instants for Unix and Spring, and the later occurrence for Quartz. Conversions describe calendar fields and disclose the overlap distinction. Flag a nearest-weekday conversion if the two Java dialects could handle a month-ending Sunday differently.
+- **References:** [Spring 7.1.0 CronExpression](https://github.com/spring-projects/spring-framework/blob/v7.1.0/spring-context/src/main/java/org/springframework/scheduling/support/CronExpression.java), [Quartz CronTrigger](https://www.quartz-scheduler.org/documentation/quartz-2.5.x/tutorials/crontrigger.html). The generator uses Spring Context 7.1.0 and Quartz 2.5.2 in UTC and Europe/Madrid.
+- **Affects:** P2.S7.
+
+### #37 — Gemini T1 model is gemini-4-hydrogen, and Gemini runs with --skip-trust (supersedes the Gemini T1 entry of #17)
+- **Date:** 2026-12-13 · **Who:** user
+- **Context:** The user's Gemini account is on the free tier, where `gemini-3.1-pro-preview` and `gemini-4-carbon` have a limit of 0 and always fail with error 429. A probe on 2026-12-13 accepted `gemini-4-hydrogen`, `gemini-3.8-flash` and `gemini-3.5-flash`. Gemini CLI 0.71.1 also refuses to run unattended in an untrusted folder (exit code 55).
+- **Decision:** T1 for Gemini is `gemini-4-hydrogen` in the matrix and in every T1 subtask. `tools/orchestrate.py` is synced with the skill version that passes `--skip-trust`.
+- **Affects:** every subtask when run with Gemini.
+
+### #38 — Cron fixture coverage, Quartz name increments and accepted parser divergences (assumption)
+- **Date:** 2026-12-13 · **Who:** agent (Anthropic/claude-opus-5-5)
+- **Context:** P2.S7 asks for about 40 reference expressions × 2 zones. A differential check of validity against Spring Context 7.1.0 and Quartz 2.5.2 found that Quartz 2.5.2 ignores any `/n` increment after a month or weekday name: `MON-FRI/2` means MON–FRI and `MON/2` means MON. In `storeExpressionVals`, a named start resets the increment. The check also found a few inputs that the libraries accept with surprising meaning: Spring `L-31` and `n#6`, Quartz lists that mix `#` with plain days (`2#1,3`), and Quartz years outside 1970–2099.
+- **Decision:** The generator now covers 41 Spring and 42 Quartz expressions in UTC and Europe/Madrid, including both DST transitions, wrapping ranges, nth and last weekdays and year steps. The engine reproduces the Quartz name-increment behaviour, and conversion checks field values in the target dialect so that Quartz `JAN-DEC/5` does not become Spring `JAN,JUN,NOV`. The engine keeps rejecting the other inputs listed above (they are documented edge cases with no useful schedule), and keeps the documented 1970–2099 Quartz year range (#36).
+- **Affects:** P2.S7.

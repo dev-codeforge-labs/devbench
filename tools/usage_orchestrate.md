@@ -217,6 +217,10 @@ Each provider has:
   run to detect an exhausted quota. If your CLI prints a quota message that is
   not recognised, add a pattern here.
 
+Gemini runs with `--skip-trust`: without it, the CLI refuses to work unattended in
+a folder you have not marked as trusted (exit code 55). It trusts that folder only
+for the run, so use the orchestrator only on projects you trust.
+
 CLIs change their flags over time: if a tool rejects a flag, fix its `command`
 in `orchestrator.json` without touching the script.
 
