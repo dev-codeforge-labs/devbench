@@ -208,3 +208,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Use JSON_SCHEMA and one document for the workbench. Auto mode treats JSON-shaped input as JSON to preserve accurate errors for malformed JSON that YAML might accept. Explicit YAML mode accepts flow collections. The shared parseAny helper tries valid JSON first, then YAML.
 - **Decision:** A tab selection applies to JSON output. YAML uses two spaces with that selection. YAML minification uses compact flow collections. JSONPath returns a JSON array of matching values. Workbench file inputs are excluded from share links.
 - **Affects:** P2.S3, P2.S8, P4.S4.
+
+### #34 - Hash file processing and share state
+- **Date:** 2026-12-13 | **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Hash files incrementally with MD5, CRC32 or SHA-256. Read SHA-1, SHA-384, SHA-512 and HMAC files in chunks into one worker-owned buffer for WebCrypto, subject to the existing 200 MB file limit.
+- **Decision:** Compare digests in the selected output format. Ignore surrounding whitespace in both formats and letter case in hex.
+- **Decision:** Share snapshots contain the text input, algorithm and output format. File bytes, HMAC keys and expected digests are excluded.
+- **Affects:** P2.S4.

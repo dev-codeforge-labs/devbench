@@ -1,0 +1,20 @@
+{
+  "title": "Hash e somme di controllo",
+  "input": "Testo di input (UTF-8)",
+  "clearFile": "Rimuovi file",
+  "algorithm": "Algoritmo",
+  "legacy": "Da non usare per la sicurezza",
+  "key": "Chiave HMAC (UTF-8)",
+  "run": "Calcola",
+  "cancel": "Annulla",
+  "progress": "Avanzamento del calcolo",
+  "cancelled": "Calcolo annullato.",
+  "failed": "Impossibile calcolare il digest.",
+  "format": "Formato di output",
+  "hexLower": "Hex (minuscolo)",
+  "hexUpper": "Hex (maiuscolo)",
+  "expected": "Digest atteso nel formato selezionato",
+  "match": "Corrisponde",
+  "mismatch": "Non corrisponde",
+  "keywords": "hash, somma di controllo, digest, integrità"
+}

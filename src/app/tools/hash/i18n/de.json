@@ -1,0 +1,20 @@
+{
+  "title": "Hashes und Prüfsummen",
+  "input": "Texteingabe (UTF-8)",
+  "clearFile": "Datei entfernen",
+  "algorithm": "Algorithmus",
+  "legacy": "Nicht für Sicherheitszwecke",
+  "key": "HMAC-Schlüssel (UTF-8)",
+  "run": "Berechnen",
+  "cancel": "Abbrechen",
+  "progress": "Berechnungsfortschritt",
+  "cancelled": "Berechnung abgebrochen.",
+  "failed": "Der Hashwert konnte nicht berechnet werden.",
+  "format": "Ausgabeformat",
+  "hexLower": "Hex (Kleinbuchstaben)",
+  "hexUpper": "Hex (Großbuchstaben)",
+  "expected": "Erwarteter Hashwert im ausgewählten Format",
+  "match": "Stimmt überein",
+  "mismatch": "Stimmt nicht überein",
+  "keywords": "Hash, Prüfsumme, Hashwert, Integrität"
+}

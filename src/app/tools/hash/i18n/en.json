@@ -1,0 +1,20 @@
+{
+  "title": "Hashes and checksums",
+  "input": "Text input (UTF-8)",
+  "clearFile": "Clear file",
+  "algorithm": "Algorithm",
+  "legacy": "Not for security",
+  "key": "HMAC key (UTF-8)",
+  "run": "Calculate",
+  "cancel": "Cancel",
+  "progress": "Hashing progress",
+  "cancelled": "Hashing cancelled.",
+  "failed": "Could not calculate the digest.",
+  "format": "Output format",
+  "hexLower": "Hex (lowercase)",
+  "hexUpper": "Hex (uppercase)",
+  "expected": "Expected digest in the selected format",
+  "match": "Match",
+  "mismatch": "No match",
+  "keywords": "hash, checksum, digest, integrity"
+}

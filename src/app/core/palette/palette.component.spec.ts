@@ -40,6 +40,9 @@ describe('Palette', () => {
     expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-decoder');
     key('ArrowDown');
     await TestBed.inject(ApplicationRef).whenStable();
+    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-hash');
+    key('ArrowDown');
+    await TestBed.inject(ApplicationRef).whenStable();
     expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-json-yaml');
     key('ArrowDown');
     await TestBed.inject(ApplicationRef).whenStable();
@@ -55,7 +58,11 @@ describe('Palette', () => {
     expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-json-yaml');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
+    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-hash');
+    key('ArrowUp');
+    await TestBed.inject(ApplicationRef).whenStable();
     expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-decoder');
+    key('ArrowDown');
     key('ArrowDown');
     key('ArrowDown');
     key('ArrowDown');

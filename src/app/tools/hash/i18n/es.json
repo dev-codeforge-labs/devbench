@@ -1,0 +1,20 @@
+{
+  "title": "Hashes y sumas de comprobación",
+  "input": "Texto de entrada (UTF-8)",
+  "clearFile": "Quitar archivo",
+  "algorithm": "Algoritmo",
+  "legacy": "No usar para seguridad",
+  "key": "Clave HMAC (UTF-8)",
+  "run": "Calcular",
+  "cancel": "Cancelar",
+  "progress": "Progreso del cálculo",
+  "cancelled": "Cálculo cancelado.",
+  "failed": "No se pudo calcular el hash.",
+  "format": "Formato de salida",
+  "hexLower": "Hex (minúsculas)",
+  "hexUpper": "Hex (mayúsculas)",
+  "expected": "Hash esperado en el formato seleccionado",
+  "match": "Coincide",
+  "mismatch": "No coincide",
+  "keywords": "hash, suma de comprobación, resumen, integridad"
+}

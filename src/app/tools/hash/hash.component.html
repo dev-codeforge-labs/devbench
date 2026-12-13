@@ -1,0 +1,97 @@
+<app-tool-page [hasOptions]="true" [title]="'hash.title' | transloco">
+  <div tool-input>
+    <label class="field">
+      {{ 'hash.input' | transloco }}
+      <textarea
+        #source
+        [value]="text()"
+        (input)="setText(source.value)"
+        spellcheck="false"
+      ></textarea>
+    </label>
+    <app-file-drop (fileSelected)="setFile($event)" />
+    @if (file(); as selected) {
+      <p class="filename">{{ selected.name }}</p>
+      <button type="button" (click)="clearFile()">{{ 'hash.clearFile' | transloco }}</button>
+    }
+  </div>
+  <div tool-options>
+    <div class="controls">
+      <label class="field">
+        {{ 'hash.algorithm' | transloco }}
+        <select [ngModel]="algorithm()" (ngModelChange)="setAlgorithm($event)">
+          @for (option of algorithms; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </label>
+      @if (legacy()) {
+        <span class="badge warning">{{ 'hash.legacy' | transloco }}</span>
+      }
+      @if (usesKey()) {
+        <label class="field">
+          {{ 'hash.key' | transloco }}
+          <input
+            #keyInput
+            type="password"
+            autocomplete="off"
+            [value]="key()"
+            (input)="setKey(keyInput.value)"
+          />
+        </label>
+      }
+      <button type="button" (click)="run()" [disabled]="running()">
+        {{ 'hash.run' | transloco }}
+      </button>
+      @if (running()) {
+        <button type="button" (click)="cancel()">{{ 'hash.cancel' | transloco }}</button>
+      }
+    </div>
+    @if (running()) {
+      <progress
+        [attr.aria-label]="'hash.progress' | transloco"
+        [value]="progress()"
+        max="1"
+      ></progress>
+    }
+    <div aria-live="polite">
+      @if (status(); as message) {
+        <p>{{ 'hash.' + message | transloco }}</p>
+      }
+    </div>
+  </div>
+  <div tool-output>
+    <label class="field">
+      {{ 'hash.format' | transloco }}
+      <select [ngModel]="format()" (ngModelChange)="format.set($event)">
+        <option value="hex">{{ 'hash.hexLower' | transloco }}</option>
+        <option value="HEX">{{ 'hash.hexUpper' | transloco }}</option>
+        <option value="base64">Base64</option>
+      </select>
+    </label>
+    @if (output(); as value) {
+      <p class="digest" data-testid="digest">
+        <code>{{ value }}</code>
+      </p>
+      <app-copy-button [value]="value" />
+      <label class="field">
+        {{ 'hash.expected' | transloco }}
+        <input
+          #comparison
+          [value]="expected()"
+          (input)="expected.set(comparison.value)"
+          spellcheck="false"
+        />
+      </label>
+      <div role="status">
+        @if (expected().trim()) {
+          @if (matches()) {
+            <span class="badge match">{{ 'hash.match' | transloco }}</span>
+          } @else {
+            <span class="badge warning">{{ 'hash.mismatch' | transloco }}</span>
+          }
+        }
+      </div>
+    }
+  </div>
+</app-tool-page>

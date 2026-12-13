@@ -1,0 +1,20 @@
+{
+  "title": "Hachages et sommes de contrôle",
+  "input": "Texte à traiter (UTF-8)",
+  "clearFile": "Retirer le fichier",
+  "algorithm": "Algorithme",
+  "legacy": "Déconseillé pour la sécurité",
+  "key": "Clé HMAC (UTF-8)",
+  "run": "Calculer",
+  "cancel": "Annuler",
+  "progress": "Progression du calcul",
+  "cancelled": "Calcul annulé.",
+  "failed": "Impossible de calculer le condensat.",
+  "format": "Format de sortie",
+  "hexLower": "Hex (minuscules)",
+  "hexUpper": "Hex (majuscules)",
+  "expected": "Condensat attendu dans le format sélectionné",
+  "match": "Correspondance",
+  "mismatch": "Aucune correspondance",
+  "keywords": "hachage, somme de contrôle, condensat, intégrité"
+}

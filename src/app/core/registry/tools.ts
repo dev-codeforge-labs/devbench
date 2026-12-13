@@ -1,3 +1,4 @@
 export { decoder } from '../../tools/decoder/tool';
 export { jwt } from '../../tools/jwt/tool';
 export { jsonYaml } from '../../tools/json-yaml/tool';
+export { hash } from '../../tools/hash/tool';

@@ -7,7 +7,7 @@ Last updated: 2026-12-13 by Codex
 |---|---|---|
 | P0 Scaffolding | DONE | 4/4 |
 | P1 Core platform | DONE | 10/10 |
-| P2 Everyday tools | IN_PROGRESS | 3/9 |
+| P2 Everyday tools | IN_PROGRESS | 4/9 |
 | P3 Runtime diagnostics | TODO | 0/6 |
 | P4 Build and configuration | TODO | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
@@ -35,7 +35,7 @@ Last updated: 2026-12-13 by Codex
 | P2.S1 | Universal decoder (reference tool) | DONE | P1.S5, P1.S6, P1.S7, P1.S8, P1.S9, P1.S10 | 130/130 | | Replaced the demo and migrated its platform tests. Full units 82/82 (decoder 14/14), Chromium and Firefox E2E 47/47, bundle 1/1. Build, lint, i18n and coverage passed. Rechecked the decoder in both browsers after extending the timestamp override. E2E used installed browsers with MOZ_DISABLE_CONTENT_SANDBOX=1 for Firefox. |
 | P2.S2 | JWT inspector | DONE | P2.S1 | 115/115 | | Full units 104/104 (22 JWT), Chromium and Firefox E2E 10/10 (8 JWT and 2 registry privacy), bundle 1/1. Build, lint and i18n passed. Verified confirmation before sharing a token and exclusion of verification keys. Extended the palette keyboard test for the JWT entry. E2E used installed browsers with MOZ_DISABLE_CONTENT_SANDBOX=1 for Firefox. Stopped the run static server after all browser tests passed to complete teardown. |
 | P2.S3 | JSON and YAML workbench | DONE | P2.S1 | 136/136 | | Full units 129/129 (25 workbench), Chromium and Firefox E2E 6/6 (4 workbench and 2 registry privacy), bundle 1/1. Build, lint, i18n and licence checks passed. Both browsers formatted and downloaded the complete 20 MB file in a worker. Chromium recorded no main-thread task at or above 200 ms. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. |
-| P2.S4 | Hashes and checksums | TODO | P2.S1 | | | |
+| P2.S4 | Hashes and checksums | DONE | P2.S1 | 159/159 | | Full units 150/150 (21 hash), Chromium and Firefox E2E 8/8 (6 hash and 2 registry privacy), bundle 1/1. Build, lint and i18n passed. Both browsers verified progress, cancellation and a complete retry on a 100 MB file. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. The build reported a raw bundle warning at 335.29 kB, within the 350 kB error threshold. |
 | P2.S5 | UUID and ULID | TODO | P2.S1 | | | |
 | P2.S6 | Time and durations | TODO | P2.S1 | | | |
 | P2.S7 | Cron (Unix, Quartz, Spring) | TODO | P2.S6 | | | |
