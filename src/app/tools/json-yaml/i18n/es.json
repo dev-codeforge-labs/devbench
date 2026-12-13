@@ -1,0 +1,41 @@
+{
+  "title": "Banco de trabajo JSON y YAML",
+  "input": "Entrada",
+  "output": "Salida",
+  "inputFormat": "Formato de entrada",
+  "auto": "Detección automática",
+  "operation": "Operación",
+  "indent": "Sangría",
+  "tab": "Tabulación (solo JSON)",
+  "run": "Ejecutar",
+  "cancel": "Cancelar",
+  "progress": "Procesando la entrada",
+  "clearFile": "Quitar archivo",
+  "preview": "Vista previa. Descarga la salida completa.",
+  "valid": "El documento es válido.",
+  "syntax": "{{format}} no válido en la línea {{line}}, columna {{column}}.",
+  "invalidPath": "JSONPath no válido en la columna {{column}}.",
+  "failed": "No se pudo procesar el documento.",
+  "nonFinite": "Hay un número fuera del intervalo admitido.",
+  "operations": {
+    "format": "Formatear",
+    "minify": "Minificar",
+    "validate": "Validar",
+    "sort": "Ordenar claves",
+    "toJson": "Convertir a JSON",
+    "toYaml": "Convertir a YAML",
+    "query": "Extraer con JSONPath"
+  },
+  "hints": {
+    "trailingComma": "Elimina la coma final.",
+    "singleQuotes": "Usa comillas dobles.",
+    "comments": "Elimina el comentario."
+  },
+  "warnings": {
+    "bom": "Se eliminó la marca de orden de bytes UTF-8 (BOM).",
+    "yamlBoolean": "Los valores con apariencia de booleanos de YAML 1.1 (yes/no/on/off) se leen como cadenas.",
+    "yamlOctal": "Los valores con apariencia octal se leen como cadenas."
+  },
+  "matchJson": "Objeto o matriz JSON válidos",
+  "matchYaml": "Líneas YAML de clave y valor"
+}

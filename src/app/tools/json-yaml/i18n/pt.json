@@ -1,0 +1,41 @@
+{
+  "title": "Bancada de trabalho JSON e YAML",
+  "input": "Entrada",
+  "output": "Saída",
+  "inputFormat": "Formato de entrada",
+  "auto": "Deteção automática",
+  "operation": "Operação",
+  "indent": "Indentação",
+  "tab": "Tabulação (apenas JSON)",
+  "run": "Executar",
+  "cancel": "Cancelar",
+  "progress": "A processar a entrada",
+  "clearFile": "Remover ficheiro",
+  "preview": "Pré-visualização. Transfira a saída completa.",
+  "valid": "O documento é válido.",
+  "syntax": "{{format}} inválido na linha {{line}}, coluna {{column}}.",
+  "invalidPath": "JSONPath inválido na coluna {{column}}.",
+  "failed": "Não foi possível processar o documento.",
+  "nonFinite": "Um número está fora do intervalo suportado.",
+  "operations": {
+    "format": "Formatar",
+    "minify": "Minificar",
+    "validate": "Validar",
+    "sort": "Ordenar chaves",
+    "toJson": "Converter para JSON",
+    "toYaml": "Converter para YAML",
+    "query": "Extrair com JSONPath"
+  },
+  "hints": {
+    "trailingComma": "Remova a vírgula final.",
+    "singleQuotes": "Use aspas duplas.",
+    "comments": "Remova o comentário."
+  },
+  "warnings": {
+    "bom": "A marca de ordem de bytes UTF-8 (BOM) foi removida.",
+    "yamlBoolean": "Os valores semelhantes a booleanos do YAML 1.1 (yes/no/on/off) são lidos como cadeias de texto.",
+    "yamlOctal": "Os valores com aparência octal são lidos como cadeias de texto."
+  },
+  "matchJson": "Objeto ou matriz JSON válidos",
+  "matchYaml": "Linhas YAML de chave e valor"
+}

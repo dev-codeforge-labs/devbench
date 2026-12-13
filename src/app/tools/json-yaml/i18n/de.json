@@ -1,0 +1,41 @@
+{
+  "title": "JSON- und YAML-Werkbank",
+  "input": "Eingabe",
+  "output": "Ausgabe",
+  "inputFormat": "Eingabeformat",
+  "auto": "Automatisch erkennen",
+  "operation": "Aktion",
+  "indent": "Einrückung",
+  "tab": "Tabulator (nur JSON)",
+  "run": "Ausführen",
+  "cancel": "Abbrechen",
+  "progress": "Eingabe wird verarbeitet",
+  "clearFile": "Datei entfernen",
+  "preview": "Vorschau. Laden Sie die vollständige Ausgabe herunter.",
+  "valid": "Das Dokument ist gültig.",
+  "syntax": "Ungültiges {{format}} in Zeile {{line}}, Spalte {{column}}.",
+  "invalidPath": "Ungültiger JSONPath in Spalte {{column}}.",
+  "failed": "Das Dokument konnte nicht verarbeitet werden.",
+  "nonFinite": "Eine Zahl liegt außerhalb des unterstützten Bereichs.",
+  "operations": {
+    "format": "Formatieren",
+    "minify": "Minimieren",
+    "validate": "Validieren",
+    "sort": "Schlüssel sortieren",
+    "toJson": "In JSON umwandeln",
+    "toYaml": "In YAML umwandeln",
+    "query": "Mit JSONPath extrahieren"
+  },
+  "hints": {
+    "trailingComma": "Entfernen Sie das abschließende Komma.",
+    "singleQuotes": "Verwenden Sie doppelte Anführungszeichen.",
+    "comments": "Entfernen Sie den Kommentar."
+  },
+  "warnings": {
+    "bom": "Die UTF-8-Byte-Reihenfolge-Markierung (BOM) wurde entfernt.",
+    "yamlBoolean": "Werte wie YAML-1.1-Wahrheitswerte (yes/no/on/off) werden als Zeichenketten gelesen.",
+    "yamlOctal": "Oktal aussehende Werte werden als Zeichenketten gelesen."
+  },
+  "matchJson": "Gültiges JSON-Objekt oder -Array",
+  "matchYaml": "YAML-Schlüssel-Wert-Zeilen"
+}

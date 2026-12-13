@@ -201,3 +201,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** A confirmed share snapshot contains the token only. File tokens up to 256 KiB are available to the snapshot, which also follows the shared 32 KiB URL limit.
 - **Sources:** [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html), [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html), [Web Cryptography Level 2](https://www.w3.org/TR/webcrypto/#ecdsa).
 - **Affects:** P2.S2.
+
+### #33 — Workbench YAML schema and browser dependency
+- **Date:** 2026-12-13 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Bundle the MIT browser code from js-yaml 5.6 under the approved dependency in #11. Declare it as a build-time dependency because the deployed SPA uses the bundled library and does not ship its CLI or the CLI-only argparse dependency. Audit the browser library explicitly alongside the production dependency tree.
+- **Decision:** Use JSON_SCHEMA and one document for the workbench. Auto mode treats JSON-shaped input as JSON to preserve accurate errors for malformed JSON that YAML might accept. Explicit YAML mode accepts flow collections. The shared parseAny helper tries valid JSON first, then YAML.
+- **Decision:** A tab selection applies to JSON output. YAML uses two spaces with that selection. YAML minification uses compact flow collections. JSONPath returns a JSON array of matching values. Workbench file inputs are excluded from share links.
+- **Affects:** P2.S3, P2.S8, P4.S4.

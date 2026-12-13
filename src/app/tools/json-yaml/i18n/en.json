@@ -1,0 +1,41 @@
+{
+  "title": "JSON and YAML workbench",
+  "input": "Input",
+  "output": "Output",
+  "inputFormat": "Input format",
+  "auto": "Auto detect",
+  "operation": "Operation",
+  "indent": "Indentation",
+  "tab": "Tab (JSON only)",
+  "run": "Run",
+  "cancel": "Cancel",
+  "progress": "Processing input",
+  "clearFile": "Clear file",
+  "preview": "Showing a preview. Download the full output.",
+  "valid": "The document is valid.",
+  "syntax": "Invalid {{format}} at line {{line}}, column {{column}}.",
+  "invalidPath": "Invalid JSONPath at column {{column}}.",
+  "failed": "The document could not be processed.",
+  "nonFinite": "A number is outside the supported range.",
+  "operations": {
+    "format": "Format",
+    "minify": "Minify",
+    "validate": "Validate",
+    "sort": "Sort keys",
+    "toJson": "Convert to JSON",
+    "toYaml": "Convert to YAML",
+    "query": "Extract with JSONPath"
+  },
+  "hints": {
+    "trailingComma": "Remove the trailing comma.",
+    "singleQuotes": "Use double quotes.",
+    "comments": "Remove the comment."
+  },
+  "warnings": {
+    "bom": "The UTF-8 byte order mark (BOM) was removed.",
+    "yamlBoolean": "YAML 1.1 boolean-like values (yes/no/on/off) are read as strings.",
+    "yamlOctal": "Octal-looking values are read as strings."
+  },
+  "matchJson": "Valid JSON object or array",
+  "matchYaml": "YAML key-value lines"
+}

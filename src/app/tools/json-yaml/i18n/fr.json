@@ -1,0 +1,41 @@
+{
+  "title": "Atelier JSON et YAML",
+  "input": "Entrée",
+  "output": "Sortie",
+  "inputFormat": "Format d’entrée",
+  "auto": "Détection automatique",
+  "operation": "Opération",
+  "indent": "Indentation",
+  "tab": "Tabulation (JSON uniquement)",
+  "run": "Exécuter",
+  "cancel": "Annuler",
+  "progress": "Traitement de l’entrée",
+  "clearFile": "Retirer le fichier",
+  "preview": "Aperçu. Téléchargez la sortie complète.",
+  "valid": "Le document est valide.",
+  "syntax": "{{format}} invalide à la ligne {{line}}, colonne {{column}}.",
+  "invalidPath": "JSONPath invalide à la colonne {{column}}.",
+  "failed": "Le document n’a pas pu être traité.",
+  "nonFinite": "Un nombre dépasse la plage prise en charge.",
+  "operations": {
+    "format": "Mettre en forme",
+    "minify": "Minifier",
+    "validate": "Valider",
+    "sort": "Trier les clés",
+    "toJson": "Convertir en JSON",
+    "toYaml": "Convertir en YAML",
+    "query": "Extraire avec JSONPath"
+  },
+  "hints": {
+    "trailingComma": "Supprimez la virgule finale.",
+    "singleQuotes": "Utilisez des guillemets doubles.",
+    "comments": "Supprimez le commentaire."
+  },
+  "warnings": {
+    "bom": "La marque d’ordre des octets UTF-8 (BOM) a été supprimée.",
+    "yamlBoolean": "Les valeurs ressemblant à des booléens YAML 1.1 (yes/no/on/off) sont lues comme des chaînes.",
+    "yamlOctal": "Les valeurs d’apparence octale sont lues comme des chaînes."
+  },
+  "matchJson": "Objet ou tableau JSON valide",
+  "matchYaml": "Lignes clé-valeur YAML"
+}

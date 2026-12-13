@@ -1,0 +1,41 @@
+{
+  "title": "Banco di lavoro JSON e YAML",
+  "input": "Input",
+  "output": "Output",
+  "inputFormat": "Formato di input",
+  "auto": "Rilevamento automatico",
+  "operation": "Operazione",
+  "indent": "Rientro",
+  "tab": "Tabulazione (solo JSON)",
+  "run": "Esegui",
+  "cancel": "Annulla",
+  "progress": "Elaborazione dell’input",
+  "clearFile": "Rimuovi file",
+  "preview": "Anteprima. Scarica l’output completo.",
+  "valid": "Il documento è valido.",
+  "syntax": "{{format}} non valido alla riga {{line}}, colonna {{column}}.",
+  "invalidPath": "JSONPath non valido alla colonna {{column}}.",
+  "failed": "Non è stato possibile elaborare il documento.",
+  "nonFinite": "Un numero è fuori dall’intervallo supportato.",
+  "operations": {
+    "format": "Formatta",
+    "minify": "Minimizza",
+    "validate": "Convalida",
+    "sort": "Ordina le chiavi",
+    "toJson": "Converti in JSON",
+    "toYaml": "Converti in YAML",
+    "query": "Estrai con JSONPath"
+  },
+  "hints": {
+    "trailingComma": "Rimuovi la virgola finale.",
+    "singleQuotes": "Usa le virgolette doppie.",
+    "comments": "Rimuovi il commento."
+  },
+  "warnings": {
+    "bom": "Il marcatore dell’ordine dei byte UTF-8 (BOM) è stato rimosso.",
+    "yamlBoolean": "I valori simili ai booleani di YAML 1.1 (yes/no/on/off) vengono letti come stringhe.",
+    "yamlOctal": "I valori con aspetto ottale vengono letti come stringhe."
+  },
+  "matchJson": "Oggetto o array JSON valido",
+  "matchYaml": "Righe YAML con chiave e valore"
+}

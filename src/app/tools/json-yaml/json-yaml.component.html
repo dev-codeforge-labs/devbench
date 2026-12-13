@@ -1,0 +1,134 @@
+<app-tool-page [title]="'json-yaml.title' | transloco">
+  <div tool-input>
+    <label for="json-yaml-input">{{ 'json-yaml.input' | transloco }}</label>
+    <textarea
+      id="json-yaml-input"
+      #source
+      [value]="text()"
+      (input)="setText(source.value)"
+      spellcheck="false"
+    ></textarea>
+    <app-file-drop (fileSelected)="setFile($event)" />
+    @if (file(); as selected) {
+      <p class="filename">{{ selected.name }}</p>
+      <button type="button" (click)="setText('')">{{ 'json-yaml.clearFile' | transloco }}</button>
+    }
+    <form class="controls" (ngSubmit)="run()">
+      <label>
+        {{ 'json-yaml.inputFormat' | transloco }}
+        <select
+          name="format"
+          [ngModel]="options().format"
+          (ngModelChange)="updateOptions({ format: $event })"
+        >
+          <option value="auto">{{ 'json-yaml.auto' | transloco }}</option>
+          <option value="json">JSON</option>
+          <option value="yaml">YAML</option>
+        </select>
+      </label>
+      <label>
+        {{ 'json-yaml.operation' | transloco }}
+        <select
+          name="operation"
+          [ngModel]="options().operation"
+          (ngModelChange)="updateOptions({ operation: $event })"
+        >
+          @for (id of operationIds; track id) {
+            <option [value]="id">{{ 'json-yaml.operations.' + id | transloco }}</option>
+          }
+        </select>
+      </label>
+      @if (options().operation !== 'validate' && options().operation !== 'minify') {
+        <label>
+          {{ 'json-yaml.indent' | transloco }}
+          <select
+            name="indent"
+            [ngModel]="options().indent"
+            (ngModelChange)="updateOptions({ indent: $event })"
+          >
+            <option [ngValue]="2">2</option>
+            <option [ngValue]="4">4</option>
+            <option [ngValue]="'\t'">{{ 'json-yaml.tab' | transloco }}</option>
+          </select>
+        </label>
+      }
+      @if (options().operation === 'query') {
+        <label>
+          JSONPath
+          <input
+            name="path"
+            [ngModel]="options().path"
+            (ngModelChange)="updateOptions({ path: $event })"
+            spellcheck="false"
+          />
+        </label>
+      }
+      <button type="submit" [disabled]="processing()">{{ 'json-yaml.run' | transloco }}</button>
+    </form>
+  </div>
+  <div tool-output [attr.aria-busy]="processing()">
+    <h3>{{ 'json-yaml.output' | transloco }}</h3>
+    @if (processing()) {
+      <progress
+        [value]="progress()"
+        max="1"
+        [attr.aria-label]="'json-yaml.progress' | transloco"
+      ></progress>
+      <button type="button" (click)="cancel()">{{ 'json-yaml.cancel' | transloco }}</button>
+    }
+    @if (result(); as output) {
+      @switch (output.kind) {
+        @case ('output') {
+          @if (output.download) {
+            <p>{{ 'json-yaml.preview' | transloco }}</p>
+          }
+          <app-code-editor
+            [label]="'json-yaml.output' | transloco"
+            [language]="output.format"
+            [readOnly]="true"
+            [value]="output.text"
+          />
+          @if (!output.download) {
+            <app-copy-button [value]="output.text" />
+          }
+          <app-download-button
+            [value]="output.download ?? output.text"
+            [filename]="'output.' + output.format"
+          />
+        }
+        @case ('valid') {
+          <p role="status">{{ 'json-yaml.valid' | transloco }}</p>
+        }
+        @case ('syntax') {
+          <p role="alert">
+            {{
+              'json-yaml.syntax'
+                | transloco
+                  : {
+                      format: output.format.toUpperCase(),
+                      line: output.line,
+                      column: output.column,
+                    }
+            }}
+            @if (output.hint) {
+              {{ 'json-yaml.hints.' + output.hint | transloco }}
+            }
+          </p>
+        }
+        @case ('path') {
+          <p role="alert">{{ 'json-yaml.invalidPath' | transloco: { column: output.column } }}</p>
+        }
+        @default {
+          <p role="alert">{{ 'json-yaml.' + output.kind | transloco }}</p>
+        }
+      }
+      @if ((output.kind === 'output' || output.kind === 'valid') && output.warnings.length) {
+        <ul aria-live="polite">
+          @for (warning of output.warnings; track warning) {
+            <li>{{ 'json-yaml.warnings.' + warning | transloco }}</li>
+          }
+        </ul>
+      }
+    }
+  </div>
+</app-tool-page>

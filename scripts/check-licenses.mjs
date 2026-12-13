@@ -28,6 +28,9 @@ function main() {
   try { tree=JSON.parse((platform() === 'win32' ? execSync('npm.cmd ls --omit=dev --all --long --json',{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}) : execFileSync('npm',['ls','--omit=dev','--all','--long','--json'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}))); }
   catch(error) { if (!error.stdout) { console.error(`Unable to inspect production dependencies: ${error.message}`); process.exitCode=1; return; } tree=JSON.parse(error.stdout.toString()); }
   const rejected=checkProductionLicenses(tree);
+  // Angular bundles the MIT browser library. Its CLI dependency is build-time only.
+  const yaml=JSON.parse(readFileSync(require.resolve('js-yaml/package.json'),'utf8'));
+  if (!isAllowed(yaml.license)) rejected.push(yaml);
   if (rejected.length) { console.error('Disallowed or unknown production dependency licences:'); for (const x of rejected) console.error(`  ${x.name}@${x.version}: ${x.license ?? 'unknown'}`); process.exitCode=1; }
   else console.log('All production dependency licences are allowed.');
 }
