@@ -1,0 +1,53 @@
+.field {
+  display: grid;
+  gap: 0.3rem;
+  margin-block: 0.6rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+app-copy-button {
+  margin-inline-start: 0.5rem;
+}
+
+.pin,
+.zones li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pin .field {
+  flex: 1;
+}
+
+.zones {
+  padding: 0;
+  list-style: none;
+}
+
+.zones li {
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--mat-sys-outline-variant);
+}
+
+.zones strong {
+  overflow-wrap: anywhere;
+}

@@ -1,4 +1,4 @@
-﻿import { Dialog } from '@angular/cdk/dialog';
+import { Dialog } from '@angular/cdk/dialog';
 import { ApplicationInitStatus, ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -44,11 +44,15 @@ describe('Palette', () => {
     await down('palette-tool-hash');
     await down('palette-tool-json-yaml');
     await down('palette-tool-jwt');
+    await down('palette-tool-time');
     await down('palette-tool-uuid');
     await down('palette-action-home');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-uuid');
+    key('ArrowUp');
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(selected()).toBe('palette-tool-time');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-jwt');
@@ -61,7 +65,7 @@ describe('Palette', () => {
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-decoder');
-    for (let i = 0; i < 5; i++) key('ArrowDown');
+    for (let i = 0; i < 6; i++) key('ArrowDown');
     key('Enter');
     expect(home).toHaveBeenCalledOnce();
     expect(settings).not.toHaveBeenCalled();

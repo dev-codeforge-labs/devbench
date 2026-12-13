@@ -215,3 +215,12 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Compare digests in the selected output format. Ignore surrounding whitespace in both formats and letter case in hex.
 - **Decision:** Share snapshots contain the text input, algorithm and output format. File bytes, HMAC keys and expected digests are excluded.
 - **Affects:** P2.S4.
+
+
+### #35 - Timestamp inference, pinned zones and amount conversion
+- **Date:** 2026-12-13 | **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Preserve instants to the nanosecond. Infer the unit by the magnitude of the integral part, with an explicit override for ambiguous values. Suggest the tool for 10-, 13-, 16- and 19-digit epochs from 1900 up to 2200 UTC and valid extended ISO calendar dates. Use the selected zone for dates and times without an offset, defaulting to UTC.
+- **Decision:** Keep pinned IANA zones in browser preferences. Shared URLs include the input zone, both timestamps and their epoch units, and the duration input and mode.
+- **Decision:** Interpret day-only amounts as fixed 24-hour durations in Auto mode. Treat years and months as calendar units and interpret whole ISO weeks as calendar days in Auto mode. The Calendar period option disambiguates day-only periods. Accept human amounts using active-locale unit names and common abbreviations. Mixed-sign calendar fields retain the Java Period and human representations.
+- **Sources:** [JDK 21 ZonedDateTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/ZonedDateTime.html), [Duration](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Duration.html), [Period](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Period.html).
+- **Affects:** P2.S6, shared time utilities for P2.S7.

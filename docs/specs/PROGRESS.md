@@ -7,7 +7,7 @@ Last updated: 2026-12-13 by Codex
 |---|---|---|
 | P0 Scaffolding | DONE | 4/4 |
 | P1 Core platform | DONE | 10/10 |
-| P2 Everyday tools | IN_PROGRESS | 5/9 |
+| P2 Everyday tools | IN_PROGRESS | 6/9 |
 | P3 Runtime diagnostics | TODO | 0/6 |
 | P4 Build and configuration | TODO | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
@@ -37,7 +37,7 @@ Last updated: 2026-12-13 by Codex
 | P2.S3 | JSON and YAML workbench | DONE | P2.S1 | 136/136 | | Full units 129/129 (25 workbench), Chromium and Firefox E2E 6/6 (4 workbench and 2 registry privacy), bundle 1/1. Build, lint, i18n and licence checks passed. Both browsers formatted and downloaded the complete 20 MB file in a worker. Chromium recorded no main-thread task at or above 200 ms. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. |
 | P2.S4 | Hashes and checksums | DONE | P2.S1 | 159/159 | | Full units 150/150 (21 hash), Chromium and Firefox E2E 8/8 (6 hash and 2 registry privacy), bundle 1/1. Build, lint and i18n passed. Both browsers verified progress, cancellation and a complete retry on a 100 MB file. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. The build reported a raw bundle warning at 335.29 kB, within the 350 kB error threshold. |
 | P2.S5 | UUID and ULID | DONE | P2.S1 | 155/155 |  | Host build and E2E suite passed; see host-e2e log |
-| P2.S6 | Time and durations | TODO | P2.S1 | | | |
+| P2.S6 | Time and durations | DONE | P2.S1 | 180/180 | | Full units 173/173 (18 Time), Chromium and Firefox E2E 6/6 (4 Time and 2 registry privacy), bundle 1/1. Build, lint and i18n passed. Verified 26 fixture rows captured with JDK 21.0.10. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. Stopped the run static server after the browser tests passed to complete teardown. Build reported a raw bundle warning at 342.28 kB, within the 350 kB error threshold. |
 | P2.S7 | Cron (Unix, Quartz, Spring) | TODO | P2.S6 | | | |
 | P2.S8 | Text, JSON and YAML diff | TODO | P2.S3 | | | |
 | P2.S9 | Java string escaping | TODO | P2.S1 | | | |

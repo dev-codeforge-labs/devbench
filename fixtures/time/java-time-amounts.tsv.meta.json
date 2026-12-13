@@ -1,0 +1,7 @@
+{
+  "command": "java fixtures/generators/TimeAmounts.java",
+  "tool": "java",
+  "toolVersion": "21.0.10",
+  "producedAt": "2026-12-13T13:04:31.603Z",
+  "synthetic": false
+}

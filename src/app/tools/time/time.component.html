@@ -1,0 +1,154 @@
+<app-tool-page [title]="'time.title' | transloco">
+  <div tool-input>
+    <h3>{{ 'time.timestamps' | transloco }}</h3>
+    <label class="field">
+      {{ 'time.timestamp' | transloco }}
+      <input [(ngModel)]="text" placeholder="1704067200" spellcheck="false" />
+    </label>
+    <label class="field">
+      {{ 'time.epochUnit' | transloco }}
+      <select [(ngModel)]="unit">
+        @for (option of epochOptions; track option) {
+          <option [value]="option">
+            {{ option === 'auto' ? ('time.auto' | transloco) : option }}
+          </option>
+        }
+      </select>
+    </label>
+    <label class="field">
+      {{ 'time.inputZone' | transloco }}
+      <input [(ngModel)]="inputZone" list="time-zones" spellcheck="false" />
+    </label>
+    <p>{{ 'time.timestampHelp' | transloco }}</p>
+    @if (parsed().status === 'invalid') {
+      <p role="alert">{{ 'time.invalidTimestamp' | transloco }}</p>
+    }
+
+    <h3>{{ 'time.difference' | transloco }}</h3>
+    <label class="field">
+      {{ 'time.endTimestamp' | transloco }}
+      <input [(ngModel)]="otherText" spellcheck="false" />
+    </label>
+    <label class="field">
+      {{ 'time.endEpochUnit' | transloco }}
+      <select [(ngModel)]="otherUnit">
+        @for (option of epochOptions; track option) {
+          <option [value]="option">
+            {{ option === 'auto' ? ('time.auto' | transloco) : option }}
+          </option>
+        }
+      </select>
+    </label>
+    <p>{{ 'time.differenceHelp' | transloco }}</p>
+    @let end = other();
+    @if (end.status === 'invalid') {
+      <p role="alert">{{ 'time.invalidTimestamp' | transloco }}</p>
+    } @else if (end.status === 'valid' && end.value.kind !== 'exact') {
+      <p role="status">{{ 'time.' + end.value.kind | transloco }}</p>
+    }
+    @if (difference(); as result) {
+      <p data-testid="difference">
+        <strong>{{ result.human }}</strong> · <code>{{ result.java }}</code>
+      </p>
+    }
+
+    <h3>{{ 'time.amounts' | transloco }}</h3>
+    <label class="field">
+      {{ 'time.amount' | transloco }}
+      <input [(ngModel)]="amount" placeholder="PT1H30M / 1 h 30 min / P1Y2M" spellcheck="false" />
+    </label>
+    <label class="field">
+      {{ 'time.amountMode' | transloco }}
+      <select [(ngModel)]="amountMode">
+        @for (mode of amountModes; track mode) {
+          <option [value]="mode">{{ 'time.' + mode | transloco }}</option>
+        }
+      </select>
+    </label>
+    @let convertedAmount = duration();
+    @if (convertedAmount.status === 'invalid') {
+      <p role="alert">{{ 'time.invalidAmount' | transloco }}</p>
+    } @else if (convertedAmount.status === 'valid') {
+      <dl>
+        <dt>{{ 'time.human' | transloco }}</dt>
+        <dd>{{ convertedAmount.value.human }}</dd>
+        @if (convertedAmount.value.iso; as iso) {
+          <dt>ISO 8601</dt>
+          <dd>
+            <code>{{ iso }}</code>
+          </dd>
+        }
+        <dt>{{ convertedAmount.value.kind === 'period' ? 'Java Period' : 'Java Duration' }}</dt>
+        <dd>
+          <code>{{ convertedAmount.value.java }}</code>
+        </dd>
+      </dl>
+    }
+  </div>
+
+  <div tool-output>
+    @if (converted(); as result) {
+      @if (result.kind !== 'exact') {
+        <p role="status">{{ 'time.' + result.kind | transloco }}</p>
+      }
+      <dl>
+        <dt>ISO 8601 (UTC)</dt>
+        <dd>
+          <code data-testid="iso-instant">{{ result.iso }}</code
+          ><app-copy-button [value]="result.iso" />
+        </dd>
+        @for (value of result.epoch; track value.unit) {
+          <dt>Epoch ({{ value.unit }})</dt>
+          <dd>
+            <code>{{ value.value }}</code
+            ><app-copy-button [value]="value.value" />
+          </dd>
+        }
+      </dl>
+    }
+
+    <h3>{{ 'time.pinnedZones' | transloco }}</h3>
+    <form class="pin" (ngSubmit)="pinZone()">
+      <label class="field">
+        {{ 'time.zoneToPin' | transloco }}
+        <input
+          [ngModel]="zoneToPin()"
+          (ngModelChange)="zoneToPin.set($event); zoneError.set(false)"
+          name="zone"
+          list="time-zones"
+          placeholder="Europe/Madrid"
+          spellcheck="false"
+        />
+      </label>
+      <button type="submit" [disabled]="!zoneToPin().trim()">{{ 'time.pin' | transloco }}</button>
+    </form>
+    @if (zoneError()) {
+      <p role="alert">{{ 'time.invalidZone' | transloco }}</p>
+    }
+    <datalist id="time-zones">
+      <option value="UTC"></option>
+      @for (zone of zoneSuggestions; track zone) {
+        <option [value]="zone"></option>
+      }
+    </datalist>
+    <ul class="zones">
+      @for (zone of zones(); track zone; let index = $index) {
+        <li data-testid="zone-row">
+          <div>
+            <strong>{{ zone }}</strong>
+            @if (converted(); as result) {
+              <div>{{ result.zones[index].value }}</div>
+            }
+          </div>
+          <button
+            type="button"
+            (click)="unpinZone(zone)"
+            [attr.aria-label]="'time.unpinZone' | transloco: { zone }"
+          >
+            {{ 'time.unpin' | transloco }}
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+</app-tool-page>
