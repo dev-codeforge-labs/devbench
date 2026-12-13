@@ -1,0 +1,58 @@
+{
+  "title": "Ispettore JWT",
+  "input": "Token JWT",
+  "matchCompact": "JWS compatto con intestazione JSON",
+  "header": "Intestazione",
+  "payload": "Payload",
+  "preview": "Anteprima. Scarica il JSON completo.",
+  "encrypted": "Questo JWE è cifrato. È visibile solo la sua intestazione protetta.",
+  "expired": "Scaduto",
+  "warnings": "Avvisi",
+  "claims": "Attributi",
+  "invalidDate": "È prevista una data numerica in secondi dall’epoca Unix.",
+  "verifyTitle": "Verifica della firma",
+  "keyFormat": "Formato della chiave",
+  "key": "Chiave di verifica",
+  "verify": "Verifica firma",
+  "progress": "Elaborazione del token",
+  "cancel": "Annulla",
+  "format": {
+    "text": "Segreto HMAC (testo)",
+    "base64": "Segreto HMAC (Base64)",
+    "pem": "Chiave pubblica o certificato (PEM)",
+    "jwk": "JWK o JWKS"
+  },
+  "result": {
+    "valid": "Firma valida per la chiave fornita.",
+    "invalidSignature": "La firma non corrisponde al token e alla chiave.",
+    "invalidToken": "Inserisci un JWT compatto valido.",
+    "invalidKey": "La chiave non è valida, è incompatibile o non corrisponde a un identificatore di chiave univoco.",
+    "unsupportedAlgorithm": "Questo algoritmo di firma non può essere verificato.",
+    "unsupportedHeader": "Il token usa un’estensione critica dell’intestazione che l’ispettore non supporta.",
+    "unavailable": "Il browser non ha potuto eseguire la verifica richiesta."
+  },
+  "warning": {
+    "unsigned": "L’algoritmo è none. Il token è privo di firma.",
+    "shortSecret": "Il segreto HMAC è più corto di 32 byte.",
+    "missingExpiration": "Manca l’attributo exp.",
+    "longLifetime": "La validità del token supera le 24 ore.",
+    "futureNotBefore": "Il token non può essere usato prima della data futura indicata da nbf.",
+    "traversalKid": "L’identificatore kid contiene uno schema di attraversamento delle directory.",
+    "remoteJku": "L’intestazione jku punta a un insieme di chiavi esterno. DevBench non lo carica mai.",
+    "remoteX5u": "L’intestazione x5u punta a un certificato esterno. DevBench non lo carica mai."
+  },
+  "claim": {
+    "iss": "Emittente del token.",
+    "sub": "Soggetto identificato dal token.",
+    "aud": "Destinatari previsti del token.",
+    "exp": "Momento a partire dal quale il token è scaduto.",
+    "nbf": "Momento prima del quale il token non è valido.",
+    "iat": "Momento in cui il token è stato emesso.",
+    "jti": "Identificatore univoco del token.",
+    "azp": "Parte autorizzata a cui è stato emesso il token.",
+    "scope": "Ambiti di accesso associati al token.",
+    "roles": "Ruoli assegnati al soggetto.",
+    "groups": "Gruppi associati al soggetto.",
+    "tid": "Identificatore del tenant."
+  }
+}

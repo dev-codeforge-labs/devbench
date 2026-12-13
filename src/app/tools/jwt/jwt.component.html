@@ -1,0 +1,139 @@
+<app-tool-page [title]="'jwt.title' | transloco">
+  <div tool-input>
+    <label for="jwt-token">{{ 'jwt.input' | transloco }}</label>
+    <textarea
+      id="jwt-token"
+      #tokenInput
+      spellcheck="false"
+      autocomplete="off"
+      [value]="text()"
+      (input)="inspect(tokenInput.value)"
+    ></textarea>
+    <app-file-drop (fileSelected)="inspect($event)" />
+    @if (fileName()) {
+      <p>{{ fileName() }}</p>
+    }
+
+    @if (inspection().kind === 'jws') {
+      <fieldset>
+        <legend>{{ 'jwt.verifyTitle' | transloco }}</legend>
+        <label for="jwt-key-format">{{ 'jwt.keyFormat' | transloco }}</label>
+        <select
+          id="jwt-key-format"
+          #format
+          [value]="keyFormat()"
+          (change)="selectFormat(format.value)"
+        >
+          @for (option of formats; track option) {
+            <option [value]="option">{{ 'jwt.format.' + option | transloco }}</option>
+          }
+        </select>
+        <label for="jwt-key">{{ 'jwt.key' | transloco }}</label>
+        @if (keyFormat() === 'text' || keyFormat() === 'base64') {
+          <input
+            id="jwt-key"
+            #secret
+            type="password"
+            autocomplete="off"
+            [value]="key()"
+            (input)="changeKey(secret.value)"
+          />
+        } @else {
+          <textarea
+            id="jwt-key"
+            #publicKey
+            autocomplete="off"
+            spellcheck="false"
+            [value]="key()"
+            (input)="changeKey(publicKey.value)"
+          ></textarea>
+        }
+        <button type="button" [disabled]="!key() || !!processing()" (click)="verify()">
+          {{ 'jwt.verify' | transloco }}
+        </button>
+        @if (verification(); as result) {
+          <p role="status">{{ 'jwt.result.' + result.status | transloco }}</p>
+        }
+      </fieldset>
+    }
+  </div>
+
+  <div tool-output>
+    @if (processing()) {
+      <progress
+        [value]="progress()"
+        max="1"
+        [attr.aria-label]="'jwt.progress' | transloco"
+      ></progress>
+      <button type="button" (click)="cancel()">{{ 'jwt.cancel' | transloco }}</button>
+    }
+    @let result = inspection();
+    @if (result.kind === 'invalid') {
+      <p role="alert">{{ 'jwt.result.invalidToken' | transloco }}</p>
+    }
+    @if ('header' in result) {
+      <h3>{{ 'jwt.header' | transloco }}</h3>
+      <pre>{{ result.header.text }}</pre>
+      @if (result.header.download; as download) {
+        <p>{{ 'jwt.preview' | transloco }}</p>
+        <app-download-button [value]="download" filename="jwt-header.json" />
+      }
+      @if (result.kind === 'jwe') {
+        <p role="status">{{ 'jwt.encrypted' | transloco }}</p>
+      }
+      @if (result.payload; as payload) {
+        <h3>{{ 'jwt.payload' | transloco }}</h3>
+        <pre>{{ payload.text }}</pre>
+        @if (payload.download; as download) {
+          <p>{{ 'jwt.preview' | transloco }}</p>
+          <app-download-button [value]="download" filename="jwt-payload.json" />
+        }
+      }
+
+      @let expiration = result.times.exp;
+      @let notBefore = result.times.nbf;
+      @if (typeof expiration === 'number' && expiration <= now()) {
+        <p role="status">
+          <strong class="badge">{{ 'jwt.expired' | transloco }}</strong>
+        </p>
+      }
+      @let premature = typeof notBefore === 'number' && notBefore > now();
+      @let shortSecret = verification()?.shortSecret;
+      @if (result.warnings.length || premature || shortSecret) {
+        <h3>{{ 'jwt.warnings' | transloco }}</h3>
+        <ul>
+          @for (warning of result.warnings; track warning) {
+            <li>{{ 'jwt.warning.' + warning | transloco }}</li>
+          }
+          @if (premature) {
+            <li>{{ 'jwt.warning.futureNotBefore' | transloco }}</li>
+          }
+          @if (shortSecret) {
+            <li>{{ 'jwt.warning.shortSecret' | transloco }}</li>
+          }
+        </ul>
+      }
+      @if (result.claims.length) {
+        <h3>{{ 'jwt.claims' | transloco }}</h3>
+        <dl>
+          @for (name of result.claims; track name) {
+            <dt>
+              <code>{{ name }}</code>
+            </dt>
+            <dd>
+              {{ 'jwt.claim.' + name | transloco }}
+              @if (name === 'exp' || name === 'nbf' || name === 'iat') {
+                @let time = result.times[name];
+                @if (typeof time === 'number') {
+                  <div>{{ absoluteTime(time) }} · {{ relativeTime(time) }}</div>
+                } @else {
+                  <div>{{ 'jwt.invalidDate' | transloco }}</div>
+                }
+              }
+            </dd>
+          }
+        </dl>
+      }
+    }
+  </div>
+</app-tool-page>

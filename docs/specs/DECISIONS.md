@@ -193,3 +193,11 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Count a validated JSON object or array as the final layer and preserve its original text, including large integer literals. Apply forced and skipped codecs by zero-based layer index. Stopping keeps the selected layer's output.
 - **Decision:** Preserve binary output for download. Show at most 4,096 bytes in the hex viewer. For text above 65,536 characters, show the final 4,096 characters and offer the full text as a download. Limit each inflated layer to the existing 200 MB file limit.
 - **Affects:** P2.S1.
+
+### #32 — JWT verification and lifetime
+- **Date:** 2026-12-13 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Pass JOSE's fixed-width ECDSA signature directly to WebCrypto, which uses the same byte representation. Certificate PEM supplies the public key for the signature check. A JWKS must contain one matching `kid`.
+- **Decision:** Measure token lifetime from `iat` when valid and use `nbf` as the fallback. Measure a supplied HMAC secret by its byte length after UTF-8 encoding or Base64 decoding.
+- **Decision:** A confirmed share snapshot contains the token only. File tokens up to 256 KiB are available to the snapshot, which also follows the shared 32 KiB URL limit.
+- **Sources:** [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html), [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html), [Web Cryptography Level 2](https://www.w3.org/TR/webcrypto/#ecdsa).
+- **Affects:** P2.S2.

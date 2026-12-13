@@ -1,0 +1,58 @@
+{
+  "title": "JWT-Inspektor",
+  "input": "JWT-Token",
+  "matchCompact": "Kompaktes JWS mit JSON-Header",
+  "header": "Header",
+  "payload": "Nutzdaten",
+  "preview": "Vorschau. Vollständiges JSON herunterladen.",
+  "encrypted": "Dieses JWE ist verschlüsselt. Nur sein geschützter Header ist sichtbar.",
+  "expired": "Abgelaufen",
+  "warnings": "Warnungen",
+  "claims": "Claims",
+  "invalidDate": "Erwartet wird ein numerisches Datum in Sekunden seit der Unix-Epoche.",
+  "verifyTitle": "Signaturprüfung",
+  "keyFormat": "Schlüsselformat",
+  "key": "Prüfschlüssel",
+  "verify": "Signatur prüfen",
+  "progress": "Token wird verarbeitet",
+  "cancel": "Abbrechen",
+  "format": {
+    "text": "HMAC-Geheimnis (Text)",
+    "base64": "HMAC-Geheimnis (Base64)",
+    "pem": "Öffentlicher Schlüssel oder Zertifikat (PEM)",
+    "jwk": "JWK oder JWKS"
+  },
+  "result": {
+    "valid": "Gültige Signatur für den angegebenen Schlüssel.",
+    "invalidSignature": "Die Signatur passt nicht zum Token und zum Schlüssel.",
+    "invalidToken": "Geben Sie ein gültiges kompaktes JWT ein.",
+    "invalidKey": "Der Schlüssel ist ungültig, inkompatibel oder keiner eindeutigen Schlüssel-ID zugeordnet.",
+    "unsupportedAlgorithm": "Dieser Signaturalgorithmus kann nicht geprüft werden.",
+    "unsupportedHeader": "Dieses Token verwendet eine kritische Header-Erweiterung, die der Inspektor nicht unterstützt.",
+    "unavailable": "Der Browser konnte die angeforderte Prüfung nicht durchführen."
+  },
+  "warning": {
+    "unsigned": "Der Algorithmus ist none. Das Token ist unsigniert.",
+    "shortSecret": "Das HMAC-Geheimnis ist kürzer als 32 Byte.",
+    "missingExpiration": "Der Claim exp fehlt.",
+    "longLifetime": "Die Gültigkeitsdauer des Tokens beträgt mehr als 24 Stunden.",
+    "futureNotBefore": "Das Token ist erst ab dem zukünftigen Zeitpunkt in nbf verwendbar.",
+    "traversalKid": "Die Schlüssel-ID kid enthält ein Muster zur Verzeichnistraversierung.",
+    "remoteJku": "Der Header jku verweist auf einen externen Schlüsselsatz. DevBench lädt ihn nie.",
+    "remoteX5u": "Der Header x5u verweist auf ein externes Zertifikat. DevBench lädt es nie."
+  },
+  "claim": {
+    "iss": "Aussteller des Tokens.",
+    "sub": "Das durch das Token identifizierte Subjekt.",
+    "aud": "Vorgesehene Empfänger des Tokens.",
+    "exp": "Zeitpunkt, ab dem das Token abgelaufen ist.",
+    "nbf": "Zeitpunkt, vor dem das Token ungültig ist.",
+    "iat": "Zeitpunkt der Ausstellung des Tokens.",
+    "jti": "Eindeutige Kennung des Tokens.",
+    "azp": "Autorisierte Partei, für die das Token ausgestellt wurde.",
+    "scope": "Mit dem Token verbundene Zugriffsbereiche.",
+    "roles": "Dem Subjekt zugewiesene Rollen.",
+    "groups": "Gruppen, denen das Subjekt zugeordnet ist.",
+    "tid": "Mandantenkennung."
+  }
+}

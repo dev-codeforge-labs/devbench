@@ -1,0 +1,58 @@
+{
+  "title": "JWT inspector",
+  "input": "JWT token",
+  "matchCompact": "Compact JWS with a JSON header",
+  "header": "Header",
+  "payload": "Payload",
+  "preview": "Showing a preview. Download the complete JSON.",
+  "encrypted": "This JWE is encrypted. Only its protected header is visible.",
+  "expired": "Expired",
+  "warnings": "Warnings",
+  "claims": "Claims",
+  "invalidDate": "Expected a numeric date in seconds since the Unix epoch.",
+  "verifyTitle": "Signature verification",
+  "keyFormat": "Key format",
+  "key": "Verification key",
+  "verify": "Verify signature",
+  "progress": "Processing token",
+  "cancel": "Cancel",
+  "format": {
+    "text": "HMAC secret (text)",
+    "base64": "HMAC secret (Base64)",
+    "pem": "Public key or certificate (PEM)",
+    "jwk": "JWK or JWKS"
+  },
+  "result": {
+    "valid": "Valid signature for the supplied key.",
+    "invalidSignature": "The signature does not match the token and key.",
+    "invalidToken": "Enter a valid compact JWT.",
+    "invalidKey": "The key is invalid, incompatible, or does not match a unique key ID.",
+    "unsupportedAlgorithm": "This signature algorithm cannot be verified.",
+    "unsupportedHeader": "This token uses a critical header extension the inspector does not support.",
+    "unavailable": "This browser could not perform the requested verification."
+  },
+  "warning": {
+    "unsigned": "The algorithm is none. The token is unsigned.",
+    "shortSecret": "The HMAC secret is shorter than 32 bytes.",
+    "missingExpiration": "The exp claim is missing.",
+    "longLifetime": "The token lifetime exceeds 24 hours.",
+    "futureNotBefore": "The token cannot be used before its future nbf date.",
+    "traversalKid": "The kid contains a path traversal pattern.",
+    "remoteJku": "The jku header points to an external key set. DevBench never loads it.",
+    "remoteX5u": "The x5u header points to an external certificate. DevBench never loads it."
+  },
+  "claim": {
+    "iss": "Issuer of the token.",
+    "sub": "Subject identified by the token.",
+    "aud": "Intended recipients of the token.",
+    "exp": "Time at or after which the token expires.",
+    "nbf": "Time before which the token is not valid.",
+    "iat": "Time at which the token was issued.",
+    "jti": "Unique identifier for the token.",
+    "azp": "Authorized party the token was issued to.",
+    "scope": "Access scopes associated with the token.",
+    "roles": "Roles assigned to the subject.",
+    "groups": "Groups associated with the subject.",
+    "tid": "Tenant identifier."
+  }
+}

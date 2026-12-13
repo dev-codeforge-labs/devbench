@@ -1,0 +1,58 @@
+{
+  "title": "Inspetor de JWT",
+  "input": "Token JWT",
+  "matchCompact": "JWS compacto com cabeçalho JSON",
+  "header": "Cabeçalho",
+  "payload": "Carga útil",
+  "preview": "Pré-visualização. Transfira o JSON completo.",
+  "encrypted": "Este JWE está cifrado. Apenas o cabeçalho protegido está visível.",
+  "expired": "Expirado",
+  "warnings": "Avisos",
+  "claims": "Atributos",
+  "invalidDate": "É esperada uma data numérica em segundos desde a época Unix.",
+  "verifyTitle": "Verificação da assinatura",
+  "keyFormat": "Formato da chave",
+  "key": "Chave de verificação",
+  "verify": "Verificar assinatura",
+  "progress": "A processar o token",
+  "cancel": "Cancelar",
+  "format": {
+    "text": "Segredo HMAC (texto)",
+    "base64": "Segredo HMAC (Base64)",
+    "pem": "Chave pública ou certificado (PEM)",
+    "jwk": "JWK ou JWKS"
+  },
+  "result": {
+    "valid": "Assinatura válida para a chave fornecida.",
+    "invalidSignature": "A assinatura não corresponde ao token e à chave.",
+    "invalidToken": "Introduza um JWT compacto válido.",
+    "invalidKey": "A chave é inválida, é incompatível ou não corresponde a um identificador de chave único.",
+    "unsupportedAlgorithm": "Este algoritmo de assinatura não pode ser verificado.",
+    "unsupportedHeader": "O token utiliza uma extensão crítica de cabeçalho que o inspetor não suporta.",
+    "unavailable": "O navegador não conseguiu realizar a verificação pedida."
+  },
+  "warning": {
+    "unsigned": "O algoritmo é none. O token não tem assinatura.",
+    "shortSecret": "O segredo HMAC tem menos de 32 bytes.",
+    "missingExpiration": "Falta o atributo exp.",
+    "longLifetime": "O período de validade do token excede 24 horas.",
+    "futureNotBefore": "O token não pode ser utilizado antes da data futura indicada por nbf.",
+    "traversalKid": "O identificador kid contém um padrão de travessia de diretórios.",
+    "remoteJku": "O cabeçalho jku aponta para um conjunto de chaves externo. O DevBench nunca o carrega.",
+    "remoteX5u": "O cabeçalho x5u aponta para um certificado externo. O DevBench nunca o carrega."
+  },
+  "claim": {
+    "iss": "Emissor do token.",
+    "sub": "Sujeito identificado pelo token.",
+    "aud": "Destinatários previstos do token.",
+    "exp": "Instante a partir do qual o token expira.",
+    "nbf": "Instante antes do qual o token é inválido.",
+    "iat": "Instante em que o token foi emitido.",
+    "jti": "Identificador único do token.",
+    "azp": "Parte autorizada a quem o token foi emitido.",
+    "scope": "Âmbitos de acesso associados ao token.",
+    "roles": "Funções atribuídas ao sujeito.",
+    "groups": "Grupos associados ao sujeito.",
+    "tid": "Identificador do inquilino."
+  }
+}

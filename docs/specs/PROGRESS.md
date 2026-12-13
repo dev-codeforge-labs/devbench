@@ -7,7 +7,7 @@ Last updated: 2026-12-13 by Codex
 |---|---|---|
 | P0 Scaffolding | DONE | 4/4 |
 | P1 Core platform | DONE | 10/10 |
-| P2 Everyday tools | IN_PROGRESS | 1/9 |
+| P2 Everyday tools | IN_PROGRESS | 2/9 |
 | P3 Runtime diagnostics | TODO | 0/6 |
 | P4 Build and configuration | TODO | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
@@ -33,7 +33,7 @@ Last updated: 2026-12-13 by Codex
 | P1.S9 | PWA and offline mode | DONE | P1.S4 | 110/110 | | Targeted units (2/2, included in full suite), full units (66/66), full Chromium and Firefox E2E (43/43), bundle (1/1), build, lint, i18n and licence checks passed. Chromium verified installability, a first offline tool visit and a language switch under the relative base with zero CSP violations. Offline assets prefetch after app stabilization per Decision #30. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. |
 | P1.S10 | Privacy badge and privacy page | DONE | P1.S4 | 114/114 | | Added the toolbar badge, CSP/resource monitoring and the six-language privacy page. Targeted units (3/3, included in full suite), full units (69/69), full Chromium and Firefox E2E (45/45, including both registry checks), build, lint and i18n passed. The browser installer stalled, so E2E used the installed browsers with npm --ignore-scripts and MOZ_DISABLE_CONTENT_SANDBOX=1 for Firefox. Stopped the run static server after all browser tests passed to complete teardown. |
 | P2.S1 | Universal decoder (reference tool) | DONE | P1.S5, P1.S6, P1.S7, P1.S8, P1.S9, P1.S10 | 130/130 | | Replaced the demo and migrated its platform tests. Full units 82/82 (decoder 14/14), Chromium and Firefox E2E 47/47, bundle 1/1. Build, lint, i18n and coverage passed. Rechecked the decoder in both browsers after extending the timestamp override. E2E used installed browsers with MOZ_DISABLE_CONTENT_SANDBOX=1 for Firefox. |
-| P2.S2 | JWT inspector | TODO | P2.S1 | | | |
+| P2.S2 | JWT inspector | DONE | P2.S1 | 115/115 | | Full units 104/104 (22 JWT), Chromium and Firefox E2E 10/10 (8 JWT and 2 registry privacy), bundle 1/1. Build, lint and i18n passed. Verified confirmation before sharing a token and exclusion of verification keys. Extended the palette keyboard test for the JWT entry. E2E used installed browsers with MOZ_DISABLE_CONTENT_SANDBOX=1 for Firefox. Stopped the run static server after all browser tests passed to complete teardown. |
 | P2.S3 | JSON and YAML workbench | TODO | P2.S1 | | | |
 | P2.S4 | Hashes and checksums | TODO | P2.S1 | | | |
 | P2.S5 | UUID and ULID | TODO | P2.S1 | | | |

@@ -1,0 +1,58 @@
+{
+  "title": "Inspector de JWT",
+  "input": "Token JWT",
+  "matchCompact": "JWS compacto con cabecera JSON",
+  "header": "Cabecera",
+  "payload": "Contenido",
+  "preview": "Vista previa. Descarga el JSON completo.",
+  "encrypted": "Este JWE está cifrado. Solo se muestra su cabecera protegida.",
+  "expired": "Caducado",
+  "warnings": "Advertencias",
+  "claims": "Atributos",
+  "invalidDate": "Se esperaba una fecha numérica en segundos desde la época Unix.",
+  "verifyTitle": "Verificación de firma",
+  "keyFormat": "Formato de clave",
+  "key": "Clave de verificación",
+  "verify": "Verificar firma",
+  "progress": "Procesando el token",
+  "cancel": "Cancelar",
+  "format": {
+    "text": "Secreto HMAC (texto)",
+    "base64": "Secreto HMAC (Base64)",
+    "pem": "Clave pública o certificado (PEM)",
+    "jwk": "JWK o JWKS"
+  },
+  "result": {
+    "valid": "Firma válida para la clave proporcionada.",
+    "invalidSignature": "La firma no coincide con el token y la clave.",
+    "invalidToken": "Introduce un JWT compacto válido.",
+    "invalidKey": "La clave no es válida, es incompatible o no coincide con un identificador de clave único.",
+    "unsupportedAlgorithm": "Este algoritmo de firma no se puede verificar.",
+    "unsupportedHeader": "Este token usa una extensión crítica de cabecera que el inspector no admite.",
+    "unavailable": "El navegador no pudo realizar la verificación solicitada."
+  },
+  "warning": {
+    "unsigned": "El algoritmo es none. El token carece de firma.",
+    "shortSecret": "El secreto HMAC tiene menos de 32 bytes.",
+    "missingExpiration": "Falta el atributo exp.",
+    "longLifetime": "El periodo de validez del token supera las 24 horas.",
+    "futureNotBefore": "El token no se puede usar antes de la fecha futura indicada por nbf.",
+    "traversalKid": "El identificador kid contiene un patrón de recorrido de rutas.",
+    "remoteJku": "La cabecera jku apunta a un conjunto de claves externo. DevBench nunca lo carga.",
+    "remoteX5u": "La cabecera x5u apunta a un certificado externo. DevBench nunca lo carga."
+  },
+  "claim": {
+    "iss": "Emisor del token.",
+    "sub": "Sujeto identificado por el token.",
+    "aud": "Destinatarios previstos del token.",
+    "exp": "Momento a partir del cual el token ha caducado.",
+    "nbf": "Momento antes del cual el token no es válido.",
+    "iat": "Momento en que se emitió el token.",
+    "jti": "Identificador único del token.",
+    "azp": "Parte autorizada a la que se emitió el token.",
+    "scope": "Ámbitos de acceso asociados al token.",
+    "roles": "Roles asignados al sujeto.",
+    "groups": "Grupos asociados al sujeto.",
+    "tid": "Identificador del inquilino."
+  }
+}

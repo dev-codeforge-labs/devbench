@@ -1,0 +1,58 @@
+{
+  "title": "Inspecteur JWT",
+  "input": "Jeton JWT",
+  "matchCompact": "JWS compact avec en-tête JSON",
+  "header": "En-tête",
+  "payload": "Charge utile",
+  "preview": "Aperçu. Téléchargez le JSON complet.",
+  "encrypted": "Ce JWE est chiffré. Seul son en-tête protégé est visible.",
+  "expired": "Expiré",
+  "warnings": "Avertissements",
+  "claims": "Attributs",
+  "invalidDate": "Une date numérique en secondes depuis l’époque Unix est attendue.",
+  "verifyTitle": "Vérification de la signature",
+  "keyFormat": "Format de clé",
+  "key": "Clé de vérification",
+  "verify": "Vérifier la signature",
+  "progress": "Traitement du jeton",
+  "cancel": "Annuler",
+  "format": {
+    "text": "Secret HMAC (texte)",
+    "base64": "Secret HMAC (Base64)",
+    "pem": "Clé publique ou certificat (PEM)",
+    "jwk": "JWK ou JWKS"
+  },
+  "result": {
+    "valid": "Signature valide pour la clé fournie.",
+    "invalidSignature": "La signature ne correspond pas au jeton et à la clé.",
+    "invalidToken": "Saisissez un JWT compact valide.",
+    "invalidKey": "La clé est invalide, incompatible ou sans correspondance avec un identifiant de clé unique.",
+    "unsupportedAlgorithm": "Cet algorithme de signature ne peut pas être vérifié.",
+    "unsupportedHeader": "Ce jeton utilise une extension d’en-tête critique que l’inspecteur ne prend pas en charge.",
+    "unavailable": "Le navigateur n’a pas pu effectuer la vérification demandée."
+  },
+  "warning": {
+    "unsigned": "L’algorithme est none. Le jeton est dépourvu de signature.",
+    "shortSecret": "Le secret HMAC fait moins de 32 octets.",
+    "missingExpiration": "L’attribut exp est absent.",
+    "longLifetime": "La durée de validité du jeton dépasse 24 heures.",
+    "futureNotBefore": "Le jeton est inutilisable avant la date future indiquée par nbf.",
+    "traversalKid": "L’identifiant kid contient un motif de traversée de répertoires.",
+    "remoteJku": "L’en-tête jku pointe vers un jeu de clés externe. DevBench ne le charge jamais.",
+    "remoteX5u": "L’en-tête x5u pointe vers un certificat externe. DevBench ne le charge jamais."
+  },
+  "claim": {
+    "iss": "Émetteur du jeton.",
+    "sub": "Sujet identifié par le jeton.",
+    "aud": "Destinataires prévus du jeton.",
+    "exp": "Date à partir de laquelle le jeton expire.",
+    "nbf": "Date avant laquelle le jeton est invalide.",
+    "iat": "Date d’émission du jeton.",
+    "jti": "Identifiant unique du jeton.",
+    "azp": "Partie autorisée à laquelle le jeton a été délivré.",
+    "scope": "Périmètres d’accès associés au jeton.",
+    "roles": "Rôles attribués au sujet.",
+    "groups": "Groupes associés au sujet.",
+    "tid": "Identifiant du locataire."
+  }
+}
