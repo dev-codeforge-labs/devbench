@@ -7,7 +7,7 @@ Last updated: 2026-12-13 by Codex
 |---|---|---|
 | P0 Scaffolding | DONE | 4/4 |
 | P1 Core platform | DONE | 10/10 |
-| P2 Everyday tools | IN_PROGRESS | 4/9 |
+| P2 Everyday tools | IN_PROGRESS | 5/9 |
 | P3 Runtime diagnostics | TODO | 0/6 |
 | P4 Build and configuration | TODO | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
@@ -18,7 +18,7 @@ Last updated: 2026-12-13 by Codex
 ## Subtasks
 | ID | Title | Status | Depends on | Tests (pass/total) | Commit | Notes |
 |---|---|---|---|---|---|---|
-| P0.S1 | Angular workspace and unit-test harness | DONE | — | 3/3 | | Lint and coverage enforcement verified. |
+| P0.S1 | Angular workspace and unit-test harness | DONE | ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â | 3/3 | | Lint and coverage enforcement verified. |
 | P0.S2 | Strict CSP, Trusted Types and E2E harness | DONE | P0.S1 | 11/16 |  | Host build and E2E suite passed; see host-e2e log |
 | P0.S3 | CI, Pages deployment and licence check | DONE | P0.S1 | 3/3 |  | Host build and E2E suite passed; see host-e2e log |
 | P0.S4 | Fixture toolkit | DONE | P0.S1 | 6/6 | | Fixture loader, metadata validator and real java-version sample added. Full unit suite (6/6), lint, build and i18n check passed. |
@@ -36,7 +36,7 @@ Last updated: 2026-12-13 by Codex
 | P2.S2 | JWT inspector | DONE | P2.S1 | 115/115 | | Full units 104/104 (22 JWT), Chromium and Firefox E2E 10/10 (8 JWT and 2 registry privacy), bundle 1/1. Build, lint and i18n passed. Verified confirmation before sharing a token and exclusion of verification keys. Extended the palette keyboard test for the JWT entry. E2E used installed browsers with MOZ_DISABLE_CONTENT_SANDBOX=1 for Firefox. Stopped the run static server after all browser tests passed to complete teardown. |
 | P2.S3 | JSON and YAML workbench | DONE | P2.S1 | 136/136 | | Full units 129/129 (25 workbench), Chromium and Firefox E2E 6/6 (4 workbench and 2 registry privacy), bundle 1/1. Build, lint, i18n and licence checks passed. Both browsers formatted and downloaded the complete 20 MB file in a worker. Chromium recorded no main-thread task at or above 200 ms. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. |
 | P2.S4 | Hashes and checksums | DONE | P2.S1 | 159/159 | | Full units 150/150 (21 hash), Chromium and Firefox E2E 8/8 (6 hash and 2 registry privacy), bundle 1/1. Build, lint and i18n passed. Both browsers verified progress, cancellation and a complete retry on a 100 MB file. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. The build reported a raw bundle warning at 335.29 kB, within the 350 kB error threshold. |
-| P2.S5 | UUID and ULID | TODO | P2.S1 | | | |
+| P2.S5 | UUID and ULID | DONE | P2.S1 | 155/155 |  | Host build and E2E suite passed; see host-e2e log |
 | P2.S6 | Time and durations | TODO | P2.S1 | | | |
 | P2.S7 | Cron (Unix, Quartz, Spring) | TODO | P2.S6 | | | |
 | P2.S8 | Text, JSON and YAML diff | TODO | P2.S3 | | | |
@@ -52,7 +52,7 @@ Last updated: 2026-12-13 by Codex
 | P4.S3 | Dependency analysis and UI | TODO | P4.S2 | | | |
 | P4.S4 | Spring configuration: parse, compare, convert | TODO | P2.S3, P2.S9, P3.S6 | | | |
 | P4.S5 | Spring Boot property metadata (deprecations) | TODO | P4.S4 | | | |
-| P4.S6 | javax → jakarta helper | TODO | P2.S1 | | | |
+| P4.S6 | javax ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ jakarta helper | TODO | P2.S1 | | | |
 | P5.S1 | GC log and class file fixtures | TODO | P0.S4, P3.S1 | | | |
 | P5.S2 | GC log parser | TODO | P5.S1, P2.S1 | | | |
 | P5.S3 | GC analysis and UI | TODO | P5.S2 | | | |
@@ -67,13 +67,13 @@ Last updated: 2026-12-13 by Codex
 | P7.S1 | SQL execution plan viewer | TODO | P2.S1, P0.S4 | | | |
 | P7.S2 | Hibernate SQL log formatter | TODO | P2.S1, P0.S4 | | | |
 | P7.S3 | curl converter | TODO | P2.S1 | | | |
-| P7.S4 | Tool chaining ("Send to…") | TODO | P2.S1, P2.S3, P2.S8 | | | |
+| P7.S4 | Tool chaining ("Send toÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦") | TODO | P2.S1, P2.S3, P2.S8 | | | |
 | P7.S5 | Local history (opt-in) | TODO | P7.S4 | | | |
 | P8.S1 | Accessibility and i18n audit | TODO | P7.S5, P7.S1, P7.S2, P7.S3, P6.S3, P6.S4, P6.S5, P5.S3, P5.S4, P5.S6, P4.S3, P4.S5, P4.S6, P3.S4, P3.S5, P2.S7 | | | |
 | P8.S2 | Performance and large-input audit | TODO | P7.S5, P7.S1, P7.S2, P7.S3, P6.S3, P6.S4, P6.S5, P5.S3, P5.S4, P5.S6, P4.S3, P4.S5, P4.S6, P3.S4, P3.S5, P2.S7 | | | |
 | P8.S3 | Documentation and publishing readiness | TODO | P8.S1, P8.S2 | | | |
 
-Status legend: TODO · IN_PROGRESS · VERIFY_E2E (E2E pending host verification) · DONE · BLOCKED
+Status legend: TODO ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· IN_PROGRESS ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· VERIFY_E2E (E2E pending host verification) ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· DONE ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· BLOCKED
 
 The `Commit` column stays empty: the orchestrator commits after verification and the hash is not written back (DECISIONS #20); use `git log`.
 

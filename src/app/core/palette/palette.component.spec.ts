@@ -1,4 +1,4 @@
-import { Dialog } from '@angular/cdk/dialog';
+﻿import { Dialog } from '@angular/cdk/dialog';
 import { ApplicationInitStatus, ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,10 +7,9 @@ import { PaletteActions } from './palette-actions';
 import { Palette, type PaletteItem } from './palette.component';
 
 describe('Palette', () => {
-  const home = vi.fn();
-  const settings = vi.fn();
-
-  beforeEach(() => {
+  const home = vi.fn(),
+    settings = vi.fn();
+  beforeEach(() =>
     TestBed.configureTestingModule({
       providers: [
         ...appConfig.providers,
@@ -24,9 +23,8 @@ describe('Palette', () => {
           },
         },
       ],
-    });
-  });
-
+    }),
+  );
   it('arrow keys and enter run the selected item', async () => {
     await TestBed.inject(ApplicationInitStatus).donePromise;
     const dialog = TestBed.inject(Dialog);
@@ -34,40 +32,37 @@ describe('Palette', () => {
     ref.closed.subscribe((item) => void item?.run());
     await TestBed.inject(ApplicationRef).whenStable();
     const search = document.querySelector<HTMLInputElement>('#palette-query')!;
-
     const key = (key: string) =>
       search.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }));
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-decoder');
-    key('ArrowDown');
-    await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-hash');
-    key('ArrowDown');
-    await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-json-yaml');
-    key('ArrowDown');
-    await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-jwt');
-    key('ArrowDown');
-    await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-action-home');
+    const selected = () => search.getAttribute('aria-activedescendant');
+    expect(selected()).toBe('palette-tool-decoder');
+    const down = async (id: string) => {
+      key('ArrowDown');
+      await TestBed.inject(ApplicationRef).whenStable();
+      expect(selected()).toBe(id);
+    };
+    await down('palette-tool-hash');
+    await down('palette-tool-json-yaml');
+    await down('palette-tool-jwt');
+    await down('palette-tool-uuid');
+    await down('palette-action-home');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-jwt');
+    expect(selected()).toBe('palette-tool-uuid');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-json-yaml');
+    expect(selected()).toBe('palette-tool-jwt');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-hash');
+    expect(selected()).toBe('palette-tool-json-yaml');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-decoder');
-    key('ArrowDown');
-    key('ArrowDown');
-    key('ArrowDown');
-    key('ArrowDown');
+    expect(selected()).toBe('palette-tool-hash');
+    key('ArrowUp');
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(selected()).toBe('palette-tool-decoder');
+    for (let i = 0; i < 5; i++) key('ArrowDown');
     key('Enter');
-
     expect(home).toHaveBeenCalledOnce();
     expect(settings).not.toHaveBeenCalled();
     expect(dialog.openDialogs).toHaveLength(0);
