@@ -3,8 +3,8 @@ import { expect, test } from '../fixtures/privacy';
 
 test('after first load, offline reload still runs a tool', async ({ context, page, privacy }) => {
   await page.goto('/devbench/');
-  const echo = page.getByRole('link', { name: 'Echo', exact: true });
-  await expect(echo).toBeVisible();
+  const decoder = page.getByRole('link', { name: 'Universal decoder', exact: true });
+  await expect(decoder).toBeVisible();
 
   const cdp = await context.newCDPSession(page);
   const manifest = await cdp.send('Page.getAppManifest');
@@ -50,10 +50,12 @@ test('after first load, offline reload still runs a tool', async ({ context, pag
   const response = await page.reload();
   expect(response?.fromServiceWorker()).toBe(true);
 
-  await echo.click();
-  const input = 'echo: first opened offline';
-  await page.getByLabel('Input').fill(input);
-  await expect(page.locator('output')).toHaveJSProperty('textContent', input);
+  await decoder.click();
+  const input = 'first opened offline';
+  await page.getByLabel('Input').fill(btoa(input));
+  await expect
+    .poll(() => page.locator('.final-output .cm-line').allTextContents())
+    .toEqual(input.split('\n'));
   await page.getByLabel('Language').selectOption('es');
   await expect(page.getByLabel('Entrada')).toBeVisible();
   expect(privacy.violations).toEqual([]);

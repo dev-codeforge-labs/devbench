@@ -16,29 +16,29 @@ describe('ToolStateService', () => {
   it('restores state from route query on load', async () => {
     const state = { text: 'Café 🌱', useEditor: true };
     const payload = await encodeState(JSON.stringify(state));
-    const harness = await RouterTestingHarness.create(`/tools/echo?s=${payload}`);
+    const harness = await RouterTestingHarness.create(`/tools/decoder?s=${payload}`);
     const service = harness.routeDebugElement!.injector.get(ToolStateService);
     await vi.waitFor(() => {
       harness.detectChanges();
       const page = harness.routeNativeElement!;
       expect(page.querySelector<HTMLInputElement>('input[type=checkbox]')?.checked).toBe(true);
-      expect(page.querySelector('output')?.textContent).toBe(state.text);
+      expect(page.querySelector('.final-output .cm-content')?.textContent).toBe(state.text);
     });
 
     const currentUrl = new URL(TestBed.inject(DOCUMENT).location.href);
     const link = new URL(await service.prepareShare().createLink());
     expect(link.pathname).toBe(currentUrl.pathname);
     expect(link.search).toBe('');
-    expect(link.hash).toMatch(/^#\/tools\/echo\?s=1\./);
+    expect(link.hash).toMatch(/^#\/tools\/decoder\?s=1\./);
     await expect(decodeState(link.hash.split('?s=')[1])).resolves.toEqual(state);
 
     const nextState = { text: 'New state on the same tool route', useEditor: false };
-    await harness.navigateByUrl(`/tools/echo?s=${await encodeState(JSON.stringify(nextState))}`);
+    await harness.navigateByUrl(`/tools/decoder?s=${await encodeState(JSON.stringify(nextState))}`);
     await vi.waitFor(() => {
       harness.detectChanges();
       const page = harness.routeNativeElement!;
       expect(page.querySelector<HTMLTextAreaElement>('textarea')?.value).toBe(nextState.text);
-      expect(page.querySelector('output')?.textContent).toBe(nextState.text);
+      expect(page.querySelector('.final-output .cm-content')?.textContent).toBe(nextState.text);
     });
   });
 
@@ -49,7 +49,7 @@ describe('ToolStateService', () => {
     const payload = await encodeState(JSON.stringify({ text, useEditor: false }));
     expect(payload.length).toBeLessThanOrEqual(MAX_SHARE_LENGTH);
 
-    const harness = await RouterTestingHarness.create('/tools/echo');
+    const harness = await RouterTestingHarness.create('/tools/decoder');
     const document = TestBed.inject(DOCUMENT);
     const history = document.defaultView!.history;
     const previousUrl = document.location.href;
@@ -59,14 +59,16 @@ describe('ToolStateService', () => {
       input.value = text;
       input.dispatchEvent(new Event('input'));
       const service = harness.routeDebugElement!.injector.get(ToolStateService);
-      await expect(service.prepareShare().createLink()).rejects.toMatchObject({ code: 'too-large' });
+      await expect(service.prepareShare().createLink()).rejects.toMatchObject({
+        code: 'too-large',
+      });
     } finally {
       history.replaceState(null, '', previousUrl);
     }
   });
 
   it('reports an invalid shared state and leaves the tool usable', async () => {
-    const harness = await RouterTestingHarness.create('/tools/echo?s=unsupported');
+    const harness = await RouterTestingHarness.create('/tools/decoder?s=unsupported');
     const page = harness.routeNativeElement!;
     await vi.waitFor(() => {
       harness.detectChanges();
@@ -79,7 +81,7 @@ describe('ToolStateService', () => {
     input.dispatchEvent(new Event('input'));
     await vi.waitFor(() => {
       harness.detectChanges();
-      expect(page.querySelector('output')?.textContent).toBe('Still editable');
+      expect(page.querySelector('.final-output .cm-content')?.textContent).toBe('Still editable');
     });
   });
 });

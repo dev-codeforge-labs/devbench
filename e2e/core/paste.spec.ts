@@ -2,12 +2,13 @@ import { expect, test } from '../fixtures/privacy';
 
 test.use({ locale: 'en-US' });
 
-test('pasting echo: text suggests and opens the echo tool with the input', async ({ page }) => {
+test('pasting Base64 text suggests and opens the decoder tool with the input', async ({ page }) => {
   await page.goto('./#/');
   const box = page.getByLabel('Paste text to find a tool');
   const search = page.getByRole('searchbox', { name: 'Search tools' });
-  const suggestion = page.getByRole('button', { name: 'Echo', exact: true });
-  const text = 'echo: text\n<b>paste input</b>';
+  const suggestion = page.getByRole('button', { name: 'Universal decoder', exact: true });
+  const decoded = 'text\n<b>paste input</b>';
+  const text = btoa(decoded);
   const paste = () =>
     page.evaluate((value) => {
       const clipboardData = new DataTransfer();
@@ -33,11 +34,15 @@ test('pasting echo: text suggests and opens the echo tool with the input', async
   expect(await paste()).toBe(false);
 
   await expect(box).toHaveValue(text);
-  await expect(page.getByText('Starts with echo:', { exact: true })).toBeVisible();
+  await expect(
+    page.getByText('Base64 containing text or compressed data', { exact: true }),
+  ).toBeVisible();
   await suggestion.click();
-  await expect(page).toHaveURL(/#\/tools\/echo$/);
+  await expect(page).toHaveURL(/#\/tools\/decoder$/);
   await expect(page.getByLabel('Input', { exact: true })).toHaveValue(text);
-  await expect(page.locator('output')).toHaveJSProperty('textContent', text);
+  await expect
+    .poll(() => page.locator('.final-output .cm-line').allTextContents())
+    .toEqual(decoded.split('\n'));
 
   await page.reload();
   await expect(page.getByLabel('Input', { exact: true })).toBeEmpty();

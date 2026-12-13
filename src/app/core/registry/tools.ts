@@ -1,1 +1,1 @@
-export { echo } from '../../tools/echo/tool';
+export { decoder } from '../../tools/decoder/tool';

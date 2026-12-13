@@ -24,8 +24,8 @@ test.describe('Spanish browser locale', () => {
     const search = page.getByRole('searchbox', { name: 'Buscar herramientas' });
     await search.fill('missing');
     await expect(page.getByRole('status')).toHaveText('Ninguna herramienta coincide');
-    await search.fill('eco');
-    await page.getByRole('link', { name: 'Eco', exact: true }).click();
+    await search.fill('decodificador');
+    await page.getByRole('link', { name: 'Decodificador universal', exact: true }).click();
     await expect(page.getByLabel('Entrada')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Salida' })).toBeVisible();
     expect(requests).toEqual([]);
@@ -36,15 +36,17 @@ test.describe('Spanish browser locale', () => {
 
 test('switching language keeps the tool input', async ({ page, privacy }) => {
   const requests = recordFetches(page);
-  await page.goto('./#/tools/echo');
-  const input = '<b>echo:</b>\nsecond line';
+  await page.goto('./#/tools/decoder');
+  const input = '<b>decoder:</b>\nsecond line';
   await page.getByLabel('Input').fill(input);
   await page.getByRole('combobox', { name: 'Language' }).selectOption('fr');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(page.getByRole('heading', { name: 'Écho' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Décodeur universel' })).toBeVisible();
   await expect(page.getByLabel('Entrée')).toHaveValue(input);
-  await expect(page.locator('output')).toHaveJSProperty('textContent', input);
-  await expect(page).toHaveURL(/#\/tools\/echo$/);
+  await expect
+    .poll(() => page.locator('.final-output .cm-line').allTextContents())
+    .toEqual(input.split('\n'));
+  await expect(page).toHaveURL(/#\/tools\/decoder$/);
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');

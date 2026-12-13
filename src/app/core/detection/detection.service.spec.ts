@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { echo } from '../../tools/echo/tool';
+import { decoder } from '../../tools/decoder/tool';
 import type { ToolDefinition } from '../registry/tool-definition';
 import { TOOL_DEFINITIONS } from '../registry/tool-registry.service';
 import { DetectionService } from './detection.service';
 
 function detector(id: string, confidence: number): ToolDefinition {
   return {
-    ...echo,
+    ...decoder,
     id,
     detect: vi.fn(() => ({ toolId: id, confidence, reasonKey: `${id}.match` })),
   };
@@ -42,14 +42,14 @@ describe('DetectionService', () => {
 
   it('isolates throwing detectors', () => {
     const broken: ToolDefinition = {
-      ...echo,
+      ...decoder,
       id: 'broken',
       detect: () => {
         throw new Error('Detector failed');
       },
     };
-    expect(service(broken, echo).detect('echo: input')).toEqual([
-      { toolId: 'echo', confidence: 1, reasonKey: 'echo.prefix' },
+    expect(service(broken, decoder).detect(btoa('sample input'))).toEqual([
+      { toolId: 'decoder', confidence: 0.94, reasonKey: 'decoder.matchBase64' },
     ]);
   });
 

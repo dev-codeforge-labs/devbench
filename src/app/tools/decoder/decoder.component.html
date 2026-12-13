@@ -1,0 +1,111 @@
+<app-tool-page [title]="'decoder.title' | transloco">
+  <label tool-header>
+    <input
+      type="checkbox"
+      #editor
+      [checked]="useEditor()"
+      (change)="useEditor.set(editor.checked)"
+    />
+    {{ 'ui.useCodeEditor' | transloco }}
+  </label>
+  <div tool-input>
+    @if (useEditor()) {
+      <app-code-editor
+        [label]="'decoder.input' | transloco"
+        [value]="text()"
+        (valueChange)="process($event)"
+      />
+    } @else {
+      <label for="decoder-input">{{ 'decoder.input' | transloco }}</label>
+      <textarea
+        id="decoder-input"
+        #input
+        [value]="text()"
+        (input)="process(input.value)"
+      ></textarea>
+    }
+    <app-file-drop (fileSelected)="process($event)" />
+  </div>
+  <div tool-output>
+    @if (processing()) {
+      <progress
+        [value]="progress()"
+        max="1"
+        [attr.aria-label]="'decoder.progress' | transloco"
+      ></progress>
+      <button type="button" (click)="cancel()">{{ 'decoder.cancel' | transloco }}</button>
+    }
+    @if (result().steps.length) {
+      <h3>{{ 'decoder.layers' | transloco }}</h3>
+      <ol>
+        @for (step of result().steps; track $index; let i = $index) {
+          <li>
+            <strong>{{ 'decoder.codec.' + step.codec | transloco }}</strong>
+            <pre>{{ step.preview }}</pre>
+            @if (step.tool) {
+              <a [routerLink]="['/tools', step.tool]">{{
+                'decoder.related.' + step.tool | transloco
+              }}</a>
+            }
+            <label
+              >{{ 'decoder.decodeAs' | transloco }}
+              <select #override (change)="force(i, override.value)">
+                <option value="">{{ 'decoder.auto' | transloco }}</option>
+                @for (id of ids; track id) {
+                  <option [value]="id" [selected]="options().forced?.[i] === id">
+                    {{ 'decoder.codec.' + id | transloco }}
+                  </option>
+                }
+              </select>
+            </label>
+            <button type="button" (click)="skip(i, step.codec)">
+              {{ 'decoder.skip' | transloco }}
+            </button>
+            <button type="button" (click)="stop(i + 1)">{{ 'decoder.stop' | transloco }}</button>
+          </li>
+        }
+      </ol>
+    }
+    <h3>{{ 'decoder.output' | transloco }}</h3>
+    @if (failed() || result().failed) {
+      <p role="alert">
+        {{ 'decoder.failed' | transloco }}
+        {{ result().failed ? ('decoder.codec.' + result().failed | transloco) : '' }}
+      </p>
+    }
+    @if (result().clipped) {
+      <p>{{ (result().binary ? 'decoder.binaryPreview' : 'decoder.fileTail') | transloco }}</p>
+    }
+    <app-code-editor
+      class="final-output"
+      [label]="'decoder.output' | transloco"
+      [readOnly]="true"
+      [language]="result().steps.at(-1)?.codec === 'json' ? 'json' : 'text'"
+      [value]="result().text"
+    />
+    @if (result().download; as blob) {
+      <app-download-button
+        [value]="blob"
+        [filename]="result().binary ? 'decoded.bin' : 'decoded.txt'"
+      />
+    }
+    @if (
+      result().steps.length < 8 &&
+      !result().steps.at(-1)?.terminal &&
+      (result().text || result().failed)
+    ) {
+      <label
+        >{{ 'decoder.decodeAs' | transloco }}
+        <select #next (change)="force(result().steps.length, next.value); next.value = ''">
+          <option value="">{{ 'decoder.auto' | transloco }}</option>
+          @for (id of ids; track id) {
+            <option [value]="id">{{ 'decoder.codec.' + id | transloco }}</option>
+          }
+        </select>
+      </label>
+    }
+    @if (options().forced || options().skipped || options().maxDepth !== undefined) {
+      <button type="button" (click)="reset()">{{ 'decoder.reset' | transloco }}</button>
+    }
+  </div>
+</app-tool-page>

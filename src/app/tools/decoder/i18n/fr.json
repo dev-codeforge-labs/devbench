@@ -1,0 +1,42 @@
+{
+  "title": "Décodeur universel",
+  "input": "Entrée",
+  "output": "Sortie",
+  "cancel": "Annuler",
+  "progress": "Progression de la lecture",
+  "failed": "Impossible de traiter l’entrée.",
+  "fileTail": "Fin du fichier affichée.",
+  "keywords": "décoder, texte, fichier",
+  "matchBase64": "Base64 contenant du texte ou des données compressées",
+  "matchHex": "Hexadécimal contenant du texte ou des données compressées",
+  "layers": "Couches décodées",
+  "decodeAs": "Décoder en tant que",
+  "auto": "Automatique",
+  "skip": "Ignorer la couche",
+  "stop": "Arrêter ici",
+  "reset": "Réinitialiser les couches",
+  "binaryPreview": "Affichage des 4 096 premiers octets.",
+  "codec": {
+    "base64": "Base64",
+    "hex": "Hexadécimal",
+    "percent": "Encodage en pourcentage",
+    "html": "Entités HTML",
+    "unicode": "Séquences d’échappement Unicode",
+    "json-string": "Chaîne JSON",
+    "json": "JSON",
+    "gzip": "gzip",
+    "zlib": "zlib",
+    "deflate-raw": "deflate-raw",
+    "jwt": "JWT",
+    "timestamp": "Horodatage Unix",
+    "uuid": "UUID",
+    "ulid": "ULID",
+    "pem": "PEM"
+  },
+  "related": {
+    "jwt": "Ouvrir l’inspecteur JWT",
+    "uuid": "Ouvrir l’outil UUID et ULID",
+    "time": "Ouvrir le convertisseur de temps",
+    "certificates": "Ouvrir l’inspecteur de certificats"
+  }
+}

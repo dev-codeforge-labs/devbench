@@ -187,3 +187,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Add MIT-licensed `@angular/service-worker` at the matching Angular 22.3 release. Register after app stabilization with a script URL from the existing `devbench-worker` Trusted Types policy.
 - **Context:** The plan calls for a lazy cache, while FR-8 and NFR-8 require every tool to work offline after the first visit. Angular only caches requested resources in lazy install mode. Prefetch the versioned static assets to support the first offline use of a tool, editor or language. The application still imports tool and translation chunks on demand.
 - **Affects:** P1.S9.
+
+### #31 — Decoder layer boundaries and previews
+- **Date:** 2026-12-13 · **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Count a validated JSON object or array as the final layer and preserve its original text, including large integer literals. Apply forced and skipped codecs by zero-based layer index. Stopping keeps the selected layer's output.
+- **Decision:** Preserve binary output for download. Show at most 4,096 bytes in the hex viewer. For text above 65,536 characters, show the final 4,096 characters and offer the full text as a download. Limit each inflated layer to the existing 200 MB file limit.
+- **Affects:** P2.S1.

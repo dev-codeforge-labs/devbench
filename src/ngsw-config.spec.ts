@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 
 it('prefetches index and caches every lazy JS chunk for first-visit offline use', async () => {
   const config = JSON.parse(readFileSync('ngsw-config.json', 'utf8'));
-  const scripts = ['/main-ABC.js', '/chunk-ECHO.js', '/workers/worker-ECHO.js', '/chunk-ES.js'];
+  const scripts = ['/main-ABC.js', '/chunk-DECODER.js', '/workers/worker-DECODER.js', '/chunk-ES.js'];
   const assets = ['/media/icons.woff2', '/assets/data/java/versions.json'];
   const files = ['/index.html', '/theme-init.js', ...scripts, ...assets];
   const generator = new Generator(

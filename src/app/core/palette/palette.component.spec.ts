@@ -37,13 +37,13 @@ describe('Palette', () => {
 
     const key = (key: string) =>
       search.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }));
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-echo');
+    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-decoder');
     key('ArrowDown');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(search.getAttribute('aria-activedescendant')).toBe('palette-action-home');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
-    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-echo');
+    expect(search.getAttribute('aria-activedescendant')).toBe('palette-tool-decoder');
     key('ArrowDown');
     key('Enter');
 

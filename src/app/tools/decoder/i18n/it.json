@@ -1,0 +1,42 @@
+{
+  "title": "Decodificatore universale",
+  "input": "Input",
+  "output": "Output",
+  "cancel": "Annulla",
+  "progress": "Avanzamento della lettura",
+  "failed": "Impossibile elaborare l’input.",
+  "fileTail": "È visualizzata la fine del file.",
+  "keywords": "decodificare, testo, file",
+  "matchBase64": "Base64 con testo o dati compressi",
+  "matchHex": "Esadecimale con testo o dati compressi",
+  "layers": "Livelli decodificati",
+  "decodeAs": "Decodifica come",
+  "auto": "Automatico",
+  "skip": "Salta livello",
+  "stop": "Ferma qui",
+  "reset": "Ripristina livelli",
+  "binaryPreview": "Sono visualizzati i primi 4096 byte.",
+  "codec": {
+    "base64": "Base64",
+    "hex": "Esadecimale",
+    "percent": "Codifica percentuale",
+    "html": "Entità HTML",
+    "unicode": "Sequenze di escape Unicode",
+    "json-string": "Stringa JSON",
+    "json": "JSON",
+    "gzip": "gzip",
+    "zlib": "zlib",
+    "deflate-raw": "deflate-raw",
+    "jwt": "JWT",
+    "timestamp": "Timestamp Unix",
+    "uuid": "UUID",
+    "ulid": "ULID",
+    "pem": "PEM"
+  },
+  "related": {
+    "jwt": "Apri l’ispettore JWT",
+    "uuid": "Apri lo strumento UUID e ULID",
+    "time": "Apri il convertitore di tempo",
+    "certificates": "Apri l’ispettore dei certificati"
+  }
+}

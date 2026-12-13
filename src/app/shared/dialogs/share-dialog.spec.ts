@@ -6,7 +6,7 @@ import { appConfig } from '../../app.config';
 import { TOOL_DEFINITIONS } from '../../core/registry/tool-registry.service';
 import { decodeState, encodeState } from '../../core/state/state-codec';
 import { SECRET_SCANNER } from '../../core/state/tool-state.service';
-import { echo } from '../../tools/echo/tool';
+import { decoder } from '../../tools/decoder/tool';
 
 describe('ShareDialog', () => {
   it.each([
@@ -17,13 +17,13 @@ describe('ShareDialog', () => {
     async ({ sensitive, findings }) => {
       const scan = vi.fn(() => findings);
       TestBed.configureTestingModule({ providers: appConfig.providers });
-      TestBed.overrideProvider(TOOL_DEFINITIONS, { useValue: [{ ...echo, sensitive }] });
+      TestBed.overrideProvider(TOOL_DEFINITIONS, { useValue: [{ ...decoder, sensitive }] });
       TestBed.overrideProvider(SECRET_SCANNER, { useValue: { scan } });
       await TestBed.inject(ApplicationInitStatus).donePromise;
 
       const state = { text: 'Original input', useEditor: false };
       const payload = await encodeState(JSON.stringify(state));
-      const harness = await RouterTestingHarness.create(`/tools/echo?s=${payload}`);
+      const harness = await RouterTestingHarness.create(`/tools/decoder?s=${payload}`);
       const page = harness.routeNativeElement!;
       const dialog = page.querySelector('dialog')!;
       // jsdom does not implement modal dialog methods.
@@ -61,7 +61,7 @@ describe('ShareDialog', () => {
 
       await vi.waitFor(() => {
         harness.detectChanges();
-        expect(dialog.querySelector('input')?.value).toContain('#/tools/echo?s=1.');
+        expect(dialog.querySelector('input')?.value).toContain('#/tools/decoder?s=1.');
       });
       const url = new URL(dialog.querySelector('input')!.value);
       expect(url.search).toBe('');

@@ -1,14 +1,14 @@
 import { expect, test } from '../fixtures/privacy';
 
 test('50 MB input does not block the main thread', async ({ page, browserName, privacy }) => {
-  await page.goto('./#/tools/echo');
+  await page.goto('./#/tools/decoder');
   const picker = page.getByLabel('Choose a file');
   await expect(picker).toBeVisible();
 
   // Prepare the File outside the measurement. Reusing an immutable block keeps generation cheap.
   const file = await page.evaluateHandle(() => {
     const block = new Blob(['a'.repeat(1_000_000)]);
-    const end = ' worker echo complete';
+    const end = ' worker decoder complete';
     return new File([...Array(49).fill(block), block.slice(end.length), end], '50mb.txt');
   });
   const workerStarted = page.waitForEvent('worker');
@@ -40,8 +40,8 @@ test('50 MB input does not block the main thread', async ({ page, browserName, p
 
   const worker = await workerStarted;
   expect(new URL(worker.url()).origin).toBe(new URL(page.url()).origin);
-  await expect(page.locator('output')).toHaveText(
-    'a'.repeat(4096 - ' worker echo complete'.length) + ' worker echo complete',
+  await expect(page.locator('.final-output .cm-line')).toHaveText(
+    'a'.repeat(4096 - ' worker decoder complete'.length) + ' worker decoder complete',
   );
   await expect(page.getByText('Showing the end of the file.')).toBeVisible();
   const durations = await measurement.evaluate((finish) => finish());

@@ -4,24 +4,24 @@ import { PendingInputService } from './pending-input.service';
 describe('PendingInputService', () => {
   it('consumes input once', () => {
     const pending = new PendingInputService();
-    pending.set('echo', 'echo: input\n');
+    pending.set('decoder', 'decoder: input\n');
 
     expect(pending.consume('another-tool')).toBeUndefined();
-    expect(pending.consume('echo')).toBe('echo: input\n');
-    expect(pending.consume('echo')).toBeUndefined();
+    expect(pending.consume('decoder')).toBe('decoder: input\n');
+    expect(pending.consume('decoder')).toBeUndefined();
   });
 
   it('clears only the handoff associated with a failed navigation', () => {
     const pending = new PendingInputService();
-    const discardPrevious = pending.set('echo', 'previous');
-    const discardCurrent = pending.set('echo', 'current');
+    const discardPrevious = pending.set('decoder', 'previous');
+    const discardCurrent = pending.set('decoder', 'current');
 
     discardPrevious();
-    expect(pending.consume('echo')).toBe('current');
+    expect(pending.consume('decoder')).toBe('current');
 
-    const discardFailed = pending.set('echo', 'failed');
+    const discardFailed = pending.set('decoder', 'failed');
     discardCurrent();
     discardFailed();
-    expect(pending.consume('echo')).toBeUndefined();
+    expect(pending.consume('decoder')).toBeUndefined();
   });
 });

@@ -11,7 +11,9 @@ test('axe passes in light and dark themes', async ({ page }) => {
       await page.getByRole('link', { name: 'Settings' }).click();
       await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
     } else {
-      await expect(page.getByRole('link', { name: 'Echo', exact: true })).toBeVisible();
+      await expect(
+        page.getByRole('link', { name: 'Universal decoder', exact: true }),
+      ).toBeVisible();
     }
     for (const mode of ['light', 'dark']) {
       const selector =
@@ -76,5 +78,5 @@ test('keyboard users can skip navigation, collapse it and reach search at 768 px
     'aria-current',
     'page',
   );
-  await expect(page.getByRole('link', { name: 'Echo', exact: true })).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Universal decoder', exact: true })).toBeHidden();
 });

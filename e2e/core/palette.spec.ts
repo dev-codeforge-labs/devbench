@@ -1,19 +1,19 @@
 ﻿import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('ctrl+k opens, typing echo and enter navigates', async ({ page }) => {
+test('ctrl+k opens, typing decoder and enter navigates', async ({ page }) => {
   await page.goto('./');
   await page.keyboard.press('Control+k');
   const dialog = page.getByRole('dialog', { name: 'Command palette' });
   const search = dialog.getByRole('combobox');
   await expect(search).toBeFocused();
-  await search.fill('echo');
-  await expect(dialog.getByRole('option', { name: 'Echo', exact: true })).toHaveAttribute(
+  await search.fill('decoder');
+  await expect(dialog.getByRole('option', { name: 'Universal decoder', exact: true })).toHaveAttribute(
     'aria-selected',
     'true',
   );
   await search.press('Enter');
-  await expect(page).toHaveURL(/#\/tools\/echo$/);
+  await expect(page).toHaveURL(/#\/tools\/decoder$/);
   await expect(dialog).toHaveCount(0);
 });
 
@@ -53,5 +53,5 @@ test('searches translated keywords after changing language from the palette', as
   await search.fill('archivo');
   await expect(page.getByRole('option')).toHaveAttribute('aria-selected', 'true');
   await search.press('Enter');
-  await expect(page).toHaveURL(/#\/tools\/echo$/);
+  await expect(page).toHaveURL(/#\/tools\/decoder$/);
 });

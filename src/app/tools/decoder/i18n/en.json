@@ -1,0 +1,42 @@
+{
+  "title": "Universal decoder",
+  "input": "Input",
+  "output": "Output",
+  "cancel": "Cancel",
+  "progress": "File progress",
+  "failed": "Could not process the input.",
+  "fileTail": "Showing the end of the file.",
+  "keywords": "decode, text, file",
+  "matchBase64": "Base64 containing text or compressed data",
+  "matchHex": "Hex containing text or compressed data",
+  "layers": "Decoded layers",
+  "decodeAs": "Decode as",
+  "auto": "Automatic",
+  "skip": "Skip layer",
+  "stop": "Stop here",
+  "reset": "Reset layers",
+  "binaryPreview": "Showing the first 4,096 bytes.",
+  "codec": {
+    "base64": "Base64",
+    "hex": "Hex",
+    "percent": "Percent encoding",
+    "html": "HTML entities",
+    "unicode": "Unicode escapes",
+    "json-string": "JSON string",
+    "json": "JSON",
+    "gzip": "gzip",
+    "zlib": "zlib",
+    "deflate-raw": "deflate-raw",
+    "jwt": "JWT",
+    "timestamp": "Unix timestamp",
+    "uuid": "UUID",
+    "ulid": "ULID",
+    "pem": "PEM"
+  },
+  "related": {
+    "jwt": "Open JWT inspector",
+    "uuid": "Open UUID and ULID tool",
+    "time": "Open time converter",
+    "certificates": "Open certificate inspector"
+  }
+}

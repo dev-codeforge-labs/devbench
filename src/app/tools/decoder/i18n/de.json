@@ -1,0 +1,42 @@
+{
+  "title": "Universeller Decoder",
+  "input": "Eingabe",
+  "output": "Ausgabe",
+  "cancel": "Abbrechen",
+  "progress": "Dateifortschritt",
+  "failed": "Die Eingabe konnte nicht verarbeitet werden.",
+  "fileTail": "Das Dateiende wird angezeigt.",
+  "keywords": "dekodieren, Text, Datei",
+  "matchBase64": "Base64 mit Text oder komprimierten Daten",
+  "matchHex": "Hexadezimaldaten mit Text oder komprimierten Daten",
+  "layers": "Dekodierte Ebenen",
+  "decodeAs": "Dekodieren als",
+  "auto": "Automatisch",
+  "skip": "Ebene überspringen",
+  "stop": "Hier anhalten",
+  "reset": "Ebenen zurücksetzen",
+  "binaryPreview": "Die ersten 4096 Bytes werden angezeigt.",
+  "codec": {
+    "base64": "Base64",
+    "hex": "Hexadezimal",
+    "percent": "Prozentkodierung",
+    "html": "HTML-Entitäten",
+    "unicode": "Unicode-Escapesequenzen",
+    "json-string": "JSON-Zeichenfolge",
+    "json": "JSON",
+    "gzip": "gzip",
+    "zlib": "zlib",
+    "deflate-raw": "deflate-raw",
+    "jwt": "JWT",
+    "timestamp": "Unix-Zeitstempel",
+    "uuid": "UUID",
+    "ulid": "ULID",
+    "pem": "PEM"
+  },
+  "related": {
+    "jwt": "JWT-Inspektor öffnen",
+    "uuid": "UUID- und ULID-Werkzeug öffnen",
+    "time": "Zeitumrechner öffnen",
+    "certificates": "Zertifikatsinspektor öffnen"
+  }
+}
