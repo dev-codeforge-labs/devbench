@@ -63,5 +63,15 @@
       "warn": "Warning",
       "error": "Error"
     }
+  },
+  "palette": {
+    "title": "Command palette",
+    "search": "Search tools and commands",
+    "noMatches": "No matching commands",
+    "home": "Go home",
+    "privacy": "Privacy",
+    "privacySummary": "Your input is processed locally in your browser.",
+    "changeTheme": "Change theme",
+    "changeLanguage": "Change language"
   }
 }

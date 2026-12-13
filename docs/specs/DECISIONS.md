@@ -175,3 +175,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Measure the 64 KB detector preview as 65,536 UTF-8 bytes and stop at a complete character. Deliver the original text to the selected tool.
 - **Decision:** Bound detector input and warn in development after a call exceeds 5 ms. The synchronous contract gives the service no way to preempt a call. Keep valid matches independent of the runtime measurement.
 - **Affects:** P1.S7.
+
+### #29 — Command palette actions and tool keywords
+- **Date:** 2026-12-13 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Expose theme modes and supported languages as directly selectable commands. Search optional comma-separated keywords from each tool's translation scope alongside its registry keywords. Keep the existing shell catalogue search available.
+- **Decision:** Open a short local-processing summary from the Privacy command until P1.S10 adds the /privacy route. The command uses the privacy route once it is registered.
+- **Affects:** P1.S8, P1.S10.

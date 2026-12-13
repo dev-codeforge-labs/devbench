@@ -63,5 +63,15 @@
       "warn": "Aviso",
       "error": "Erro"
     }
+  },
+  "palette": {
+    "title": "Paleta de comandos",
+    "search": "Pesquisar ferramentas e comandos",
+    "noMatches": "Nenhum comando correspondente",
+    "home": "Ir para o início",
+    "privacy": "Privacidade",
+    "privacySummary": "Os seus dados são processados localmente no navegador.",
+    "changeTheme": "Mudar tema",
+    "changeLanguage": "Mudar idioma"
   }
 }

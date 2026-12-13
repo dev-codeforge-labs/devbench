@@ -1,0 +1,43 @@
+<section>
+  @let active = selected();
+  <div class="heading">
+    <h2 id="palette-title">{{ 'palette.title' | transloco }}</h2>
+    <button type="button" (click)="close()">{{ 'share.close' | transloco }}</button>
+  </div>
+  <input
+    id="palette-query"
+    #searchBox
+    role="combobox"
+    type="text"
+    autocomplete="off"
+    aria-expanded="true"
+    aria-autocomplete="list"
+    aria-controls="palette-results"
+    [attr.aria-label]="'palette.search' | transloco"
+    [attr.aria-activedescendant]="active ? 'palette-' + active.id : null"
+    (input)="search(searchBox.value)"
+    (keydown)="onKeydown($event)"
+  />
+  <div
+    class="results"
+    id="palette-results"
+    role="listbox"
+    [attr.aria-label]="'palette.search' | transloco"
+  >
+    @for (item of results(); track item.id) {
+      <button
+        type="button"
+        tabindex="-1"
+        role="option"
+        [id]="'palette-' + item.id"
+        [attr.aria-selected]="active === item"
+        (click)="choose(item)"
+      >
+        {{ item.title }}
+      </button>
+    }
+  </div>
+  @if (!results().length) {
+    <p role="status">{{ 'palette.noMatches' | transloco }}</p>
+  }
+</section>

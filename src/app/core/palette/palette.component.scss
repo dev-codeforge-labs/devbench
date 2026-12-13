@@ -1,0 +1,47 @@
+section {
+  box-sizing: border-box;
+  width: min(34rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.results {
+  margin: 0.5rem 0 0;
+  max-height: min(22rem, 55vh);
+  overflow: auto;
+}
+
+.results button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  border: 0;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.results button[aria-selected='true'] {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}

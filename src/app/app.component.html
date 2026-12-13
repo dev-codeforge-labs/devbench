@@ -12,6 +12,9 @@
   </button>
   <h1><a routerLink="/">DevBench</a></h1>
   <button type="button" (click)="focusSearch(content)">{{ 'catalogue.search' | transloco }}</button>
+  <button type="button" aria-keyshortcuts="Control+k Meta+k" (click)="openPalette()">
+    {{ 'palette.title' | transloco }}
+  </button>
   <div class="preferences">
     <app-language-select />
     <app-theme-select />

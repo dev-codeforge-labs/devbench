@@ -1,4 +1,7 @@
 @use '@angular/material' as mat;
+@use '@angular/cdk' as cdk;
+
+@include cdk.overlay();
 
 :root {
   color-scheme: light;

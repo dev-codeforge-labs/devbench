@@ -63,5 +63,15 @@
       "warn": "Warnung",
       "error": "Fehler"
     }
+  },
+  "palette": {
+    "title": "Befehlspalette",
+    "search": "Werkzeuge und Befehle suchen",
+    "noMatches": "Keine passenden Befehle",
+    "home": "Zur Startseite",
+    "privacy": "Datenschutz",
+    "privacySummary": "Ihre Eingaben werden lokal in Ihrem Browser verarbeitet.",
+    "changeTheme": "Design wechseln",
+    "changeLanguage": "Sprache wechseln"
   }
 }

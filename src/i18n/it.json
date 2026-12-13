@@ -63,5 +63,15 @@
       "warn": "Avviso",
       "error": "Errore"
     }
+  },
+  "palette": {
+    "title": "Tavolozza dei comandi",
+    "search": "Cerca strumenti e comandi",
+    "noMatches": "Nessun comando corrispondente",
+    "home": "Vai alla pagina iniziale",
+    "privacy": "Privacy",
+    "privacySummary": "I tuoi dati vengono elaborati localmente nel browser.",
+    "changeTheme": "Cambia tema",
+    "changeLanguage": "Cambia lingua"
   }
 }

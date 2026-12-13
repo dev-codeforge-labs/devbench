@@ -6,5 +6,6 @@
   "cancel": "Cancelar",
   "progress": "Progreso de lectura",
   "failed": "No se pudo procesar la entrada.",
-  "fileTail": "Se muestra el final del archivo."
+  "fileTail": "Se muestra el final del archivo.",
+  "keywords": "repetir, texto, archivo"
 }
