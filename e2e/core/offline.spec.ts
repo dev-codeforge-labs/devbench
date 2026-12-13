@@ -1,0 +1,61 @@
+import { readdir } from 'node:fs/promises';
+import { expect, test } from '../fixtures/privacy';
+
+test('after first load, offline reload still runs a tool', async ({ context, page, privacy }) => {
+  await page.goto('/devbench/');
+  const echo = page.getByRole('link', { name: 'Echo', exact: true });
+  await expect(echo).toBeVisible();
+
+  const cdp = await context.newCDPSession(page);
+  const manifest = await cdp.send('Page.getAppManifest');
+  expect(manifest.errors).toEqual([]);
+  expect(manifest.url).toBe(new URL('manifest.webmanifest', page.url()).href);
+  expect(JSON.parse(manifest.data!)).toMatchObject({
+    name: 'DevBench',
+    short_name: 'DevBench',
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    icons: expect.arrayContaining([
+      expect.objectContaining({ sizes: '192x192', purpose: 'any' }),
+      expect.objectContaining({ sizes: '512x512', purpose: 'any' }),
+      expect.objectContaining({ sizes: '512x512', purpose: 'maskable' }),
+    ]),
+  });
+  const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+  expect(installabilityErrors).toEqual([]);
+
+  await expect
+    .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL))
+    .toBe(new URL('ngsw-worker.js', page.url()).href);
+
+  const scripts = (await readdir('dist/devbench/browser')).filter(
+    (file) => /^(main|chunk|worker)-.+\.js$/.test(file) && file !== 'worker-basic.min.js',
+  );
+  expect(scripts.some((file) => file.startsWith('chunk-'))).toBe(true);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async (files) => {
+          const matches = await Promise.all(
+            files.map((file) => caches.match(new URL(file, document.baseURI).href)),
+          );
+          return files.filter((_, index) => !matches[index]);
+        }, scripts),
+      { timeout: 15_000 },
+    )
+    .toEqual([]);
+
+  await context.setOffline(true);
+  const response = await page.reload();
+  expect(response?.fromServiceWorker()).toBe(true);
+
+  await echo.click();
+  const input = 'echo: first opened offline';
+  await page.getByLabel('Input').fill(input);
+  await expect(page.locator('output')).toHaveJSProperty('textContent', input);
+  await page.getByLabel('Language').selectOption('es');
+  await expect(page.getByLabel('Entrada')).toBeVisible();
+  expect(privacy.violations).toEqual([]);
+  expect(privacy.crossOriginRequests).toEqual([]);
+});

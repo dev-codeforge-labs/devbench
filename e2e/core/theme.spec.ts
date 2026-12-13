@@ -32,16 +32,21 @@ test('axe passes in light and dark themes', async ({ page }) => {
   }
 });
 
-test('reload applies the stored theme before Angular starts', async ({ page, privacy }) => {
-  await page.goto('./#/settings');
-  await page.getByRole('main').getByRole('combobox', { name: 'Theme' }).selectOption('dark');
-  // Block Angular's entry point for the reload so only the early startup script can set the theme.
-  await page.route(/\/main-[\w-]+\.js$/, (route) => route.abort());
-  await page.reload();
-  await expect(page.locator('app-root')).toBeEmpty();
-  await expect(page.locator('html')).toHaveClass('dark');
-  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
-  expect(privacy.violations).toEqual([]);
+test.describe('theme before bootstrap', () => {
+  // Let Playwright intercept the entry script even when it would be served from the PWA cache.
+  test.use({ serviceWorkers: 'block' });
+
+  test('reload applies the stored theme before Angular starts', async ({ page, privacy }) => {
+    await page.goto('./#/settings');
+    await page.getByRole('main').getByRole('combobox', { name: 'Theme' }).selectOption('dark');
+    // Block Angular's entry point for the reload so only the early startup script can set the theme.
+    await page.route(/\/main-[\w-]+\.js$/, (route) => route.abort());
+    await page.reload();
+    await expect(page.locator('app-root')).toBeEmpty();
+    await expect(page.locator('html')).toHaveClass('dark');
+    await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+    expect(privacy.violations).toEqual([]);
+  });
 });
 
 test('keyboard users can skip navigation, collapse it and reach search at 768 px', async ({

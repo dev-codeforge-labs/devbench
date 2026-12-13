@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "shell",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/index.html",
+          "/theme-init.js",
+          "/manifest.webmanifest",
+          "/*.css",
+          "/icons/*.png"
+        ]
+      }
+    },
+    {
+      "name": "offline-tools",
+      "installMode": "prefetch",
+      "resources": {
+        "files": ["/**/*.js", "/**/*.woff2", "/assets/data/**"]
+      }
+    }
+  ]
+}

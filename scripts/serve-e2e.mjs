@@ -17,7 +17,11 @@ const types = {
 
 createServer(async (req, res) => {
   try {
-    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    // Serve the same relative-base build at the root and a GitHub Pages-style subpath.
+    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(
+      /^\/devbench(?=\/)/,
+      '',
+    );
     const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
     if (!file.startsWith(root + sep)) {
       res.writeHead(403).end();

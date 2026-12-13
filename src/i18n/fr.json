@@ -64,6 +64,10 @@
       "error": "Erreur"
     }
   },
+  "update": {
+    "available": "Une nouvelle version est disponible.",
+    "reload": "Recharger pour mettre à jour"
+  },
   "palette": {
     "title": "Palette de commandes",
     "search": "Rechercher des outils et des commandes",

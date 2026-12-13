@@ -64,6 +64,10 @@
       "error": "Fehler"
     }
   },
+  "update": {
+    "available": "Eine neue Version ist verfügbar.",
+    "reload": "Zum Aktualisieren neu laden"
+  },
   "palette": {
     "title": "Befehlspalette",
     "search": "Werkzeuge und Befehle suchen",

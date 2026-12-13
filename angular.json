@@ -58,12 +58,18 @@
                 "glob": "*-LICENSE.txt",
                 "input": "src/assets/fonts",
                 "output": "media"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets/data",
+                "output": "assets/data"
               }
             ],
             "styles": ["src/styles.scss"]
           },
           "configurations": {
             "production": {
+              "serviceWorker": "ngsw-config.json",
               "optimization": {
                 "styles": { "minify": true, "inlineCritical": false },
                 "fonts": false

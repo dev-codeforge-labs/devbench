@@ -181,3 +181,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Expose theme modes and supported languages as directly selectable commands. Search optional comma-separated keywords from each tool's translation scope alongside its registry keywords. Keep the existing shell catalogue search available.
 - **Decision:** Open a short local-processing summary from the Privacy command until P1.S10 adds the /privacy route. The command uses the privacy route once it is registered.
 - **Affects:** P1.S8, P1.S10.
+
+### #30 — First-visit offline caching and Angular Service Worker
+- **Date:** 2026-12-13 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Add MIT-licensed `@angular/service-worker` at the matching Angular 22.3 release. Register after app stabilization with a script URL from the existing `devbench-worker` Trusted Types policy.
+- **Context:** The plan calls for a lazy cache, while FR-8 and NFR-8 require every tool to work offline after the first visit. Angular only caches requested resources in lazy install mode. Prefetch the versioned static assets to support the first offline use of a tool, editor or language. The application still imports tool and translation chunks on demand.
+- **Affects:** P1.S9.

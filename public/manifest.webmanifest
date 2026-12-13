@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "DevBench",
+  "short_name": "DevBench",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#183153",
+  "background_color": "#f5f7fa",
+  "icons": [
+    { "src": "icons/devbench-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/devbench-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "icons/devbench-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

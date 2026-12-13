@@ -64,6 +64,10 @@
       "error": "Errore"
     }
   },
+  "update": {
+    "available": "È disponibile una nuova versione.",
+    "reload": "Ricarica per aggiornare"
+  },
   "palette": {
     "title": "Tavolozza dei comandi",
     "search": "Cerca strumenti e comandi",

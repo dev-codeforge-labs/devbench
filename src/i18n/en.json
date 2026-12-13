@@ -64,6 +64,10 @@
       "error": "Error"
     }
   },
+  "update": {
+    "available": "A new version is available.",
+    "reload": "Reload to update"
+  },
   "palette": {
     "title": "Command palette",
     "search": "Search tools and commands",

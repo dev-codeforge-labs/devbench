@@ -11,7 +11,11 @@ export default defineConfig({
   use: { baseURL },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
-    { name: 'firefox', use: { browserName: 'firefox' } },
+    {
+      name: 'firefox',
+      testIgnore: '**/core/offline.spec.ts',
+      use: { browserName: 'firefox' },
+    },
   ],
   reporter: [['list'], ['html', { open: 'never' }]],
   webServer: {

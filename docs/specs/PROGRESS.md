@@ -6,7 +6,7 @@ Last updated: 2026-12-13 by Codex
 | Phase | Status | Done / Total |
 |---|---|---|
 | P0 Scaffolding | DONE | 4/4 |
-| P1 Core platform | IN_PROGRESS | 8/10 |
+| P1 Core platform | IN_PROGRESS | 9/10 |
 | P2 Everyday tools | TODO | 0/9 |
 | P3 Runtime diagnostics | TODO | 0/6 |
 | P4 Build and configuration | TODO | 0/6 |
@@ -30,7 +30,7 @@ Last updated: 2026-12-13 by Codex
 | P1.S6 | Shareable state in the URL hash | DONE | P1.S4 | 56/57 |  | Host build and E2E suite passed; see host-e2e log |
 | P1.S7 | Paste detection | DONE | P1.S4 | 95/95 |  | Fixed the synthetic paste payload in Firefox and retained all assertions. Targeted units (7/7), full units (61/61), full Chromium and Firefox E2E (34/34), build, lint and i18n passed. Local E2E used installed browsers and required `MOZ_DISABLE_CONTENT_SANDBOX=1` for Firefox process startup. |
 | P1.S8 | Command palette | DONE | P1.S4 | 72/72 |  | Targeted units (3/3, included in full suite), full units (64/64), palette Chromium and Firefox E2E (8/8), build, lint and i18n passed. Focus restoration and axe verified in both themes. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. Stopped the run's static server after all browser tests passed to complete Playwright teardown. |
-| P1.S9 | PWA and offline mode | TODO | P1.S4 | | | |
+| P1.S9 | PWA and offline mode | DONE | P1.S4 | 110/110 | | Targeted units (2/2, included in full suite), full units (66/66), full Chromium and Firefox E2E (43/43), bundle (1/1), build, lint, i18n and licence checks passed. Chromium verified installability, a first offline tool visit and a language switch under the relative base with zero CSP violations. Offline assets prefetch after app stabilization per Decision #30. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. |
 | P1.S10 | Privacy badge and privacy page | TODO | P1.S4 | | | |
 | P2.S1 | Universal decoder (reference tool) | TODO | P1.S5, P1.S6, P1.S7, P1.S8, P1.S9, P1.S10 | | | |
 | P2.S2 | JWT inspector | TODO | P2.S1 | | | |

@@ -2,12 +2,21 @@ import { afterNextRender, Component, DOCUMENT, inject, Injector, signal } from '
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSelect } from './core/i18n/language-select.component';
+import { UpdateBanner } from './core/pwa/update-banner.component';
 import { categories } from './core/registry/tool-definition';
 import { ThemeSelect } from './core/theme/theme-select.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, TranslocoPipe, LanguageSelect, ThemeSelect],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    TranslocoPipe,
+    LanguageSelect,
+    ThemeSelect,
+    UpdateBanner,
+  ],
   host: { '(document:keydown)': 'onPaletteShortcut($event)' },
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
