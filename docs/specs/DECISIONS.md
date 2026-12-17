@@ -244,3 +244,11 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Context:** P2.S7 asks for about 40 reference expressions × 2 zones. A differential check of validity against Spring Context 7.1.0 and Quartz 2.5.2 found that Quartz 2.5.2 ignores any `/n` increment after a month or weekday name: `MON-FRI/2` means MON–FRI and `MON/2` means MON. In `storeExpressionVals`, a named start resets the increment. The check also found a few inputs that the libraries accept with surprising meaning: Spring `L-31` and `n#6`, Quartz lists that mix `#` with plain days (`2#1,3`), and Quartz years outside 1970–2099.
 - **Decision:** The generator now covers 41 Spring and 42 Quartz expressions in UTC and Europe/Madrid, including both DST transitions, wrapping ranges, nth and last weekdays and year steps. The engine reproduces the Quartz name-increment behaviour, and conversion checks field values in the target dialect so that Quartz `JAN-DEC/5` does not become Spring `JAN,JUN,NOV`. The engine keeps rejecting the other inputs listed above (they are documented edge cases with no useful schedule), and keeps the documented 1970–2099 Quartz year range (#36).
 - **Affects:** P2.S7.
+
+### #39 ? Diff matching, worker and export
+- **Date:** 2026-12-17 ? **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Add BSD-3-Clause-licensed jsdiff 9.0.0, already approved in #11. Whitespace matching ignores non-newline whitespace within each line. Blank-line matching skips blank lines and preserves the source numbering of the remaining lines.
+- **Decision:** Keyed array matching requires unique string, finite number or boolean values on both sides. If an array has missing or duplicate keys or unsupported values, compare that array by index.
+- **Decision:** Keep the comparison in a dedicated worker and send result pages to the UI. Long lines and values are abbreviated in the view. If the line search reaches its time limit, show the unmatched region as one change. Generate unified patches from the complete original input strings using exact matching so they reproduce the revised input.
+- **Reference:** [jsdiff documentation](https://github.com/kpdecker/jsdiff/blob/v9.0.0/README.md).
+- **Affects:** P2.S8.

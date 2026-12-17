@@ -40,6 +40,7 @@
                          "@codemirror/theme-one-dark":  "^6.1.3",
                          "@codemirror/view":  "^6.44.3",
                          "@jsverse/transloco":  "~8.4.1",
+                         "diff": "^9.0.0",
                          "rxjs":  "~7.8.0",
                          "tslib":  "^2.3.0"
                      },

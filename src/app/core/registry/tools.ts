@@ -5,3 +5,4 @@ export { hash } from '../../tools/hash/tool';
 export { uuid } from '../../tools/uuid/tool';
 export { time } from '../../tools/time/tool';
 export { cron } from '../../tools/cron/tool';
+export { diff } from '../../tools/diff/tool';

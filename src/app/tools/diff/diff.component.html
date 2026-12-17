@@ -1,0 +1,309 @@
+<app-tool-page
+  [title]="'diff.title' | transloco"
+  [inputLabel]="'diff.left' | transloco"
+  [outputLabel]="'diff.right' | transloco"
+>
+  <div tool-input>
+    <ng-container *ngTemplateOutlet="source; context: { $implicit: 'left', value: left() }" />
+  </div>
+  <div tool-output>
+    <ng-container *ngTemplateOutlet="source; context: { $implicit: 'right', value: right() }" />
+  </div>
+</app-tool-page>
+
+<ng-template #source let-side let-value="value">
+  @if (isText(value)) {
+    <label [for]="'diff-' + side">{{ 'diff.' + side | transloco }}</label>
+    <textarea
+      #editor
+      [id]="'diff-' + side"
+      [value]="value"
+      (input)="setSource(side, editor.value)"
+      spellcheck="false"
+    ></textarea>
+  } @else {
+    <p class="filename">{{ 'diff.' + side | transloco }} ? {{ value.name }}</p>
+    <button type="button" (click)="setSource(side, '')">{{ 'diff.clearFile' | transloco }}</button>
+  }
+  <app-file-drop (fileSelected)="setSource(side, $event)" />
+</ng-template>
+
+<form class="controls" (ngSubmit)="compare()">
+  <label>
+    {{ 'diff.mode' | transloco }}
+    <select
+      name="mode"
+      [ngModel]="options().mode"
+      (ngModelChange)="updateOptions({ mode: $event })"
+    >
+      <option value="text">{{ 'diff.text' | transloco }}</option>
+      <option value="semantic">{{ 'diff.semantic' | transloco }}</option>
+    </select>
+  </label>
+  @if (options().mode === 'text') {
+    <label class="check">
+      <input
+        type="checkbox"
+        name="whitespace"
+        [ngModel]="options().ignoreWhitespace ?? false"
+        (ngModelChange)="updateOptions({ ignoreWhitespace: $event })"
+      />
+      {{ 'diff.ignoreWhitespace' | transloco }}
+    </label>
+    <label class="check">
+      <input
+        type="checkbox"
+        name="case"
+        [ngModel]="options().ignoreCase ?? false"
+        (ngModelChange)="updateOptions({ ignoreCase: $event })"
+      />
+      {{ 'diff.ignoreCase' | transloco }}
+    </label>
+    <label class="check">
+      <input
+        type="checkbox"
+        name="blank"
+        [ngModel]="options().ignoreBlankLines ?? false"
+        (ngModelChange)="updateOptions({ ignoreBlankLines: $event })"
+      />
+      {{ 'diff.ignoreBlankLines' | transloco }}
+    </label>
+  } @else {
+    <label>
+      {{ 'diff.arrayKey' | transloco }}
+      <input
+        name="key"
+        [ngModel]="options().key"
+        (ngModelChange)="updateOptions({ key: $event })"
+        spellcheck="false"
+        aria-describedby="diff-array-key-help"
+      />
+    </label>
+  }
+  <button type="button" (click)="swap()">{{ 'diff.swap' | transloco }}</button>
+  <button type="submit" [disabled]="!!pending()">{{ 'diff.compare' | transloco }}</button>
+</form>
+@if (options().mode === 'semantic') {
+  <p id="diff-array-key-help">{{ 'diff.arrayKeyHelp' | transloco }}</p>
+}
+
+@if (pending() === 'compare' || pending() === 'patch') {
+  <div class="controls">
+    <progress
+      [value]="progress()"
+      max="1"
+      [attr.aria-label]="'diff.progress' | transloco"
+    ></progress>
+    <button type="button" (click)="clear()">{{ 'diff.cancel' | transloco }}</button>
+  </div>
+}
+@if (error(); as failure) {
+  <p role="alert">{{ 'diff.errors.' + failure | transloco }}</p>
+}
+
+@if (page(); as result) {
+  <section [attr.aria-label]="'diff.result' | transloco" [attr.aria-busy]="!!pending()">
+    <div class="controls">
+      @if (result.mode === 'text' && result.changes) {
+        <label>
+          {{ 'diff.view' | transloco }}
+          <select [ngModel]="view()" (ngModelChange)="view.set($event)">
+            <option value="split">{{ 'diff.split' | transloco }}</option>
+            <option value="unified">{{ 'diff.unified' | transloco }}</option>
+          </select>
+        </label>
+      }
+      @if (result.changes) {
+        <button
+          type="button"
+          (click)="moveChange(-1)"
+          [disabled]="!!pending() || selectedChange() <= 0"
+        >
+          {{ 'diff.previousChange' | transloco }}
+        </button>
+        <button
+          type="button"
+          (click)="moveChange(1)"
+          [disabled]="!!pending() || selectedChange() >= result.changes - 1"
+        >
+          {{ 'diff.nextChange' | transloco }}
+        </button>
+      }
+      <span role="status">
+        @if (result.changes === 0) {
+          {{ 'diff.noChanges' | transloco }}
+        } @else if (selectedChange() < 0) {
+          {{ 'diff.changeCount' | transloco: { count: result.changes } }}
+        } @else {
+          {{
+            'diff.changePosition'
+              | transloco: { current: selectedChange() + 1, total: result.changes }
+          }}
+        }
+      </span>
+    </div>
+
+    @if (result.coarse) {
+      <p>{{ 'diff.coarse' | transloco }}</p>
+    }
+    @if (result.changes) {
+      <div
+        #viewport
+        class="viewport"
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="'diff.rows' | transloco"
+      >
+        @if (result.mode === 'semantic') {
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'diff.type' | transloco }}</th>
+                <th scope="col">{{ 'diff.path' | transloco }}</th>
+                <th scope="col">{{ 'diff.left' | transloco }}</th>
+                <th scope="col">{{ 'diff.right' | transloco }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of result.semanticRows; track $index) {
+                <tr
+                  [attr.data-row]="result.start + $index"
+                  [class.active]="result.start + $index === selectedChange()"
+                >
+                  <td>{{ 'diff.kinds.' + row.kind | transloco }}</td>
+                  <td>
+                    <code>{{ row.path }}</code>
+                  </td>
+                  <td>
+                    <code>{{ row.before }}</code>
+                  </td>
+                  <td>
+                    <code>{{ row.after }}</code>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else if (view() === 'split') {
+          <div class="split headers">
+            <span>{{ 'diff.left' | transloco }}</span>
+            <span>{{ 'diff.right' | transloco }}</span>
+          </div>
+          @for (row of result.textRows; track row.index) {
+            <div
+              class="split"
+              [attr.data-row]="row.index"
+              [class.active]="row.change === selectedChange()"
+            >
+              <ng-container
+                *ngTemplateOutlet="
+                  line;
+                  context: { $implicit: row.left, sign: row.change === null ? '' : '-' }
+                "
+              />
+              <ng-container
+                *ngTemplateOutlet="
+                  line;
+                  context: { $implicit: row.right, sign: row.change === null ? '' : '+' }
+                "
+              />
+            </div>
+          }
+        } @else {
+          @for (group of inlineGroups(); track group.start) {
+            <div [attr.data-row]="group.start" [class.active]="group.change === selectedChange()">
+              @for (row of group.rows; track row.index) {
+                @if (row.left) {
+                  <ng-container
+                    *ngTemplateOutlet="
+                      line;
+                      context: { $implicit: row.left, sign: group.change === null ? '' : '-' }
+                    "
+                  />
+                }
+              }
+              @if (group.change !== null) {
+                @for (row of group.rows; track row.index) {
+                  @if (row.right) {
+                    <ng-container
+                      *ngTemplateOutlet="line; context: { $implicit: row.right, sign: '+' }"
+                    />
+                  }
+                }
+              }
+            </div>
+          }
+        }
+      </div>
+      @if (result.start > 0 || result.start + rowsOnPage() < result.total) {
+        <div class="controls">
+          <button
+            type="button"
+            (click)="movePage(-1)"
+            [disabled]="!!pending() || result.start === 0"
+          >
+            {{ 'diff.previousRows' | transloco }}
+          </button>
+          <span>
+            {{
+              'diff.rowPosition'
+                | transloco
+                  : {
+                      first: result.start + 1,
+                      last: result.start + rowsOnPage(),
+                      total: result.total,
+                    }
+            }}
+          </span>
+          <button
+            type="button"
+            (click)="movePage(1)"
+            [disabled]="!!pending() || result.start + rowsOnPage() >= result.total"
+          >
+            {{ 'diff.nextRows' | transloco }}
+          </button>
+        </div>
+      }
+    }
+
+    <form class="controls" (ngSubmit)="preparePatch()">
+      <label>
+        {{ 'diff.context' | transloco }}
+        <input
+          type="number"
+          min="0"
+          max="10000"
+          step="1"
+          required
+          name="context"
+          [ngModel]="context()"
+          (ngModelChange)="updateContext($event)"
+          [disabled]="!!pending()"
+        />
+      </label>
+      <button type="submit" [disabled]="!!pending() || !validContext()">
+        {{ 'diff.preparePatch' | transloco }}
+      </button>
+      @if (patch(); as download) {
+        <app-download-button [value]="download" filename="changes.diff" />
+      }
+    </form>
+  </section>
+}
+
+<ng-template #line let-value let-sign="sign">
+  <div class="line" [class.added]="sign === '+' && value" [class.removed]="sign === '-' && value">
+    @if (value) {
+      <span class="gutter">{{ value.number }}</span><span class="sign">{{ sign }}</span
+      ><code>
+        @for (part of value.parts; track $index) {
+          @if (part.changed) {
+            <mark>{{ part.text }}</mark>
+          } @else {
+            <span>{{ part.text }}</span>
+          }
+        }
+      </code>
+    }
+  </div>
+</ng-template>

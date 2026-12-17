@@ -42,6 +42,7 @@ describe('Palette', () => {
       expect(selected()).toBe(id);
     };
     await down('palette-tool-decoder');
+    await down('palette-tool-diff');
     await down('palette-tool-hash');
     await down('palette-tool-json-yaml');
     await down('palette-tool-jwt');
@@ -65,11 +66,14 @@ describe('Palette', () => {
     expect(selected()).toBe('palette-tool-hash');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
+    expect(selected()).toBe('palette-tool-diff');
+    key('ArrowUp');
+    await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-decoder');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-cron');
-    for (let i = 0; i < 7; i++) key('ArrowDown');
+    for (let i = 0; i < 8; i++) key('ArrowDown');
     key('Enter');
     expect(home).toHaveBeenCalledOnce();
     expect(settings).not.toHaveBeenCalled();
