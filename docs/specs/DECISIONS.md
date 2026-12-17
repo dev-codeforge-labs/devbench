@@ -258,3 +258,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Date:** 2026-12-17 | **Who:** agent (OpenAI/GPT-6)
 - **Decision:** Preserve `.properties` Unicode escape handling and Java source literal semantics; text block encoding models the incidental final newline with a line continuation when needed, and trailing spaces with `\\s`. The reference fixture is compiled and run with JDK 21.0.10.
 - **Affects:** P2.S9, P4.S4.
+
+### #41 - Thread identity and missing dump metadata
+- **Date:** 2026-12-17 | **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Preserve thread and lock identifiers as strings. Map JSON tid to the Java thread ID, matching the numbered Java thread in text dumps. Reserve the text tid field for the HotSpot thread pointer. Use UNKNOWN for a missing Java state and leave unavailable timing and priority fields absent.
+- **Decision:** In JDK 21 JSON, identify a virtual thread by its terminal java.lang.VirtualThread.run frame. JDK 25 provides a virtual flag and can report the carrier ID. A text carrier announcement records the virtual ID even when the dump omits its name or stack.
+- **Affects:** P3.S2.

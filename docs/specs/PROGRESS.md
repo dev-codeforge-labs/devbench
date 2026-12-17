@@ -8,7 +8,7 @@ Last updated: 2026-12-17 by Codex
 | P0 Scaffolding | DONE | 4/4 |
 | P1 Core platform | DONE | 10/10 |
 | P2 Everyday tools | IN_PROGRESS | 9/9 |
-| P3 Runtime diagnostics | IN_PROGRESS | 1/6 |
+| P3 Runtime diagnostics | IN_PROGRESS | 2/6 |
 | P4 Build and configuration | TODO | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
 | P6 Security and operations | TODO | 0/5 |
@@ -42,7 +42,7 @@ Last updated: 2026-12-17 by Codex
 | P2.S8 | Text, JSON and YAML diff | DONE | P2.S3 | 214/214 | | Full units 205/205 (16 diff), Chromium and Firefox E2E 8/8 (6 diff and 2 registry privacy), bundle 1/1. Build, lint, i18n and licence checks passed. Both browsers compared two 5 MB files in a worker and navigated to the last change. Chromium recorded no main-thread task at or above 200 ms. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. The build reported an initial raw bundle warning at 345.20 kB, within the 350 kB error threshold. |
 | P2.S9 | Java string escaping | DONE | P2.S1 | 210/210 | | Added Java escaping UI and engine, six translations and JDK 21.0.10 reference fixture. Targeted engine tests 5/5, full suite 210/210, lint, i18n and build passed. Chromium E2E passed; Firefox attempt crashed at browserContext.newPage in the local browser environment. |
 | P3.S1 | Thread dump and stack trace fixtures | DONE | P0.S4 | 210/210 | | Docker now available. Generators in `fixtures/generators/threads/` (Scenarios/VirtualThreads/StackTraces.java, `generate.mjs`, `generate-stacktraces.mjs`, `springboot/` Maven project). Fixtures in `fixtures/threads/jdk{8,11,17,21,25}/` and `fixtures/stacktraces/`. Test: `test-support/fixtures-threads.spec.ts`. Full suite, lint, build and check:i18n pass. |
-| P3.S2 | Thread dump parser | TODO | P3.S1, P2.S1 | | | |
+| P3.S2 | Thread dump parser | DONE | P3.S1, P2.S1 | 329/329 | | Full suite passed, including 119 parser tests covering 74 text and 16 JSON fixtures. The worker parsed 30,000,949 bytes in 901 ms. Lint, i18n and build passed. The initial bundle measured 346.06 kB against the 350 kB error limit. |
 | P3.S3 | Thread dump analysis | TODO | P3.S2 | | | |
 | P3.S4 | Thread dump UI | TODO | P3.S3 | | | |
 | P3.S5 | Stack trace analyzer | TODO | P3.S1, P2.S1 | | | |
