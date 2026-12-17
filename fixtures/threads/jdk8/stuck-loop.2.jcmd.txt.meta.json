@@ -1,0 +1,7 @@
+{
+  "tool": "jcmd",
+  "toolVersion": "1.8.0_514",
+  "command": "jcmd <pid> Thread.print -l (eclipse-temurin:8-jdk)",
+  "producedAt": "2026-12-17T18:49:50.041Z",
+  "synthetic": false
+}

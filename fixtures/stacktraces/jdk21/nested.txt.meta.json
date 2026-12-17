@@ -1,0 +1,7 @@
+{
+  "tool": "java",
+  "toolVersion": "21.0.10",
+  "command": "java StackTraces (local JDK 21)",
+  "producedAt": "2026-12-17T18:57:50.258Z",
+  "synthetic": false
+}

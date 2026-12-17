@@ -1,0 +1,7 @@
+{
+  "tool": "spring-boot",
+  "toolVersion": "3.5.0",
+  "command": "java -jar app.jar (springboot/ Maven project, eclipse-temurin:17-jdk, stdout + stderr)",
+  "producedAt": "2026-12-17T18:57:59.693Z",
+  "synthetic": false
+}

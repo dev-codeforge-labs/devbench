@@ -1,0 +1,7 @@
+{
+  "tool": "jstack",
+  "toolVersion": "21.0.10",
+  "command": "jstack -l <pid> (local JDK 21)",
+  "producedAt": "2026-12-17T18:51:23.627Z",
+  "synthetic": false
+}

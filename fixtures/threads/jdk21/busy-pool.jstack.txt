@@ -1,0 +1,169 @@
+2026-12-17 19:51:23
+Full thread dump Java HotSpot(TM) 64-Bit Server VM (21.0.10+8-LTS-217 mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x0000015b60a6f6a0, length=15, elements={
+0x0000015b3fd8cf20, 0x0000015b607d29e0, 0x0000015b607d3d10, 0x0000015b607d5f70,
+0x0000015b607d69d0, 0x0000015b607d7430, 0x0000015b607d9ea0, 0x0000015b607dac30,
+0x0000015b607debd0, 0x0000015b60a903d0, 0x0000015b60a94670, 0x0000015b60aa2880,
+0x0000015b60aa2ef0, 0x0000015b60aa3560, 0x0000015b60aa3bd0
+}
+
+"main" #1 [10096] prio=5 os_prio=0 cpu=93.75ms elapsed=2.53s tid=0x0000015b3fd8cf20 nid=10096 waiting on condition  [0x000000092d4ff000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep0(java.base@21.0.10/Native Method)
+	at java.lang.Thread.sleep(java.base@21.0.10/Thread.java:509)
+	at Scenarios.main(Scenarios.java:21)
+
+   Locked ownable synchronizers:
+	- None
+
+"Reference Handler" #9 [6260] daemon prio=10 os_prio=2 cpu=0.00ms elapsed=2.49s tid=0x0000015b607d29e0 nid=6260 waiting on condition  [0x000000092dcff000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.10/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@21.0.10/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.10/Reference.java:208)
+
+   Locked ownable synchronizers:
+	- None
+
+"Finalizer" #10 [15264] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=2.49s tid=0x0000015b607d3d10 nid=15264 in Object.wait()  [0x000000092ddff000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.10/Native Method)
+	- waiting on <0x000000071160c268> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@21.0.10/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.10/Object.java:339)
+	at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.10/NativeReferenceQueue.java:48)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.10/ReferenceQueue.java:158)
+	at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.10/NativeReferenceQueue.java:89)
+	- locked <0x000000071160c268> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.10/Finalizer.java:173)
+
+   Locked ownable synchronizers:
+	- None
+
+"Signal Dispatcher" #11 [23404] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=2.49s tid=0x0000015b607d5f70 nid=23404 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Attach Listener" #12 [22940] daemon prio=5 os_prio=2 cpu=0.00ms elapsed=2.49s tid=0x0000015b607d69d0 nid=22940 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Service Thread" #13 [11060] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=2.49s tid=0x0000015b607d7430 nid=11060 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Monitor Deflation Thread" #14 [5656] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=2.49s tid=0x0000015b607d9ea0 nid=5656 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"C2 CompilerThread0" #15 [5344] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=2.49s tid=0x0000015b607dac30 nid=5344 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+   Locked ownable synchronizers:
+	- None
+
+"C1 CompilerThread0" #17 [11372] daemon prio=9 os_prio=2 cpu=31.25ms elapsed=2.49s tid=0x0000015b607debd0 nid=11372 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+   Locked ownable synchronizers:
+	- None
+
+"Notification Thread" #18 [13972] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=2.47s tid=0x0000015b60a903d0 nid=13972 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Common-Cleaner" #19 [17784] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=2.47s tid=0x0000015b60a94670 nid=17784 waiting on condition  [0x000000092e5fe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.10/Native Method)
+	- parking to wait for  <0x0000000711748400> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.10/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.10/AbstractQueuedSynchronizer.java:1852)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.10/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.10/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.10/ReferenceQueue.java:218)
+	at jdk.internal.ref.CleanerImpl.run(java.base@21.0.10/CleanerImpl.java:140)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+	at jdk.internal.misc.InnocuousThread.run(java.base@21.0.10/InnocuousThread.java:186)
+
+   Locked ownable synchronizers:
+	- None
+
+"busy-pool-20" #20 [22680] daemon prio=5 os_prio=0 cpu=1843.75ms elapsed=2.44s tid=0x0000015b60aa2880 nid=22680 runnable  [0x000000092e6fe000]
+   java.lang.Thread.State: RUNNABLE
+	at Scenarios.lambda$busyPool$5(Scenarios.java:57)
+	at Scenarios$$Lambda/0x0000015b62000c08.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.10/ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.10/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- <0x000000071176be68> (a java.util.concurrent.ThreadPoolExecutor$Worker)
+
+"busy-pool-21" #21 [5408] daemon prio=5 os_prio=0 cpu=2031.25ms elapsed=2.44s tid=0x0000015b60aa2ef0 nid=5408 runnable  [0x000000092e7fe000]
+   java.lang.Thread.State: RUNNABLE
+	at Scenarios.lambda$busyPool$5(Scenarios.java:57)
+	at Scenarios$$Lambda/0x0000015b62000c08.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.10/ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.10/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- <0x00000007117cc1b8> (a java.util.concurrent.ThreadPoolExecutor$Worker)
+
+"busy-pool-22" #22 [11240] daemon prio=5 os_prio=0 cpu=1875.00ms elapsed=2.44s tid=0x0000015b60aa3560 nid=11240 runnable  [0x000000092e8fe000]
+   java.lang.Thread.State: RUNNABLE
+	at Scenarios.lambda$busyPool$5(Scenarios.java:57)
+	at Scenarios$$Lambda/0x0000015b62000c08.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.10/ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.10/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- <0x00000007117cc398> (a java.util.concurrent.ThreadPoolExecutor$Worker)
+
+"busy-pool-23" #23 [15688] daemon prio=5 os_prio=0 cpu=1812.50ms elapsed=2.44s tid=0x0000015b60aa3bd0 nid=15688 runnable  [0x000000092e9fe000]
+   java.lang.Thread.State: RUNNABLE
+	at Scenarios.lambda$busyPool$5(Scenarios.java:57)
+	at Scenarios$$Lambda/0x0000015b62000c08.run(Unknown Source)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.10/ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.10/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.10/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.10/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- <0x00000007117cc578> (a java.util.concurrent.ThreadPoolExecutor$Worker)
+
+"VM Thread" os_prio=2 cpu=15.62ms elapsed=2.51s tid=0x0000015b607b4540 nid=18312 runnable  
+
+"VM Periodic Task Thread" os_prio=2 cpu=0.00ms elapsed=2.51s tid=0x0000015b6079d710 nid=6444 waiting on condition  
+
+"G1 Service" os_prio=2 cpu=0.00ms elapsed=2.52s tid=0x0000015b60665990 nid=18572 runnable  
+
+"G1 Refine#0" os_prio=2 cpu=0.00ms elapsed=2.52s tid=0x0000015b60663150 nid=4128 runnable  
+
+"G1 Conc#0" os_prio=2 cpu=0.00ms elapsed=2.52s tid=0x0000015b41f16840 nid=23116 runnable  
+
+"G1 Main Marker" os_prio=2 cpu=0.00ms elapsed=2.52s tid=0x0000015b41f14670 nid=8500 runnable  
+
+"GC Thread#0" os_prio=2 cpu=0.00ms elapsed=2.52s tid=0x0000015b41f03740 nid=15700 runnable  
+
+JNI global refs: 4, weak refs: 0
+

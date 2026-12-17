@@ -8,7 +8,7 @@ Last updated: 2026-12-17 by Codex
 | P0 Scaffolding | DONE | 4/4 |
 | P1 Core platform | DONE | 10/10 |
 | P2 Everyday tools | IN_PROGRESS | 9/9 |
-| P3 Runtime diagnostics | TODO | 0/6 |
+| P3 Runtime diagnostics | IN_PROGRESS | 1/6 |
 | P4 Build and configuration | TODO | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
 | P6 Security and operations | TODO | 0/5 |
@@ -41,7 +41,7 @@ Last updated: 2026-12-17 by Codex
 | P2.S7 | Cron (Unix, Quartz, Spring) | DONE | P2.S6 | 263/263 |  | Continued Codex's partial work. Full units 189/189 (16 cron), Chromium and Firefox E2E 73/73 (including 2 cron), bundle 1/1. Build, lint, i18n and licence checks passed. Fixtures were regenerated with real Spring Context 7.1.0 and Quartz 2.5.2: 41 and 42 expressions × UTC and Europe/Madrid, 168 rows, all matched. Fixed Quartz ignoring increments after names, and made conversion check values per field (DECISIONS #38). The build kept its earlier initial-bundle warning (343.22 kB, below the error budget). |
 | P2.S8 | Text, JSON and YAML diff | DONE | P2.S3 | 214/214 | | Full units 205/205 (16 diff), Chromium and Firefox E2E 8/8 (6 diff and 2 registry privacy), bundle 1/1. Build, lint, i18n and licence checks passed. Both browsers compared two 5 MB files in a worker and navigated to the last change. Chromium recorded no main-thread task at or above 200 ms. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. The build reported an initial raw bundle warning at 345.20 kB, within the 350 kB error threshold. |
 | P2.S9 | Java string escaping | DONE | P2.S1 | 210/210 | | Added Java escaping UI and engine, six translations and JDK 21.0.10 reference fixture. Targeted engine tests 5/5, full suite 210/210, lint, i18n and build passed. Chromium E2E passed; Firefox attempt crashed at browserContext.newPage in the local browser environment. |
-| P3.S1 | Thread dump and stack trace fixtures | TODO | P0.S4 | | | |
+| P3.S1 | Thread dump and stack trace fixtures | DONE | P0.S4 | 210/210 | | Docker now available. Generators in `fixtures/generators/threads/` (Scenarios/VirtualThreads/StackTraces.java, `generate.mjs`, `generate-stacktraces.mjs`, `springboot/` Maven project). Fixtures in `fixtures/threads/jdk{8,11,17,21,25}/` and `fixtures/stacktraces/`. Test: `test-support/fixtures-threads.spec.ts`. Full suite, lint, build and check:i18n pass. |
 | P3.S2 | Thread dump parser | TODO | P3.S1, P2.S1 | | | |
 | P3.S3 | Thread dump analysis | TODO | P3.S2 | | | |
 | P3.S4 | Thread dump UI | TODO | P3.S3 | | | |

@@ -1,0 +1,7 @@
+{
+  "tool": "jcmd",
+  "toolVersion": "21.0.10",
+  "command": "jcmd <pid> Thread.dump_to_file -format=json <file> (local JDK 21)",
+  "producedAt": "2026-12-17T18:51:35.878Z",
+  "synthetic": false
+}

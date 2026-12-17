@@ -1,0 +1,7 @@
+{
+  "tool": "java",
+  "toolVersion": "1.8.0_514",
+  "command": "java StackTraces (eclipse-temurin:8-jdk)",
+  "producedAt": "2026-12-17T18:57:48.943Z",
+  "synthetic": false
+}

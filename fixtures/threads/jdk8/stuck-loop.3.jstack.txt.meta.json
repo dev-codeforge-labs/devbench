@@ -1,0 +1,7 @@
+{
+  "tool": "jstack",
+  "toolVersion": "1.8.0_514",
+  "command": "jstack -l <pid> (eclipse-temurin:8-jdk)",
+  "producedAt": "2026-12-17T18:49:52.400Z",
+  "synthetic": false
+}

@@ -1,0 +1,31 @@
+StackTraces$AppException: Service call failed
+	at StackTraces.level1(StackTraces.java:20)
+	at StackTraces.main(StackTraces.java:36)
+Caused by: StackTraces$AppException: Repository lookup failed
+	at StackTraces.level2(StackTraces.java:16)
+	... 2 more
+Caused by: java.io.UncheckedIOException: java.io.IOException: Connection reset by peer
+	at StackTraces.level3(StackTraces.java:13)
+	... 3 more
+Caused by: java.io.IOException: Connection reset by peer
+	... 4 more
+
+java.lang.IllegalArgumentException: Body failed
+	at StackTraces.suppressed(StackTraces.java:25)
+	at StackTraces.main(StackTraces.java:36)
+	Suppressed: java.lang.IllegalStateException: Failed to close second
+		at StackTraces$Resource.close(StackTraces.java:10)
+		at StackTraces.suppressed(StackTraces.java:26)
+		... 1 more
+	Suppressed: java.lang.IllegalStateException: Failed to close first
+		at StackTraces$Resource.close(StackTraces.java:10)
+		at StackTraces.suppressed(StackTraces.java:26)
+		... 1 more
+
+StackTraces$AppException: Validation failed:
+  - name must not be blank
+  - age must be positive
+See the documentation.
+	at StackTraces.multiLine(StackTraces.java:30)
+	at StackTraces.main(StackTraces.java:36)
+
