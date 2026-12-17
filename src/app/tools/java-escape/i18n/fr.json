@@ -1,0 +1,18 @@
+{
+  "title": "?chappement des cha?nes Java",
+  "mode": "Mode",
+  "literal": "Litt?ral Java",
+  "textBlock": "Bloc de texte",
+  "unicode": "?chappements Unicode",
+  "properties": "Valeur properties",
+  "direction": "Direction",
+  "encode": "Encoder",
+  "decode": "D?coder",
+  "joinLines": "Joindre les lignes avec continuation",
+  "escapeNonAscii": "?chapper les caract?res non ASCII",
+  "input": "Entr?e",
+  "output": "Sortie",
+  "swap": "Inverser le sens",
+  "invalid": "Entr?e Java invalide",
+  "match": "Ressemble ? des ?chappements Unicode Java"
+}

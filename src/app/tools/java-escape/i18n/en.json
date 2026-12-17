@@ -1,0 +1,18 @@
+{
+  "title": "Java string escaping",
+  "mode": "Mode",
+  "literal": "Java literal",
+  "textBlock": "Text block",
+  "unicode": "Unicode escapes",
+  "properties": "Properties value",
+  "direction": "Direction",
+  "encode": "Encode",
+  "decode": "Decode",
+  "joinLines": "Join lines with continuation",
+  "escapeNonAscii": "Escape non-ASCII",
+  "input": "Input",
+  "output": "Output",
+  "swap": "Switch direction",
+  "invalid": "Invalid Java escape input",
+  "match": "Looks like Java Unicode escapes"
+}

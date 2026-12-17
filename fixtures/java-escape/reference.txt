@@ -1,0 +1,5 @@
+BASIC=quote: \" slash: \\ line\n emoji: \ud83d\ude80
+BLOCK=alpha
+beta
+omega
+

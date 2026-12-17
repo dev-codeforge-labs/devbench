@@ -252,3 +252,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Keep the comparison in a dedicated worker and send result pages to the UI. Long lines and values are abbreviated in the view. If the line search reaches its time limit, show the unmatched region as one change. Generate unified patches from the complete original input strings using exact matching so they reproduce the revised input.
 - **Reference:** [jsdiff documentation](https://github.com/kpdecker/jsdiff/blob/v9.0.0/README.md).
 - **Affects:** P2.S8.
+
+
+### #40 - Java escaping semantics and reference fixture
+- **Date:** 2026-12-17 | **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Preserve `.properties` Unicode escape handling and Java source literal semantics; text block encoding models the incidental final newline with a line continuation when needed, and trailing spaces with `\\s`. The reference fixture is compiled and run with JDK 21.0.10.
+- **Affects:** P2.S9, P4.S4.

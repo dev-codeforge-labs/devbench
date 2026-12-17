@@ -1,0 +1,18 @@
+{
+  "title": "Escape de cadenas Java",
+  "mode": "Modo",
+  "literal": "Literal Java",
+  "textBlock": "Bloque de texto",
+  "unicode": "Escapes Unicode",
+  "properties": "Valor de properties",
+  "direction": "Direcci?n",
+  "encode": "Codificar",
+  "decode": "Decodificar",
+  "joinLines": "Unir l?neas con continuaci?n",
+  "escapeNonAscii": "Escapar caracteres no ASCII",
+  "input": "Entrada",
+  "output": "Salida",
+  "swap": "Cambiar direcci?n",
+  "invalid": "Entrada de escape Java no v?lida",
+  "match": "Parece que hay escapes Unicode Java"
+}

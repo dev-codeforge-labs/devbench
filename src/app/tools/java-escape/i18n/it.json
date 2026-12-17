@@ -1,0 +1,18 @@
+{
+  "title": "Escape delle stringhe Java",
+  "mode": "Modalit?",
+  "literal": "Letterale Java",
+  "textBlock": "Blocco di testo",
+  "unicode": "Escape Unicode",
+  "properties": "Valore properties",
+  "direction": "Direzione",
+  "encode": "Codifica",
+  "decode": "Decodifica",
+  "joinLines": "Unisci righe con continuazione",
+  "escapeNonAscii": "Fai escape dei caratteri non ASCII",
+  "input": "Input",
+  "output": "Output",
+  "swap": "Inverti direzione",
+  "invalid": "Input Java non valido",
+  "match": "Sembra contenere escape Unicode Java"
+}
