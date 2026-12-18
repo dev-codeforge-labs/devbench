@@ -1,0 +1,194 @@
+<app-tool-page [title]="'stack-trace.title' | transloco" [stacked]="true">
+  <form tool-input (submit)="analyze($event)">
+    <label for="stack-trace-input">{{ 'stack-trace.input' | transloco }}</label>
+    <textarea
+      id="stack-trace-input"
+      #input
+      [value]="text()"
+      (input)="editText(input.value)"
+      spellcheck="false"
+    ></textarea>
+    <app-file-drop (fileSelected)="openFile($event)" />
+    @if (file(); as selected) {
+      <p class="filename">{{ selected.name }}</p>
+    }
+    <div class="controls">
+      <label>
+        {{ 'stack-trace.mode' | transloco }}
+        <select #mode [value]="options().mode" (change)="setMode(mode.value)">
+          <option value="trace">{{ 'stack-trace.traceMode' | transloco }}</option>
+          <option value="log">{{ 'stack-trace.logMode' | transloco }}</option>
+        </select>
+      </label>
+      @if (options().mode === 'log') {
+        <label>
+          {{ 'stack-trace.signatureFrames' | transloco }}
+          <input
+            #signature
+            type="number"
+            min="1"
+            [max]="signatureLimit"
+            required
+            [value]="options().signatureFrames"
+            (change)="setSignatureDepth(signature.valueAsNumber)"
+          />
+        </label>
+      }
+      <button type="submit">{{ 'stack-trace.analyze' | transloco }}</button>
+    </div>
+    <details class="settings">
+      <summary>{{ 'stack-trace.packageSettings' | transloco }}</summary>
+      <label>
+        {{ 'stack-trace.userPrefixes' | transloco }}
+        <input
+          type="text"
+          #user
+          [value]="options().user"
+          (input)="setPrefixes('user', user.value)"
+          [placeholder]="'stack-trace.auto' | transloco"
+          spellcheck="false"
+        />
+      </label>
+      <label>
+        {{ 'stack-trace.frameworkPrefixes' | transloco }}
+        <input
+          type="text"
+          #framework
+          [value]="options().framework"
+          (input)="setPrefixes('framework', framework.value)"
+          spellcheck="false"
+        />
+      </label>
+    </details>
+  </form>
+  <div tool-output>
+    @if (busy()) {
+      <div class="controls">
+        <progress
+          [value]="progress()"
+          max="1"
+          [attr.aria-label]="'stack-trace.progress' | transloco"
+        ></progress>
+        <button type="button" (click)="cancel()">{{ 'stack-trace.cancel' | transloco }}</button>
+      </div>
+    }
+    @if (failure()) {
+      <p role="alert">{{ 'stack-trace.failed' | transloco }}</p>
+    }
+    @if (result(); as output) {
+      @if (output.inferredPackage !== undefined) {
+        <p>
+          {{
+            'stack-trace.inferred'
+              | transloco: { prefix: output.inferredPackage || ('stack-trace.unnamed' | transloco) }
+          }}
+        </p>
+      }
+      @if (output.mode === 'trace' && output.exceptions.length) {
+        <h3>{{ 'stack-trace.causeChain' | transloco }}</h3>
+        <ol class="exceptions">
+          @for (exception of output.exceptions; track $index) {
+            <li [style.margin-inline-start.rem]="exception.depth > 4 ? 4 : exception.depth">
+              <h4>
+                <span>{{ 'stack-trace.' + exception.relation | transloco }}</span>
+                <code>{{ exception.className }}</code>
+              </h4>
+              @if (exception.message) {
+                <p class="message">{{ exception.message }}</p>
+              }
+              @if (exception.frames.length) {
+                <ul class="frames">
+                  @for (row of exception.frames; track $index) {
+                    <li>
+                      @if (row.kind === 'framework') {
+                        <details>
+                          <summary>
+                            {{
+                              (row.frames.length === 1
+                                ? 'stack-trace.frameworkFrame'
+                                : 'stack-trace.frameworkFrames'
+                              ) | transloco: { count: formatNumber(row.frames.length) }
+                            }}
+                          </summary>
+                          <ul class="frames">
+                            @for (frame of row.frames; track $index) {
+                              <li>
+                                <code>{{ frame.text }}</code>
+                              </li>
+                            }
+                          </ul>
+                        </details>
+                      } @else {
+                        <code [class.user-frame]="row.kind === 'user'">{{ row.frame.text }}</code>
+                      }
+                    </li>
+                  }
+                </ul>
+              }
+              @if (exception.missingFrames; as missing) {
+                <p>
+                  {{ 'stack-trace.missingFrames' | transloco: { count: formatNumber(missing) } }}
+                </p>
+              }
+            </li>
+          }
+        </ol>
+      } @else if (output.mode === 'log' && output.total) {
+        <h3>
+          {{
+            'stack-trace.groups'
+              | transloco
+                : { total: formatNumber(output.total), groups: formatNumber(output.groups.length) }
+          }}
+        </h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'stack-trace.signature' | transloco }}</th>
+                <th scope="col">{{ 'stack-trace.count' | transloco }}</th>
+                <th scope="col">{{ 'stack-trace.first' | transloco }}</th>
+                <th scope="col">{{ 'stack-trace.last' | transloco }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (group of groupPage(); track $index) {
+                <tr>
+                  <th scope="row">
+                    <code>{{ group.className }}</code>
+                    @for (frame of group.frames; track $index) {
+                      <code class="signature-frame">{{ frame }}</code>
+                    }
+                  </th>
+                  <td>{{ group.formattedCount }}</td>
+                  <td [title]="group.firstTimestamp ?? ''">{{ group.first ?? '—' }}</td>
+                  <td [title]="group.lastTimestamp ?? ''">{{ group.last ?? '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (pageCount() > 1) {
+          <div class="controls">
+            <button type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
+              {{ 'stack-trace.previous' | transloco }}
+            </button>
+            <span>{{
+              'stack-trace.page'
+                | transloco: { page: formatNumber(page() + 1), total: formatNumber(pageCount()) }
+            }}</span>
+            <button
+              type="button"
+              [disabled]="page() + 1 === pageCount()"
+              (click)="page.set(page() + 1)"
+            >
+              {{ 'stack-trace.next' | transloco }}
+            </button>
+          </div>
+        }
+      } @else {
+        <p role="status">{{ 'stack-trace.empty' | transloco }}</p>
+      }
+    }
+  </div>
+</app-tool-page>

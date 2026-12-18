@@ -276,3 +276,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Preserve the picker or drop order and each file's internal capture order. A new file selection replaces the current input. Share links include pasted text and use the sensitive-tool confirmation. Dropped files stay in the local analysis session.
 - **Decision:** Send file batches and pasted input over 256 KiB to the worker. Keep the parsed data in the session and query bounded result pages. Render the visible thread rows with fixed-height virtual scrolling. Native keyboard-operated tabs and virtual scrolling keep the initial bundle within its existing budget.
 - **Affects:** P3.S4.
+
+### #44 - Stack trace classification, signatures and sharing
+- **Date:** 2026-12-18 | **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Single-trace mode displays the first extracted exception, root first. Auto-detection counts explicit non-framework frames across the selected input. For common reverse-domain packages, it uses the first two segments as the root. Other packages use their first segment. Users can supply multiple package prefixes and edit the default framework list.
+- **Decision:** Log signatures use the outer exception class and the first N user frames, including their source locations. N defaults to three. Timestamp ranges use the first and last timestamped occurrences in input order. Local clock values keep their recorded time of day.
+- **Decision:** Share links contain pasted text and analysis options and require confirmation. Chosen files stay in the local analysis session.
+- **Affects:** P3.S5.

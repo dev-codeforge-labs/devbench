@@ -1,0 +1,56 @@
+07:16:22.301 [main] ERROR LoggingStackTraces - Starting
+07:16:22.301 [main] ERROR LoggingStackTraces - Operation failed
+java.lang.IllegalStateException: Outer failure:
+input rejected
+
+	at demo.Service.run(Service.java:12) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:833) ~[?:?]
+	Suppressed: java.lang.IllegalArgumentException: Cleanup failure
+		at LoggingStackTraces.example(LoggingStackTraces.java:11) ~[LoggingStackTraces.java:?]
+		at LoggingStackTraces.main(LoggingStackTraces.java:36) [LoggingStackTraces.java:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.execute(Main.java:484) [jdk.compiler:?]
+		at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.run(Main.java:208) [jdk.compiler:?]
+		at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.main(Main.java:135) [jdk.compiler:?]
+		Suppressed: java.lang.UnsupportedOperationException: Nested cleanup failure
+			at LoggingStackTraces.example(LoggingStackTraces.java:13) ~[LoggingStackTraces.java:?]
+			at LoggingStackTraces.main(LoggingStackTraces.java:36) [LoggingStackTraces.java:?]
+			at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+			at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+			at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.execute(Main.java:484) [jdk.compiler:?]
+			at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.run(Main.java:208) [jdk.compiler:?]
+			at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.main(Main.java:135) [jdk.compiler:?]
+	Caused by: java.lang.IllegalStateException: Cleanup cause
+		... 7 more
+Caused by: java.io.IOException: Inner failure
+	at LoggingStackTraces.example(LoggingStackTraces.java:10) ~[LoggingStackTraces.java:?]
+	at LoggingStackTraces.main(LoggingStackTraces.java:36) [LoggingStackTraces.java:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.execute(Main.java:484) [jdk.compiler:?]
+	at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.run(Main.java:208) [jdk.compiler:?]
+	at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.main(Main.java:135) [jdk.compiler:?]
+Caused by: java.lang.IllegalStateException: Outer failure:
+input rejected
+
+	... 2 more
+	Suppressed: java.lang.IllegalArgumentException: Cleanup failure
+		at LoggingStackTraces.example(LoggingStackTraces.java:11) ~[LoggingStackTraces.java:?]
+		at LoggingStackTraces.main(LoggingStackTraces.java:36) [LoggingStackTraces.java:?]
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+		at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.execute(Main.java:484) [jdk.compiler:?]
+		at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.run(Main.java:208) [jdk.compiler:?]
+		at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.main(Main.java:135) [jdk.compiler:?]
+		Suppressed: java.lang.UnsupportedOperationException: Nested cleanup failure
+			at LoggingStackTraces.example(LoggingStackTraces.java:13) ~[LoggingStackTraces.java:?]
+			at LoggingStackTraces.main(LoggingStackTraces.java:36) [LoggingStackTraces.java:?]
+			at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+			at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+			at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.execute(Main.java:484) [jdk.compiler:?]
+			at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.run(Main.java:208) [jdk.compiler:?]
+			at jdk.compiler@21.0.10/com.sun.tools.javac.launcher.Main.main(Main.java:135) [jdk.compiler:?]
+	Caused by: java.lang.IllegalStateException: Cleanup cause
+		... 7 more
+07:16:22.323 [main] ERROR LoggingStackTraces - Finished

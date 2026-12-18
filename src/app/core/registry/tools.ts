@@ -8,3 +8,4 @@ export { cron } from '../../tools/cron/tool';
 export { diff } from '../../tools/diff/tool';
 export { javaEscape } from '../../tools/java-escape/tool';
 export { threadDump } from '../../tools/thread-dump/tool';
+export { stackTrace } from '../../tools/stack-trace/tool';

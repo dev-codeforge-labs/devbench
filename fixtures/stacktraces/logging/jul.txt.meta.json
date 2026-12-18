@@ -1,0 +1,7 @@
+{
+  "tool": "java.util.logging",
+  "toolVersion": "21.0.10",
+  "command": "java -Dfile.encoding=UTF-8 -Duser.timezone=UTC --class-path <Log4j API and Core 2.21.1 jars> fixtures/generators/threads/LoggingStackTraces.java jul (stdout + stderr)",
+  "producedAt": "2026-12-18T07:16:20.162Z",
+  "synthetic": false
+}

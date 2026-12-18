@@ -1,0 +1,107 @@
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+textarea,
+.settings input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+textarea,
+select,
+input,
+button {
+  font: inherit;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 0.75rem;
+  align-items: center;
+}
+
+.controls input {
+  width: 4rem;
+}
+
+.settings label {
+  display: block;
+  margin-block: 0.5rem;
+}
+
+.filename,
+.message,
+code {
+  overflow-wrap: anywhere;
+}
+
+.message {
+  white-space: pre-wrap;
+  margin: 0.4rem 0;
+}
+
+.exceptions,
+.frames {
+  list-style: none;
+  padding: 0;
+}
+
+.exceptions > li {
+  border-inline-start: 2px solid var(--mat-sys-outline);
+  padding: 0.65rem 0.75rem;
+  margin-block: 0.65rem;
+}
+
+h4 {
+  margin: 0;
+}
+
+h4 span {
+  display: block;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.frames details {
+  margin-block: 0.2rem;
+}
+
+.frames details ul {
+  padding-inline-start: 1.25rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.user-frame {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+  font-weight: 700;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  padding: 0.5rem;
+  border-block-end: 1px solid var(--mat-sys-outline);
+  text-align: start;
+  vertical-align: top;
+}
+
+.signature-frame {
+  display: block;
+  font-weight: normal;
+}
