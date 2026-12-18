@@ -1,0 +1,94 @@
+:host {
+  display: block;
+}
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 7rem;
+  margin-block: 0.35rem 0.65rem;
+  font: inherit;
+  font-family: monospace;
+}
+button,
+select {
+  font: inherit;
+}
+app-file-drop,
+app-lock-graph {
+  display: block;
+  margin-block: 0.75rem;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.panel {
+  padding: 0.75rem 0.25rem;
+}
+.warning {
+  color: var(--mat-sys-error);
+  font-weight: 600;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lock-line {
+  padding: 0.3rem;
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+details {
+  padding: 0.4rem;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+summary {
+  cursor: pointer;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  text-align: start;
+}
+.state {
+  white-space: nowrap;
+}
+nav {
+  margin-block: 0.75rem;
+}
+.capture {
+  display: block;
+  margin-block: 0.5rem;
+}
+.capture select {
+  max-width: 100%;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+.tabs button {
+  padding: 0.5rem 0.7rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+}
+.tabs [aria-selected='true'] {
+  border-color: var(--mat-sys-primary);
+  color: var(--mat-sys-primary);
+  font-weight: 600;
+}

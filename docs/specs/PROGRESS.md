@@ -8,7 +8,7 @@ Last updated: 2026-12-18 by Codex
 | P0 Scaffolding | DONE | 4/4 |
 | P1 Core platform | DONE | 10/10 |
 | P2 Everyday tools | IN_PROGRESS | 9/9 |
-| P3 Runtime diagnostics | IN_PROGRESS | 3/6 |
+| P3 Runtime diagnostics | IN_PROGRESS | 4/6 |
 | P4 Build and configuration | TODO | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
 | P6 Security and operations | TODO | 0/5 |
@@ -44,7 +44,7 @@ Last updated: 2026-12-18 by Codex
 | P3.S1 | Thread dump and stack trace fixtures | DONE | P0.S4 | 210/210 | | Docker now available. Generators in `fixtures/generators/threads/` (Scenarios/VirtualThreads/StackTraces.java, `generate.mjs`, `generate-stacktraces.mjs`, `springboot/` Maven project). Fixtures in `fixtures/threads/jdk{8,11,17,21,25}/` and `fixtures/stacktraces/`. Test: `test-support/fixtures-threads.spec.ts`. Full suite, lint, build and check:i18n pass. |
 | P3.S2 | Thread dump parser | DONE | P3.S1, P2.S1 | 329/329 | | Full suite passed, including 119 parser tests covering 74 text and 16 JSON fixtures. The worker parsed 30,000,949 bytes in 901 ms. Lint, i18n and build passed. The initial bundle measured 346.06 kB against the 350 kB error limit. |
 | P3.S3 | Thread dump analysis | DONE | P3.S2 | 371/371 | | Full suite passed, including 42 analysis tests. Detected cycles matched all 20 JVM reports across JDK 8, 11, 17, 21 and 25. Verified JSON lock ownership, three-dump comparison and idle pool exclusion. Lint, i18n and build passed. The initial bundle measured 346.06 kB against the 350 kB error limit. |
-| P3.S4 | Thread dump UI | TODO | P3.S3 | | | |
+| P3.S4 | Thread dump UI | DONE | P3.S3 | 375/375 |  | Host build and E2E suite passed; see host-e2e log |
 | P3.S5 | Stack trace analyzer | TODO | P3.S1, P2.S1 | | | |
 | P3.S6 | Secret detector and redactor | TODO | P2.S1 | | | |
 | P4.S1 | Dependency tree fixtures | TODO | P0.S4 | | | |

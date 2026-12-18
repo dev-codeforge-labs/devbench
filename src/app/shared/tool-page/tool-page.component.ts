@@ -20,7 +20,7 @@ import { ShareDialog } from '../dialogs/share-dialog';
         <p role="alert">{{ 'share.restoreFailed' | transloco }}</p>
       }
     </header>
-    <div class="panes">
+    <div class="panes" [class.stacked]="stacked()">
       <section [attr.aria-label]="inputLabel() || null">
         <ng-content select="[tool-input]" />
       </section>
@@ -46,6 +46,7 @@ import { ShareDialog } from '../dialogs/share-dialog';
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
     }
+    .panes.stacked { grid-template-columns: minmax(0, 1fr); }
     fieldset {
       margin: 1rem 0;
       border: 1px solid var(--mat-sys-outline);
@@ -63,5 +64,6 @@ export class ToolPage {
   readonly title = input.required<string>();
   readonly inputLabel = input('');
   readonly outputLabel = input('');
+  readonly stacked = input(false);
   readonly hasOptions = input(false);
 }

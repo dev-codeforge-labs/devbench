@@ -1,0 +1,290 @@
+<app-tool-page [title]="'thread-dump.title' | transloco" [stacked]="true">
+  <div tool-input>
+    <label for="dump-input">{{ 'thread-dump.input' | transloco }}</label>
+    <textarea id="dump-input" spellcheck="false" [value]="text()" (input)="edit($event)"></textarea>
+    <div class="controls">
+      <button
+        type="button"
+        [disabled]="!text().length && !files().length"
+        (click)="analyze(files().length ? files() : text())"
+      >
+        {{ 'thread-dump.analyze' | transloco }}
+      </button>
+      @if (processing()) {
+        <progress
+          [value]="progress()"
+          max="1"
+          [attr.aria-label]="'thread-dump.processing' | transloco"
+        ></progress>
+        <button type="button" (click)="cancel()">{{ 'thread-dump.cancel' | transloco }}</button>
+      }
+    </div>
+    <app-file-drop [multiple]="true" (filesSelected)="open($event)" />
+  </div>
+  <div tool-output>
+    @if (error()) {
+      <p role="alert">{{ 'thread-dump.' + error() | transloco }}</p>
+    }
+    @if (captures().length) {
+      <label class="capture">
+        {{ 'thread-dump.capture' | transloco }}
+        <select [value]="capture()" (change)="switchCapture($event)">
+          @for (sample of captures(); track $index) {
+            <option [value]="$index">
+              {{ numbers().format($index + 1) }}{{ sample.file ? ' · ' + sample.file : ''
+              }}{{ sample.timestamp ? ' · ' + sample.timestamp : '' }}
+            </option>
+          }
+        </select>
+      </label>
+      <div role="tablist" class="tabs" [attr.aria-label]="'thread-dump.title' | transloco">
+        @for (view of views; track view; let i = $index) {
+          @if (view !== 'compare' || captures().length > 1) {
+            <button
+              type="button"
+              role="tab"
+              [id]="'dump-tab-' + view"
+              [attr.aria-controls]="'dump-panel-' + view"
+              [attr.aria-selected]="viewIndex() === i"
+              [tabIndex]="viewIndex() === i ? 0 : -1"
+              (click)="switchView(i)"
+              (keydown)="navigateTabs($event)"
+            >
+              {{ 'thread-dump.' + view | transloco }}
+            </button>
+          }
+        }
+      </div>
+      @for (view of views; track view; let i = $index) {
+        @if (view !== 'compare' || captures().length > 1) {
+          <section
+            role="tabpanel"
+            [id]="'dump-panel-' + view"
+            [attr.aria-labelledby]="'dump-tab-' + view"
+            [hidden]="viewIndex() !== i"
+            tabindex="0"
+          >
+            @if (viewIndex() === i) {
+              <div class="panel">
+                @let data = result();
+                @if (view === 'threads') {
+                  <app-thread-table
+                    [data]="data?.kind === 'threads' ? data : undefined"
+                    [filters]="filters()"
+                    [offset]="page() * pageSize"
+                    [selected]="selected()"
+                    (filterChange)="changeFilters($event)"
+                    (focusThread)="focusThread($event)"
+                  />
+                }
+                @if (data && data.kind === view) {
+                  @switch (data.kind) {
+                    @case ('summary') {
+                      @if (data.deadlocks) {
+                        <p role="alert" class="warning">
+                          {{
+                            'thread-dump.deadlocks'
+                              | transloco: { count: numbers().format(data.deadlocks) }
+                          }}
+                        </p>
+                      }
+                      @if (data.stuck) {
+                        <p class="warning">
+                          {{
+                            'thread-dump.stuckCount'
+                              | transloco: { count: numbers().format(data.stuck) }
+                          }}
+                        </p>
+                      }
+                      <p>
+                        {{
+                          'thread-dump.total' | transloco: { count: numbers().format(data.total) }
+                        }}
+                      </p>
+                      <p>
+                        {{
+                          'thread-dump.daemonCounts'
+                            | transloco
+                              : {
+                                  daemon: numbers().format(data.daemon.daemon),
+                                  nonDaemon: numbers().format(data.daemon.nonDaemon),
+                                  unknown: numbers().format(data.daemon.unknown),
+                                }
+                        }}
+                      </p>
+                      <app-bar-chart
+                        [title]="'thread-dump.byState' | transloco"
+                        [data]="data.states"
+                        [labelHeading]="'thread-dump.state' | transloco"
+                        [valueHeading]="'thread-dump.threads' | transloco"
+                      />
+                      <h3>{{ 'thread-dump.hotLocks' | transloco }}</h3>
+                      @if (data.hot.length) {
+                        <ul>
+                          @for (entry of data.hot; track entry.lock.id) {
+                            <li>
+                              <code>{{ entry.lock.id }}</code> {{ entry.lock.className }} ·
+                              {{
+                                'thread-dump.waiterCount'
+                                  | transloco: { count: numbers().format(entry.count) }
+                              }}
+                            </li>
+                          }
+                        </ul>
+                      } @else {
+                        <p>{{ 'thread-dump.noWaits' | transloco }}</p>
+                      }
+                    }
+                    @case ('groups') {
+                      @for (group of data.rows; track group) {
+                        <details>
+                          <summary>
+                            {{
+                              'thread-dump.total'
+                                | transloco: { count: numbers().format(group.count) }
+                            }}
+                            ·
+                            <code>{{
+                              group.frames[0] || ('thread-dump.noFrames' | transloco)
+                            }}</code>
+                          </summary>
+                          <pre>{{ group.frames.join('\n') }}</pre>
+                        </details>
+                      } @empty {
+                        <p>{{ 'thread-dump.noThreads' | transloco }}</p>
+                      }
+                    }
+                    @case ('locks') {
+                      <app-lock-graph [rows]="data.rows" (focusThread)="focusThread($event)" />
+                    }
+                    @case ('compare') {
+                      @if (data.unavailable) {
+                        <p>{{ 'thread-dump.compareLimit' | transloco }}</p>
+                      } @else if (data.rows.length) {
+                        <div class="table-wrap">
+                          <table>
+                            <thead>
+                              <tr>
+                                <th scope="col">{{ 'thread-dump.thread' | transloco }}</th>
+                                @for (sample of captures(); track $index) {
+                                  <th scope="col" [title]="sample.timestamp || sample.file || ''">
+                                    {{ 'thread-dump.capture' | transloco }}
+                                    {{ numbers().format($index + 1) }}
+                                  </th>
+                                }
+                                <th scope="col">{{ 'thread-dump.cpuDelta' | transloco }}</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @for (row of data.rows; track $index) {
+                                <tr>
+                                  <th scope="row">
+                                    {{ row.name }}
+                                    @if (row.stuck) {
+                                      <span class="warning"
+                                        >· {{ 'thread-dump.stuck' | transloco }}</span
+                                      >
+                                    }
+                                  </th>
+                                  @for (state of row.states; track $index) {
+                                    <td class="state">{{ state }}</td>
+                                  }
+                                  <td>
+                                    {{ row.cpu === undefined ? '—' : numbers().format(row.cpu) }}
+                                  </td>
+                                </tr>
+                              }
+                            </tbody>
+                          </table>
+                        </div>
+                      } @else {
+                        <p>{{ 'thread-dump.noCommonThreads' | transloco }}</p>
+                      }
+                    }
+                  }
+                  @if (data.kind !== 'summary' && data.total > pageSize) {
+                    <nav class="controls" [attr.aria-label]="'thread-dump.pages' | transloco">
+                      <button
+                        type="button"
+                        [disabled]="page() === 0"
+                        (click)="switchPage(page() - 1)"
+                      >
+                        {{ 'thread-dump.previous' | transloco }}
+                      </button>
+                      <span aria-live="polite">{{
+                        'thread-dump.range'
+                          | transloco
+                            : {
+                                first: numbers().format(page() * pageSize + 1),
+                                last: numbers().format(
+                                  (page() + 1) * pageSize < data.total
+                                    ? (page() + 1) * pageSize
+                                    : data.total
+                                ),
+                                total: numbers().format(data.total),
+                              }
+                      }}</span>
+                      <button
+                        type="button"
+                        [disabled]="(page() + 1) * pageSize >= data.total"
+                        (click)="switchPage(page() + 1)"
+                      >
+                        {{ 'thread-dump.next' | transloco }}
+                      </button>
+                    </nav>
+                  }
+                }
+                @if (view === 'threads' || view === 'locks') {
+                  @if (detail(); as thread) {
+                    <section aria-labelledby="thread-detail-heading" aria-live="polite">
+                      <h3 #detailHeading id="thread-detail-heading" tabindex="-1">
+                        {{ thread.name }}
+                      </h3>
+                      <p>
+                        <code>{{ thread.state }}</code>
+                        @if (thread.virtual) {
+                          · {{ 'thread-dump.virtual' | transloco }}
+                        }
+                        @if (thread.carrier) {
+                          · {{ 'thread-dump.carrier' | transloco }}
+                          <code>{{ thread.carrier }}</code>
+                        }
+                      </p>
+                      <pre>{{
+                        thread.frames.join('\n') || ('thread-dump.noFrames' | transloco)
+                      }}</pre>
+                      @for (lock of thread.locks.held; track $index) {
+                        <p class="lock-line">
+                          {{ 'thread-dump.held' | transloco }} <code>{{ lock.id }}</code>
+                          {{ lock.className }}
+                        </p>
+                      }
+                      @for (lock of thread.locks.ownableSynchronizers; track $index) {
+                        <p class="lock-line">
+                          {{ 'thread-dump.synchronizer' | transloco }} <code>{{ lock.id }}</code>
+                          {{ lock.className }}
+                        </p>
+                      }
+                      @if (thread.locks.waitingOn; as lock) {
+                        <p class="lock-line">
+                          {{ 'thread-dump.waiting' | transloco }} <code>{{ lock.id }}</code>
+                          {{ lock.className }}
+                        </p>
+                      }
+                      @if (thread.locks.parkingFor; as lock) {
+                        <p class="lock-line">
+                          {{ 'thread-dump.parking' | transloco }} <code>{{ lock.id }}</code>
+                          {{ lock.className }}
+                        </p>
+                      }
+                    </section>
+                  }
+                }
+              </div>
+            }
+          </section>
+        }
+      }
+    }
+  </div>
+</app-tool-page>

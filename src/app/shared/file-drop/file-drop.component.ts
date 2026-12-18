@@ -1,4 +1,4 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 export const MAX_FILE_BYTES = 200_000_000;
@@ -16,7 +16,7 @@ export const MAX_FILE_BYTES = 200_000_000;
     >
       <label>
         {{ 'ui.chooseFile' | transloco }}
-        <input type="file" (change)="pick($event)" />
+        <input type="file" [multiple]="multiple()" (change)="pick($event)" />
       </label>
       <p>{{ 'ui.dropFile' | transloco }}</p>
     </div>
@@ -46,7 +46,9 @@ export const MAX_FILE_BYTES = 200_000_000;
   `,
 })
 export class FileDrop {
+  readonly multiple = input(false);
   readonly fileSelected = output<File>();
+  readonly filesSelected = output<File[]>();
   protected readonly dragging = signal(false);
   protected readonly tooLarge = signal(false);
 
@@ -58,18 +60,25 @@ export class FileDrop {
   protected drop(event: DragEvent): void {
     event.preventDefault();
     this.dragging.set(false);
-    this.select(event.dataTransfer?.files[0]);
+    this.select(event.dataTransfer?.files);
   }
 
   protected pick(event: Event): void {
     const picker = event.target as HTMLInputElement;
-    this.select(picker.files?.[0]);
+    this.select(picker.files);
     picker.value = '';
   }
 
-  private select(file?: File): void {
-    if (!file) return;
-    this.tooLarge.set(file.size > MAX_FILE_BYTES);
-    if (!this.tooLarge()) this.fileSelected.emit(file);
+  private select(files?: FileList | null): void {
+    if (!files?.length) return;
+    if (this.multiple()) {
+      const batch = Array.from(files);
+      this.tooLarge.set(batch.some((file) => file.size > MAX_FILE_BYTES));
+      if (!this.tooLarge()) this.filesSelected.emit(batch);
+    } else {
+      const file = files[0];
+      this.tooLarge.set(file.size > MAX_FILE_BYTES);
+      if (!this.tooLarge()) this.fileSelected.emit(file);
+    }
   }
 }

@@ -1,0 +1,83 @@
+<div class="filters">
+  <label>
+    {{ 'thread-dump.state' | transloco }}
+    <select [value]="filters().state" (change)="filter('state', $event)">
+      <option value="">{{ 'thread-dump.all' | transloco }}</option>
+      @for (state of data()?.states; track state) {
+        <option [value]="state">{{ state }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    {{ 'thread-dump.pool' | transloco }}
+    <select [value]="filters().pool" (change)="filter('pool', $event)">
+      <option value="">{{ 'thread-dump.all' | transloco }}</option>
+      <option value="none">{{ 'thread-dump.noPool' | transloco }}</option>
+      @for (pool of data()?.pools; track pool) {
+        <option [value]="pool">{{ pool }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    {{ 'thread-dump.daemon' | transloco }}
+    <select [value]="filters().daemon" (change)="filter('daemon', $event)">
+      <option value="">{{ 'thread-dump.all' | transloco }}</option>
+      <option value="true">{{ 'thread-dump.yes' | transloco }}</option>
+      <option value="false">{{ 'thread-dump.no' | transloco }}</option>
+      <option value="undefined">{{ 'thread-dump.unknown' | transloco }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'thread-dump.search' | transloco }}
+    <input type="search" [value]="filters().text" (input)="filter('text', $event)" />
+  </label>
+</div>
+@if (data(); as result) {
+  @if (result.total) {
+    <div
+      role="table"
+      [attr.aria-label]="'thread-dump.threads' | transloco"
+      [attr.aria-rowcount]="result.total + 1"
+    >
+      <div class="row heading" role="row" aria-rowindex="1">
+        <span role="columnheader">{{ 'thread-dump.thread' | transloco }}</span>
+        <span role="columnheader">{{ 'thread-dump.state' | transloco }}</span>
+        <span role="columnheader">{{ 'thread-dump.pool' | transloco }}</span>
+        <span role="columnheader">{{ 'thread-dump.daemon' | transloco }}</span>
+      </div>
+      <div #viewport class="viewport" role="rowgroup" tabindex="0" (scroll)="scroll($event)">
+        <div aria-hidden="true" [style.height.px]="first() * rowHeight"></div>
+        @for (row of visible(); track row.index; let i = $index) {
+          <div class="row entry" role="row" [attr.aria-rowindex]="offset() + first() + i + 2">
+            <span role="cell">
+              <button
+                type="button"
+                class="name"
+                [title]="row.name"
+                [attr.aria-pressed]="selected() === row.index"
+                (click)="focusThread.emit(row.index)"
+              >
+                {{ row.name }}
+              </button>
+              @if (row.virtual) {
+                <span> · {{ 'thread-dump.virtual' | transloco }}</span>
+              }
+            </span>
+            <span role="cell" [title]="row.state">{{ row.state }}</span>
+            <span role="cell" [title]="row.pool || ''">{{ row.pool || '—' }}</span>
+            <span role="cell">{{
+              'thread-dump.' + (row.daemon === undefined ? 'unknown' : row.daemon ? 'yes' : 'no')
+                | transloco
+            }}</span>
+          </div>
+        }
+        <div
+          aria-hidden="true"
+          [style.height.px]="(result.rows.length - first() - visible().length) * rowHeight"
+        ></div>
+      </div>
+    </div>
+  } @else {
+    <p>{{ 'thread-dump.noThreads' | transloco }}</p>
+  }
+}

@@ -47,6 +47,7 @@ describe('Palette', () => {
     await down('palette-tool-java-escape');
     await down('palette-tool-json-yaml');
     await down('palette-tool-jwt');
+    await down('palette-tool-thread-dump');
     await down('palette-tool-time');
     await down('palette-tool-uuid');
     await down('palette-action-home');
@@ -56,6 +57,9 @@ describe('Palette', () => {
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-time');
+    key('ArrowUp');
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(selected()).toBe('palette-tool-thread-dump');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-jwt');
@@ -77,7 +81,7 @@ describe('Palette', () => {
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-cron');
-    for (let i = 0; i < 9; i++) key('ArrowDown');
+    for (let i = 0; i < 10; i++) key('ArrowDown');
     key('Enter');
     expect(home).toHaveBeenCalledOnce();
     expect(settings).not.toHaveBeenCalled();

@@ -270,3 +270,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Compare captures in input order. Match by Java thread ID, falling back to the HotSpot thread pointer or native ID when the Java ID is absent. Require an unambiguous identity in every dump. The default comparison depth is one frame (FR-30). Preserve line numbers and account for the different module notation in text and JSON. CPU delta uses the last and first available endpoint readings when both endpoints have counters and the counter has not decreased.
 - **Decision:** Count notification waits and timed waits in lock contention. For cycle detection, use monitor acquisition and untimed waits on owned synchronizers. Keep JVM-only reports available when the graph lacks ownership evidence.
 - **Affects:** P3.S3.
+
+### #43 - Thread dump input, result pages and sharing
+- **Date:** 2026-12-18 | **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Preserve the picker or drop order and each file's internal capture order. A new file selection replaces the current input. Share links include pasted text and use the sensitive-tool confirmation. Dropped files stay in the local analysis session.
+- **Decision:** Send file batches and pasted input over 256 KiB to the worker. Keep the parsed data in the session and query bounded result pages. Render the visible thread rows with fixed-height virtual scrolling. Native keyboard-operated tabs and virtual scrolling keep the initial bundle within its existing budget.
+- **Affects:** P3.S4.
