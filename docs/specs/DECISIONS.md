@@ -264,3 +264,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Preserve thread and lock identifiers as strings. Map JSON tid to the Java thread ID, matching the numbered Java thread in text dumps. Reserve the text tid field for the HotSpot thread pointer. Use UNKNOWN for a missing Java state and leave unavailable timing and priority fields absent.
 - **Decision:** In JDK 21 JSON, identify a virtual thread by its terminal java.lang.VirtualThread.run frame. JDK 25 provides a virtual flag and can report the carrier ID. A text carrier announcement records the virtual ID even when the dump omits its name or stack.
 - **Affects:** P3.S2.
+
+### #42 - Thread dump comparison and lock evidence
+- **Date:** 2026-12-18 | **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Compare captures in input order. Match by Java thread ID, falling back to the HotSpot thread pointer or native ID when the Java ID is absent. Require an unambiguous identity in every dump. The default comparison depth is one frame (FR-30). Preserve line numbers and account for the different module notation in text and JSON. CPU delta uses the last and first available endpoint readings when both endpoints have counters and the counter has not decreased.
+- **Decision:** Count notification waits and timed waits in lock contention. For cycle detection, use monitor acquisition and untimed waits on owned synchronizers. Keep JVM-only reports available when the graph lacks ownership evidence.
+- **Affects:** P3.S3.
