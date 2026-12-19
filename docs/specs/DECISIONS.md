@@ -334,3 +334,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Caveat:** A clean install must run npm itself on Node 20.17 or later (preferably 24): npm on 20.9 skips the native optional bindings of the build tools. Upgrading the machine's Node removes that limit.
 - **Alternatives:** Upgrading the Node installed on the machine changes software outside the repository.
 - **Affects:** all subtasks.
+
+### #52 — GC event timing and P5.S2 verification
+- **Date:** 2026-12-19 · **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Preserve each record's logged uptime and timestamp. For unified logs with wall-clock time alone, measure elapsed time from the first observed timestamp. Leave time absent when the log supplies neither clock. Record ZGC cycle durations separately from individual stop-the-world pauses. When a cycle summary omits its duration, use the matching start and end times if both are available.
+- **Verification blocker:** Angular's esbuild subprocess failed to start with `spawn EPERM` for focused and full unit runs and the production build. Host execution approval requests failed. Direct Vitest passed all 54 parser tests, including the 200 MiB worker test. TypeScript, lint and translation checks passed. The full Angular unit suite and build still require host verification.
+- **Affects:** P5.S2.
