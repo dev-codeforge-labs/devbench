@@ -312,3 +312,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Reference:** [Spring Boot externalized configuration](https://docs.spring.io/spring-boot/reference/features/external-config.html).
 - **Affects:** P4.S4.
 - **Verification blocker:** Angular's production builder and unit-test builder both failed to launch esbuild with `spawn EPERM`. Playwright also failed to spawn. Host approval requests failed. Direct Vitest execution with the threads pool verified the engine tests and repository secret scan. The full Angular suite, production build and browser run require host verification.
+
+### #49 — Jakarta migration target and verification
+- **Date:** 2026-12-19 · **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Default to Jakarta EE 10 and allow selecting EE 11. Rewrite literal Maven group and artifact pairs, preserving declared versions and version properties for the user to review against the suggested release lines. For EE 10 persistence descriptors, use the Persistence 3.0 configuration schema that Persistence 3.1 retains.
+- **Alternatives:** Replacing Maven versions automatically would discard property references or guess which dependency-management entry controls the version. Using a versioned Persistence 3.1 configuration schema would reference an unpublished schema.
+- **Affects:** P4.S6.
+- **Verification blocker:** The sandbox returned `spawn EPERM` from Angular's esbuild subprocess for both focused and full unit runs and the production build. Playwright also returned `spawn EPERM`. The host approval request failed. Direct Vitest passed all 27 Jakarta tests, but running the whole source tree through direct Vitest bypassed Angular's harness and could not replace `npm run test:ci`.

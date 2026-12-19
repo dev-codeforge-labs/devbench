@@ -1,0 +1,22 @@
+{
+  "title": "Migrazione da javax a jakarta",
+  "match": "Import Java EE o coordinate Maven precedenti",
+  "input": "Codice Java o XML",
+  "output": "Risultato riscritto",
+  "clearFile": "Rimuovi file",
+  "target": "Piattaforma di destinazione",
+  "includeProse": "Riscrivi commenti e letterali Java",
+  "migrate": "Migra",
+  "progress": "Avanzamento della migrazione",
+  "cancel": "Annulla",
+  "error": "Impossibile migrare l’input.",
+  "diff": "Mostra differenze",
+  "preview": "Sono mostrate le prime 65.536 unità UTF-16. Scarica il testo riscritto completo qui sotto.",
+  "noChanges": "Nessuna modifica.",
+  "report": "Rapporto di migrazione",
+  "kept": "Pacchetto JDK conservato",
+  "skipped": "Conservato in commenti o letterali",
+  "version": "Verifica la versione Maven. Serie consigliata",
+  "standalone": "Questa API è disponibile separatamente da Jakarta EE 11.",
+  "descriptor": "Descrittore XML aggiornato"
+}

@@ -1,0 +1,119 @@
+<app-tool-page
+  [title]="'jakarta.title' | transloco"
+  [inputLabel]="'jakarta.input' | transloco"
+  [outputLabel]="'jakarta.output' | transloco"
+>
+  <div tool-input>
+    @if (file(); as selected) {
+      <p>{{ selected.name }}</p>
+      <button type="button" (click)="setFile(undefined)">
+        {{ 'jakarta.clearFile' | transloco }}
+      </button>
+    } @else {
+      <app-code-editor
+        [label]="'jakarta.input' | transloco"
+        [language]="text().trimStart().startsWith('<') ? 'xml' : 'java'"
+        [value]="text()"
+        (valueChange)="setText($event)"
+      />
+    }
+    <app-file-drop (fileSelected)="setFile($event)" />
+    <label class="control">
+      {{ 'jakarta.target' | transloco }}
+      <select
+        #target
+        [value]="edition()"
+        (change)="edition.set(target.value === '11' ? '11' : '10'); clearResult()"
+      >
+        <option value="10">Jakarta EE 10</option>
+        <option value="11">Jakarta EE 11</option>
+      </select>
+    </label>
+    <label class="control">
+      <input
+        #prose
+        type="checkbox"
+        [checked]="includeProse()"
+        (change)="includeProse.set(prose.checked); clearResult()"
+      />
+      {{ 'jakarta.includeProse' | transloco }}
+    </label>
+    <button type="button" [disabled]="busy() || (!text() && !file())" (click)="migrate()">
+      {{ 'jakarta.migrate' | transloco }}
+    </button>
+    @if (busy()) {
+      <progress
+        [value]="progress()"
+        max="1"
+        [attr.aria-label]="'jakarta.progress' | transloco"
+      ></progress>
+      <button type="button" (click)="clearResult()">{{ 'jakarta.cancel' | transloco }}</button>
+    }
+    @if (error()) {
+      <p role="alert">{{ 'jakarta.error' | transloco }}</p>
+    }
+  </div>
+  <div tool-output>
+    @if (result(); as output) {
+      <label class="control">
+        <input
+          #diff
+          type="checkbox"
+          [checked]="showDiff()"
+          [disabled]="!output.diff"
+          (change)="showDiff.set(diff.checked)"
+        />
+        {{ 'jakarta.diff' | transloco }}
+      </label>
+      @if (displayed().length > previewLimit) {
+        <p>{{ 'jakarta.preview' | transloco }}</p>
+      }
+      @if (!output.diff) {
+        <p role="status">{{ 'jakarta.noChanges' | transloco }}</p>
+      }
+      <pre
+        tabindex="0"
+        data-testid="jakarta-output"
+        [attr.aria-label]="'jakarta.output' | transloco"
+        >{{ displayed().slice(0, previewLimit) }}</pre>
+      <app-download-button [value]="output.text" filename="jakarta-migration.txt" />
+      <section data-testid="jakarta-report">
+        <h3>{{ 'jakarta.report' | transloco }}</h3>
+        <ul>
+          @for (entry of output.packages; track entry[0]) {
+            <li>
+              <code>{{ entry[0] }} → {{ packageMappings.get(entry[0]) }}</code> ({{ entry[1] }})
+            </li>
+          }
+          @for (entry of output.kept; track entry[0]) {
+            <li>
+              {{ 'jakarta.kept' | transloco }} <code>{{ entry[0] }}</code> ({{ entry[1] }})
+            </li>
+          }
+          @for (entry of output.skipped; track entry[0]) {
+            <li>
+              {{ 'jakarta.skipped' | transloco }} <code>{{ entry[0] }}</code> ({{ entry[1] }})
+            </li>
+          }
+          @for (entry of output.coordinates; track entry[0].from) {
+            <li>
+              <code>{{ entry[0].from }} → {{ entry[0].to }}</code> ({{ entry[1] }})
+              @if (entry[0].versions[edition()]; as version) {
+                <p>
+                  {{ 'jakarta.version' | transloco }} <code>{{ version }}.x</code>
+                </p>
+              } @else {
+                <p>{{ 'jakarta.standalone' | transloco }}</p>
+              }
+            </li>
+          }
+          @if (output.descriptor) {
+            <li>
+              {{ 'jakarta.descriptor' | transloco }} <code>{{ output.descriptor }}</code>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</app-tool-page>

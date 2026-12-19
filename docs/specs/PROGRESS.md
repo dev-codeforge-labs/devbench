@@ -52,7 +52,7 @@ Last updated: 2026-12-19 by Claude Code
 | P4.S3 | Dependency analysis and UI | TODO | P4.S2 | | | |
 | P4.S4 | Spring configuration: parse, compare, convert | BLOCKED | P2.S3, P2.S9, P3.S6 | 10/10 focused | | Tool, six locales, JDK 21 fixture generator, engine tests and Chromium/Firefox E2E scenario implemented. Direct Vitest passed all 10 Spring tests and the repository secret scan. Angular template compilation, TypeScript, lint and i18n passed. Host verification needed for test:ci, production build and Spring E2E. Sandbox denied subprocess creation (spawn EPERM) and host approval requests failed. See decision #48. |
 | P4.S5 | Spring Boot property metadata (deprecations) | TODO | P4.S4 | | | |
-| P4.S6 | javax → jakarta helper | TODO | P2.S1 | | | |
+| P4.S6 | javax → jakarta helper | BLOCKED | P2.S1 | 27/27 focused unit, 0/2 browser runs | | Implemented Java, Maven and XML rewrites, six locales, editor, diff, report and browser scenario. Direct Vitest passed all 27 Jakarta tests. Template compilation, TypeScript, lint and i18n passed. Run the full Angular suite, production build and Jakarta E2E on the host. The sandbox denied subprocess creation (spawn EPERM), and the host approval request failed. See decision #49. |
 | P5.S1 | GC log and class file fixtures | TODO | P0.S4, P3.S1 | | | |
 | P5.S2 | GC log parser | TODO | P5.S1, P2.S1 | | | |
 | P5.S3 | GC analysis and UI | TODO | P5.S2 | | | |
