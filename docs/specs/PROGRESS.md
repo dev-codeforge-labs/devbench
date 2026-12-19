@@ -9,7 +9,7 @@ Last updated: 2026-12-19 by Claude Code
 | P1 Core platform | DONE | 10/10 |
 | P2 Everyday tools | IN_PROGRESS | 9/9 |
 | P3 Runtime diagnostics | DONE | 6/6 |
-| P4 Build and configuration | TODO | 0/6 |
+| P4 Build and configuration | IN_PROGRESS | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
 | P6 Security and operations | TODO | 0/5 |
 | P7 Data and workflow | TODO | 0/5 |
@@ -47,7 +47,7 @@ Last updated: 2026-12-19 by Claude Code
 | P3.S4 | Thread dump UI | DONE | P3.S3 | 375/375 |  | Host build and E2E suite passed; see host-e2e log |
 | P3.S5 | Stack trace analyzer | DONE | P3.S1, P2.S1 | 392/392 | | Full units 385/385 (10 stack trace), Chromium and Firefox E2E 6/6 (4 stack trace and 2 registry privacy), bundle 1/1. Build, lint, i18n and coverage passed. A 1.61 MB log grouped 486 exceptions into four signatures in 68.5 ms in Chromium and 75 ms in Firefox, timed inside the workers including file reads. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. The build reported a raw bundle warning at 348.52 kB, within the 350 kB error threshold. |
 | P3.S6 | Secret detector and redactor | DONE | P2.S1 | 426/426 | | Continued from the Codex handoff. Full unit suite 426/426 (rules, entropy, allowlist, redact, share-guard and the repository scan of src/ and fixtures/ with no findings). Full E2E 95/95 on Chromium and Firefox, including secrets and share-secrets. Lint, check:i18n and build passed. Build warned that the initial bundle is 347.14 kB, within the 350 kB error limit. P3 phase fix: Firefox JWT E2E stalled while the localhost service worker prefetched 120 URLs one at a time. The service worker is now blocked in E2E except in the offline test (DECISIONS #47). Lint, full units 426/426, build and full E2E 95/95 passed. |
-| P4.S1 | Dependency tree fixtures | TODO | P0.S4 | | | |
+| P4.S1 | Dependency tree fixtures | BLOCKED | P0.S4 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
 | P4.S2 | Dependency tree parser | TODO | P4.S1, P2.S1 | | | |
 | P4.S3 | Dependency analysis and UI | TODO | P4.S2 | | | |
 | P4.S4 | Spring configuration: parse, compare, convert | TODO | P2.S3, P2.S9, P3.S6 | | | |
