@@ -1,6 +1,9 @@
 import { readdir } from 'node:fs/promises';
 import { expect, test } from '../fixtures/privacy';
 
+// This test covers the service worker, which the shared configuration blocks.
+test.use({ serviceWorkers: 'allow' });
+
 test('after first load, offline reload still runs a tool', async ({ context, page, privacy }) => {
   await page.goto('/devbench/');
   const decoder = page.getByRole('link', { name: 'Universal decoder', exact: true });

@@ -296,3 +296,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Context:** The host verification timed out in route restoration and a share dialog with a mock scanner. The independent 30 MB parser benchmark also exceeded its three-second limit in the same run. All four checks passed on a local rerun.
 - **Decision:** Run Vitest with one worker on Windows so that concurrent jsdom startup does not compete with the measured work. Keep all existing deadlines and assertions.
 - **Affects:** P3.S6 verification.
+
+### #47 — Service worker in E2E tests
+- **Date:** 2026-12-19 · **Who:** agent (anthropic/claude-opus-5-5)
+- **Context:** The P3 phase run failed JWT tests in Firefox: a language change, a navigation to a tool and a reload stalled past their timeouts. On `localhost` and `127.0.0.1`, Angular's service worker runs its first full prefetch inline (`scheduleInitialization` in `ngsw-worker.js`). It then holds every fetch from the page it controls until it has fetched and cached each prefetch URL one at a time. A deployed origin runs the prefetch at idle time instead. P3 raised the prefetch list from 94 to 120 URLs (tool, worker and translation chunks). The server log showed 10 s of serial prefetch during which the clicked tool's chunk waited. The server answered within 0.5 s throughout. The end-of-P2 build also failed 3 of 20 repeated Firefox JWT runs, so the problem predates P3 and the larger list made it worse.
+- **Decision:** Block service workers in the shared Playwright configuration and allow them only in `e2e/core/offline.spec.ts`, which tests the service worker and offline use. No assertion, timeout or test changed. The prefetch list and the offline-first behaviour in DECISIONS #30 are unchanged.
+- **Alternatives:** Lazy install mode would break offline use of tools not yet opened (FR-8, NFR-8). Longer timeouts would hide a delay that only happens on localhost. Serving tests from a non-loopback hostname depends on how each browser resolves the name.
+- **Affects:** P3 phase verification and all later E2E runs.

@@ -8,7 +8,9 @@ export default defineConfig({
   testDir: './e2e',
   // Concurrent browser workers can exhaust resources during page setup on Windows hosts.
   workers: process.platform === 'win32' ? 1 : undefined,
-  use: { baseURL },
+  // On localhost Angular's service worker holds every fetch until it has prefetched all assets
+  // one by one, which a deployed origin does at idle time. Only the offline test opts back in.
+  use: { baseURL, serviceWorkers: 'block' },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
