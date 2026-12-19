@@ -90,5 +90,24 @@
     "verifyNetwork": "Öffnen Sie den Netzwerkbereich, laden Sie die Seite neu und verwenden Sie ein Werkzeug. Prüfen Sie, ob alle Anfragen an denselben Ursprung gehen.",
     "verifyConsole": "Suchen Sie in der Konsole nach CSP-Verstößen. Die Anzeige zählt von der Richtlinie blockierte Verstöße und Ressourceneinträge anderer Ursprünge.",
     "verifyPolicy": "Prüfen Sie das Meta-Element Content-Security-Policy im Kopf des Dokuments und vergleichen Sie es mit der oben angezeigten Richtlinie."
+  },
+  "secretRules": {
+    "awsId": "AWS-Zugriffsschlüssel-ID",
+    "awsSecret": "Geheimer AWS-Zugriffsschlüssel",
+    "gcpKey": "GCP-API-Schlüssel",
+    "gcpPrivate": "Privater Schlüssel eines GCP-Dienstkontos",
+    "azureStorage": "Azure-Speicherkontoschlüssel",
+    "azureSas": "Azure-SAS-Signatur",
+    "github": "GitHub-Token",
+    "gitlab": "GitLab-Token",
+    "slackToken": "Slack-Token",
+    "slackWebhook": "Slack-Webhook",
+    "stripe": "Stripe-Liveschlüssel",
+    "jwt": "JWT",
+    "pem": "Privater PEM-Schlüssel",
+    "url": "URL-Passwort",
+    "jdbc": "JDBC-Passwort",
+    "entropy": "Schlüssel mit hoher Entropie",
+    "assignment": "Zuweisung von Zugangsdaten"
   }
 }

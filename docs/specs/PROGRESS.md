@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-18 by Codex
+Last updated: 2026-12-19 by Claude Code
 
 ## Phases
 | Phase | Status | Done / Total |
@@ -8,7 +8,7 @@ Last updated: 2026-12-18 by Codex
 | P0 Scaffolding | DONE | 4/4 |
 | P1 Core platform | DONE | 10/10 |
 | P2 Everyday tools | IN_PROGRESS | 9/9 |
-| P3 Runtime diagnostics | IN_PROGRESS | 5/6 |
+| P3 Runtime diagnostics | DONE | 6/6 |
 | P4 Build and configuration | TODO | 0/6 |
 | P5 JVM internals | TODO | 0/6 |
 | P6 Security and operations | TODO | 0/5 |
@@ -46,7 +46,7 @@ Last updated: 2026-12-18 by Codex
 | P3.S3 | Thread dump analysis | DONE | P3.S2 | 371/371 | | Full suite passed, including 42 analysis tests. Detected cycles matched all 20 JVM reports across JDK 8, 11, 17, 21 and 25. Verified JSON lock ownership, three-dump comparison and idle pool exclusion. Lint, i18n and build passed. The initial bundle measured 346.06 kB against the 350 kB error limit. |
 | P3.S4 | Thread dump UI | DONE | P3.S3 | 375/375 |  | Host build and E2E suite passed; see host-e2e log |
 | P3.S5 | Stack trace analyzer | DONE | P3.S1, P2.S1 | 392/392 | | Full units 385/385 (10 stack trace), Chromium and Firefox E2E 6/6 (4 stack trace and 2 registry privacy), bundle 1/1. Build, lint, i18n and coverage passed. A 1.61 MB log grouped 486 exceptions into four signatures in 68.5 ms in Chromium and 75 ms in Firefox, timed inside the workers including file reads. Firefox used MOZ_DISABLE_CONTENT_SANDBOX=1. The build reported a raw bundle warning at 348.52 kB, within the 350 kB error threshold. |
-| P3.S6 | Secret detector and redactor | TODO | P2.S1 | | | |
+| P3.S6 | Secret detector and redactor | DONE | P2.S1 | 426/426 | | Continued from the Codex handoff. Full unit suite 426/426 (rules, entropy, allowlist, redact, share-guard and the repository scan of src/ and fixtures/ with no findings). Full E2E 95/95 on Chromium and Firefox, including secrets and share-secrets. Lint, check:i18n and build passed. Build warned that the initial bundle is 347.14 kB, within the 350 kB error limit. |
 | P4.S1 | Dependency tree fixtures | TODO | P0.S4 | | | |
 | P4.S2 | Dependency tree parser | TODO | P4.S1, P2.S1 | | | |
 | P4.S3 | Dependency analysis and UI | TODO | P4.S2 | | | |

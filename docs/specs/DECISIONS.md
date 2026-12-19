@@ -283,3 +283,16 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Log signatures use the outer exception class and the first N user frames, including their source locations. N defaults to three. Timestamp ranges use the first and last timestamped occurrences in input order. Local clock values keep their recorded time of day.
 - **Decision:** Share links contain pasted text and analysis options and require confirmation. Chosen files stay in the local analysis session.
 - **Affects:** P3.S5.
+
+### #45 — Secret detection thresholds, overlapping findings and short masks
+- **Date:** 2026-12-19 · **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Flag a value of at least 20 characters at 3.5 or more bits of Shannon entropy per character when assigned to a key-like name. Classify entropy and generic assignment findings as medium severity and provider credentials, private keys, JWTs and embedded passwords as high severity.
+- **Decision:** Redact the union of overlapping spans and preserve the high-severity rule when a generic assignment contains a recognized credential. The first-and-last-four mask fully hides values of eight characters or fewer because retaining both ends would disclose the entire value.
+- **Decision:** Show each matching rule once in the share warning. Scan both the JSON snapshot and its decoded strings so that pasted multiline configuration retains its context. As with other file tools, the share snapshot includes pasted text and options. Selected files stay local.
+- **Affects:** P3.S6.
+
+### #46 — Windows unit-test scheduling
+- **Date:** 2026-12-19 · **Who:** agent (OpenAI/GPT-6)
+- **Context:** The host verification timed out in route restoration and a share dialog with a mock scanner. The independent 30 MB parser benchmark also exceeded its three-second limit in the same run. All four checks passed on a local rerun.
+- **Decision:** Run Vitest with one worker on Windows so that concurrent jsdom startup does not compete with the measured work. Keep all existing deadlines and assertions.
+- **Affects:** P3.S6 verification.

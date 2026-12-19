@@ -11,16 +11,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { distinctUntilChanged, map, switchMap } from 'rxjs';
 import { ToolRegistry } from '../registry/tool-registry.service';
+import { scanSnapshot } from '../secrets/share-scanner';
 import { decodeState, encodeState, MAX_SHARE_LENGTH, StateCodecError } from './state-codec';
 
 export interface SecretScanner {
   /** Receives the complete JSON snapshot, including input and options. */
-  scan(json: string): readonly unknown[];
+  scan(json: string): readonly { ruleId: string }[];
 }
 
 export const SECRET_SCANNER = new InjectionToken<SecretScanner>('Share link secret scanner', {
   providedIn: 'root',
-  factory: () => ({ scan: () => [] }),
+  factory: () => ({ scan: scanSnapshot }),
 });
 
 export interface ToolStateRegistration {
@@ -29,6 +30,7 @@ export interface ToolStateRegistration {
 }
 
 export interface PreparedShare {
+  readonly findings: readonly { ruleId: string }[];
   readonly requiresWarning: boolean;
   createLink(): Promise<string>;
 }
@@ -93,6 +95,7 @@ export class ToolStateService {
     const url = new URL(this.document.location.href);
     url.search = '';
     return {
+      findings,
       requiresWarning: tool.sensitive || findings.length > 0,
       createLink: async () => {
         const payload = await encodeState(json);

@@ -90,5 +90,24 @@
     "verifyNetwork": "Apri il pannello Rete, ricarica la pagina e usa uno strumento. Verifica che le richieste siano dirette solo alla stessa origine.",
     "verifyConsole": "Cerca le violazioni CSP nella console. Il badge conta le violazioni bloccate dalla politica e le voci di risorse di altre origini.",
     "verifyPolicy": "Esamina il tag meta Content-Security-Policy nell’intestazione del documento e confrontalo con la politica mostrata sopra."
+  },
+  "secretRules": {
+    "awsId": "ID chiave di accesso AWS",
+    "awsSecret": "Chiave di accesso segreta AWS",
+    "gcpKey": "Chiave API GCP",
+    "gcpPrivate": "Chiave privata di un account di servizio GCP",
+    "azureStorage": "Chiave di un account di archiviazione Azure",
+    "azureSas": "Firma SAS di Azure",
+    "github": "Token GitHub",
+    "gitlab": "Token GitLab",
+    "slackToken": "Token Slack",
+    "slackWebhook": "Webhook Slack",
+    "stripe": "Chiave di produzione Stripe",
+    "jwt": "JWT",
+    "pem": "Chiave privata PEM",
+    "url": "Password nell’URL",
+    "jdbc": "Password JDBC",
+    "entropy": "Chiave ad alta entropia",
+    "assignment": "Assegnazione di credenziali"
   }
 }

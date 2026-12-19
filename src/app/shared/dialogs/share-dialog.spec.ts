@@ -11,7 +11,7 @@ import { decoder } from '../../tools/decoder/tool';
 describe('ShareDialog', () => {
   it.each([
     { sensitive: true, findings: [] },
-    { sensitive: false, findings: [{ ruleId: 'test-finding' }] },
+    { sensitive: false, findings: [{ ruleId: 'github' }] },
   ])(
     'warns for sensitive tools and for scanner findings ($sensitive, $findings)',
     async ({ sensitive, findings }) => {
@@ -45,6 +45,9 @@ describe('ShareDialog', () => {
       harness.detectChanges();
       expect(scan).toHaveBeenCalledWith(JSON.stringify(state));
       expect(dialog.open).toBe(true);
+      expect(Array.from(dialog.querySelectorAll('li'), (item) => item.textContent?.trim())).toEqual(
+        findings.length ? ['GitHub token'] : [],
+      );
       expect(dialog.querySelector('[role=alert]')?.textContent).toContain('sensitive information');
       expect(dialog.querySelector('input')).toBeNull();
 

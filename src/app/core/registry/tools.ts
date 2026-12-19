@@ -1,4 +1,4 @@
-﻿export { decoder } from '../../tools/decoder/tool';
+export { decoder } from '../../tools/decoder/tool';
 export { jwt } from '../../tools/jwt/tool';
 export { jsonYaml } from '../../tools/json-yaml/tool';
 export { hash } from '../../tools/hash/tool';
@@ -9,3 +9,4 @@ export { diff } from '../../tools/diff/tool';
 export { javaEscape } from '../../tools/java-escape/tool';
 export { threadDump } from '../../tools/thread-dump/tool';
 export { stackTrace } from '../../tools/stack-trace/tool';
+export { secrets } from '../../tools/secrets/tool';

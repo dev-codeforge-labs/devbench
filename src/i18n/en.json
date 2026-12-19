@@ -90,5 +90,24 @@
     "verifyNetwork": "Open the Network panel, reload the page and use a tool. Check that requests go only to the same origin.",
     "verifyConsole": "Check the Console for CSP violations. The badge counts blocked policy violations and resource entries from other origins.",
     "verifyPolicy": "Inspect the Content-Security-Policy meta tag in the document head and compare it with the policy shown above."
+  },
+  "secretRules": {
+    "awsId": "AWS access key ID",
+    "awsSecret": "AWS secret access key",
+    "gcpKey": "GCP API key",
+    "gcpPrivate": "GCP service account private key",
+    "azureStorage": "Azure storage account key",
+    "azureSas": "Azure SAS signature",
+    "github": "GitHub token",
+    "gitlab": "GitLab token",
+    "slackToken": "Slack token",
+    "slackWebhook": "Slack webhook",
+    "stripe": "Stripe live key",
+    "jwt": "JWT",
+    "pem": "PEM private key",
+    "url": "URL password",
+    "jdbc": "JDBC password",
+    "entropy": "High-entropy key",
+    "assignment": "Credential assignment"
   }
 }

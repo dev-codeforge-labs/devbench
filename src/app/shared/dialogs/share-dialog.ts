@@ -21,6 +21,13 @@ type ShareView =
         @switch (current.kind) {
           @case ('warning') {
             <p role="alert">{{ 'share.warning' | transloco }}</p>
+            @if (current.share.findings.length) {
+              <ul>
+                @for (finding of current.share.findings; track $index) {
+                  <li>{{ 'secretRules.' + finding.ruleId | transloco }}</li>
+                }
+              </ul>
+            }
             <button type="button" (click)="createLink(current.share)">
               {{ 'share.confirm' | transloco }}
             </button>
