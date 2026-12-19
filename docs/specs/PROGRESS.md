@@ -50,7 +50,7 @@ Last updated: 2026-12-19 by Claude Code
 | P4.S1 | Dependency tree fixtures | BLOCKED | P0.S4 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
 | P4.S2 | Dependency tree parser | TODO | P4.S1, P2.S1 | | | |
 | P4.S3 | Dependency analysis and UI | TODO | P4.S2 | | | |
-| P4.S4 | Spring configuration: parse, compare, convert | TODO | P2.S3, P2.S9, P3.S6 | | | |
+| P4.S4 | Spring configuration: parse, compare, convert | BLOCKED | P2.S3, P2.S9, P3.S6 | 10/10 focused | | Tool, six locales, JDK 21 fixture generator, engine tests and Chromium/Firefox E2E scenario implemented. Direct Vitest passed all 10 Spring tests and the repository secret scan. Angular template compilation, TypeScript, lint and i18n passed. Host verification needed for test:ci, production build and Spring E2E. Sandbox denied subprocess creation (spawn EPERM) and host approval requests failed. See decision #48. |
 | P4.S5 | Spring Boot property metadata (deprecations) | TODO | P4.S4 | | | |
 | P4.S6 | javax → jakarta helper | TODO | P2.S1 | | | |
 | P5.S1 | GC log and class file fixtures | TODO | P0.S4, P3.S1 | | | |

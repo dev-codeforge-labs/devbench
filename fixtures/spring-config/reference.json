@@ -1,0 +1,17 @@
+{
+  "input": "# ignored\\\u000d\u000a!ignored\u000asimple=value\u000dcolon : value  \u000awhite\u0009 space\u000aempty\u000a=empty key\u000aescaped\\ key\\=x\\:y=\\ leading\u000amulti=one\\\u000d\u000a \u0009 two\\\u000a  #three\u000aslashes=end\\\\\u000a\\#key=\\t\\r\\n\\f\\z\\u263a\u000arepeated=first\u000arepeated=last\u000apair=\\uD83D\\uDE80\u000atrailing=backslash\\",
+  "expected": {
+    "": "empty key",
+    "#key": "\u0009\u000d\u000a\u000cz☺",
+    "colon": "value  ",
+    "empty": "",
+    "escaped key=x:y": " leading",
+    "multi": "onetwo#three",
+    "pair": "\ud83d\ude80",
+    "repeated": "last",
+    "simple": "value",
+    "slashes": "end\\",
+    "trailing": "backslash",
+    "white": "space"
+  }
+}

@@ -1,0 +1,100 @@
+<app-tool-page [title]="'spring-config.title' | transloco" [stacked]="true">
+  <div tool-input>
+    <label
+      >{{ 'spring-config.files' | transloco }}
+      <input #files type="file" multiple accept=".yml,.yaml,.properties" (change)="open(files)"
+    /></label>
+    @if (fileError()) {
+      <p role="alert">{{ 'spring-config.invalid' | transloco }}</p>
+    }
+    @for (source of sources(); track $index; let i = $index) {
+      <fieldset>
+        <label
+          >{{ 'spring-config.filename' | transloco }}
+          <input #name [value]="source.name" (input)="edit(i, { name: name.value })"
+        /></label>
+        <label
+          >{{ 'spring-config.config' | transloco }}
+          <textarea
+            #input
+            [value]="source.text"
+            (input)="edit(i, { text: input.value })"
+            spellcheck="false"
+          ></textarea>
+        </label>
+        <button type="button" (click)="remove(i)">{{ 'spring-config.remove' | transloco }}</button>
+        @if (!parsed()[i]) {
+          <p role="alert">{{ 'spring-config.invalid' | transloco }}</p>
+        }
+      </fieldset>
+    }
+    <button type="button" (click)="add()">{{ 'spring-config.add' | transloco }}</button>
+    <label
+      >{{ 'spring-config.profiles' | transloco }}
+      <input #active [value]="profiles()" (input)="profiles.set(active.value)"
+    /></label>
+    <label
+      ><input #mask type="checkbox" [checked]="hide()" (change)="hide.set(mask.checked)" />
+      {{ 'spring-config.mask' | transloco }}</label
+    >
+  </div>
+  <div tool-output>
+    @if (result(); as data) {
+      <div class="scroll">
+        <table>
+          <caption>
+            {{
+              'spring-config.compare' | transloco
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th>{{ 'spring-config.key' | transloco }}</th>
+              @for (doc of data.documents; track $index) {
+                <th>{{ doc.name }}</th>
+              }
+              <th>{{ 'spring-config.status' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of data.rows; track row.key) {
+              <tr [class.changed]="row.status !== 'same'">
+                <th scope="row">{{ row.key }}</th>
+                @for (cell of row.cells; track $index) {
+                  <td>{{ cell ?? '—' }}</td>
+                }
+                <td>{{ 'spring-config.' + row.status | transloco }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <h3>{{ 'spring-config.effective' | transloco }}</h3>
+      @for (cycle of data.cycles; track cycle) {
+        <p role="alert">{{ 'spring-config.cycle' | transloco }} · {{ cycle }}</p>
+      }
+      <dl>
+        @for (entry of data.resolved; track entry[0]) {
+          <dt>{{ entry[0] }}</dt>
+          <dd>{{ entry[1] }}</dd>
+        }
+      </dl>
+      @for (doc of data.documents; track $index) {
+        @for (key of doc.duplicates; track $index) {
+          <p>{{ doc.name }} · {{ 'spring-config.duplicate' | transloco }} · {{ key }}</p>
+        }
+        <details>
+          <summary>{{ doc.name }} → {{ doc.format }}</summary>
+          <p>{{ 'spring-config.comments' | transloco }}</p>
+          <pre>{{ doc.converted }}</pre>
+        </details>
+      }
+    } @else {
+      <p role="alert">{{ 'spring-config.invalid' | transloco }}</p>
+    }
+    <details>
+      <summary>{{ 'spring-config.precedence' | transloco }}</summary>
+      <p>{{ 'spring-config.order' | transloco }}</p>
+    </details>
+  </div>
+</app-tool-page>

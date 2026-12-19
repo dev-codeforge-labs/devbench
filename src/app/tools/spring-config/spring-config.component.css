@@ -1,0 +1,46 @@
+label {
+  display: block;
+  margin-block: 0.6rem;
+}
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 7rem;
+  font-family: monospace;
+}
+fieldset,
+details {
+  margin-block: 0.7rem;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+caption {
+  text-align: start;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+th,
+td {
+  text-align: start;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--mat-sys-outline);
+}
+.changed {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+td,
+dd,
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+dt {
+  font-weight: bold;
+}

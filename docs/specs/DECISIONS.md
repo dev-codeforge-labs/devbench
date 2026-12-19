@@ -303,3 +303,12 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Block service workers in the shared Playwright configuration and allow them only in `e2e/core/offline.spec.ts`, which tests the service worker and offline use. No assertion, timeout or test changed. The prefetch list and the offline-first behaviour in DECISIONS #30 are unchanged.
 - **Alternatives:** Lazy install mode would break offline use of tools not yet opened (FR-8, NFR-8). Longer timeouts would hide a delay that only happens on localhost. Serving tests from a non-loopback hostname depends on how each browser resolves the name.
 - **Affects:** P3 phase verification and all later E2E runs.
+
+### #48 — Spring configuration comparison and conversion
+- **Date:** 2026-12-19 · **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Use the filename extension to select the parser for each editable input. Compare each YAML document separately. In the effective view, apply matching documents in file order, then apply application-{profile} files in active-profile order. With no explicit profiles, use the default profile.
+- **Decision:** Compare relaxed keys using the hyphen-free spelling required by environment variables. Display a lower-case kebab spelling when the input supplies its word boundaries. Preserve the original keys for conversion. Write dotted YAML keys when scalar/branch collisions or sparse lists prevent lossless nesting.
+- **Decision:** Compare original values for difference highlighting. Mask secret values in results by default, including resolved placeholders and conversions. Share pasted inputs and profile choices. File picker inputs stay local.
+- **Reference:** [Spring Boot externalized configuration](https://docs.spring.io/spring-boot/reference/features/external-config.html).
+- **Affects:** P4.S4.
+- **Verification blocker:** Angular's production builder and unit-test builder both failed to launch esbuild with `spawn EPERM`. Playwright also failed to spawn. Host approval requests failed. Direct Vitest execution with the threads pool verified the engine tests and repository secret scan. The full Angular suite, production build and browser run require host verification.

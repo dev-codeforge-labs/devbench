@@ -10,3 +10,4 @@ export { javaEscape } from '../../tools/java-escape/tool';
 export { threadDump } from '../../tools/thread-dump/tool';
 export { stackTrace } from '../../tools/stack-trace/tool';
 export { secrets } from '../../tools/secrets/tool';
+export { springConfig } from '../../tools/spring-config/tool';

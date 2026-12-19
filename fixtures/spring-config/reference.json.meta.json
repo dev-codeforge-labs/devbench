@@ -1,0 +1,7 @@
+{
+  "tool": "java.util.Properties.load(Reader)",
+  "toolVersion": "21.0.11",
+  "command": "java fixtures/generators/spring-config/Reference.java",
+  "producedAt": "2026-12-19T12:53:24.515057900Z",
+  "synthetic": false
+}
