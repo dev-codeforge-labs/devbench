@@ -1,0 +1,7 @@
+{
+  "tool": "jar",
+  "toolVersion": "21.0.13.1",
+  "command": "docker run eclipse-temurin:21-jdk jar --create (release-17)",
+  "producedAt": "2026-12-19T14:07:12.021Z",
+  "synthetic": false
+}

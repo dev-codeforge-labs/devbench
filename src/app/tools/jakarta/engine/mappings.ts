@@ -5,70 +5,13 @@
 // https://jakarta.ee/xml/ns/persistence/
 // https://raw.githubusercontent.com/eclipse-transformer/transformer/main/org.eclipse.transformer.jakarta/src/main/resources/org/eclipse/transformer/jakarta/jakarta-renames.properties
 
-const packages = [
-  'servlet',
-  'persistence',
-  'validation',
-  'annotation',
-  'ws.rs',
-  'inject',
-  'enterprise',
-  'ejb',
-  'faces',
-  'jms',
-  'mail',
-  'transaction',
-  'xml.bind',
-  'xml.ws',
-  'json.bind',
-  'json',
-  'websocket',
-  'security.enterprise',
-  'batch',
-  'resource',
-  'el',
-  'interceptor',
-  'decorator',
-  'activation',
-];
+import { packages } from './packages';
 
-export const NEVER_RENAME = [
-  'javax.sql',
-  'javax.crypto',
-  'javax.naming',
-  'javax.net',
-  'javax.security.auth',
-  'javax.management',
-  'javax.xml.parsers',
-  'javax.xml.transform',
-  'javax.xml.stream',
-  'javax.xml.xpath',
-  'javax.script',
-  'javax.swing',
-  'javax.imageio',
-  'javax.annotation.processing',
-  'javax.lang.model',
-  'javax.tools',
-  'javax.transaction.xa',
-];
+export { NEVER_RENAME, keptPackage, migratablePackage } from './packages';
 
 export const PACKAGE_MAPPINGS = new Map(
   packages.map((name) => [`javax.${name}`, `jakarta.${name}`]),
 );
-const migratablePackages = [...PACKAGE_MAPPINGS.keys()];
-
-function matches(name: string, prefix: string): boolean {
-  return name === prefix || name.startsWith(prefix + '.');
-}
-
-export function keptPackage(name: string): string | undefined {
-  return NEVER_RENAME.find((prefix) => matches(name, prefix));
-}
-
-export function migratablePackage(name: string): string | undefined {
-  if (keptPackage(name)) return undefined;
-  return migratablePackages.find((prefix) => matches(name, prefix));
-}
 
 export type Edition = '10' | '11';
 

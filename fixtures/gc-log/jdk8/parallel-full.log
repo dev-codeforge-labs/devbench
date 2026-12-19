@@ -1,0 +1,318 @@
+OpenJDK 64-Bit Server VM (25.514-b01) for linux-amd64 JRE (1.8.0_514-b01), built on Nov 17 2026 22:58:55 by "jenkins" with gcc 7.5.0
+Memory: 4k page, physical 2097152k(2093856k free), swap 4194304k(4194304k free)
+CommandLine flags: -XX:InitialHeapSize=67108864 -XX:MaxHeapSize=268435456 -XX:+PrintGC -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintTenuringDistribution -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseParallelGC 
+2026-12-19T14:00:39.202+0000: 0.124: [GC (Allocation Failure) 
+Desired survivor size 2621440 bytes, new threshold 7 (max 15)
+[PSYoungGen: 16384K->2558K(18944K)] 16384K->6579K(62976K), 0.0064388 secs] [Times: user=0.00 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:39.214+0000: 0.135: [GC (Allocation Failure) 
+Desired survivor size 2621440 bytes, new threshold 7 (max 15)
+[PSYoungGen: 18942K->2558K(35328K)] 22963K->11195K(79360K), 0.0088739 secs] [Times: user=0.02 sys=0.02, real=0.01 secs] 
+2026-12-19T14:00:39.238+0000: 0.160: [GC (Allocation Failure) 
+Desired survivor size 2621440 bytes, new threshold 7 (max 15)
+[PSYoungGen: 35326K->2542K(35328K)] 43963K->20494K(79360K), 0.0075389 secs] [Times: user=0.02 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:39.251+0000: 0.173: [GC (Allocation Failure) 
+Desired survivor size 2621440 bytes, new threshold 7 (max 15)
+[PSYoungGen: 35310K->2558K(68096K)] 53262K->31340K(112128K), 0.0105816 secs] [Times: user=0.00 sys=0.04, real=0.01 secs] 
+2026-12-19T14:00:39.284+0000: 0.205: [GC (Allocation Failure) 
+Desired survivor size 23592960 bytes, new threshold 6 (max 15)
+[PSYoungGen: 68094K->2542K(68096K)] 96876K->50987K(117248K), 0.0105228 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.295+0000: 0.217: [Full GC (Ergonomics) [PSYoungGen: 2542K->0K(68096K)] [ParOldGen: 48444K->38377K(77824K)] 50987K->38377K(145920K), [Metaspace: 2678K->2678K(1056768K)], 0.0140223 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.322+0000: 0.244: [GC (Allocation Failure) 
+Desired survivor size 26738688 bytes, new threshold 5 (max 15)
+[PSYoungGen: 65536K->18912K(53760K)] 103913K->59576K(131584K), 0.0113894 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:39.342+0000: 0.264: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 4 (max 15)
+[PSYoungGen: 53135K->26080K(60928K)] 93800K->68973K(138752K), 0.0086191 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.358+0000: 0.280: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 3 (max 15)
+[PSYoungGen: 60896K->26080K(55808K)] 103789K->75477K(133632K), 0.0116265 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.376+0000: 0.298: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 2 (max 15)
+[PSYoungGen: 55776K->24576K(58368K)] 105173K->79543K(136192K), 0.0096572 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.442+0000: 0.364: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 53152K->18304K(58368K)] 108119K->85562K(136192K), 0.0167753 secs] [Times: user=0.04 sys=0.02, real=0.02 secs] 
+2026-12-19T14:00:39.461+0000: 0.382: [Full GC (Ergonomics) [PSYoungGen: 18304K->0K(58368K)] [ParOldGen: 67257K->57978K(99840K)] 85562K->57978K(158208K), [Metaspace: 2679K->2679K(1056768K)], 0.0233693 secs] [Times: user=0.07 sys=0.00, real=0.02 secs] 
+2026-12-19T14:00:39.498+0000: 0.419: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 29696K->11040K(58368K)] 87674K->69018K(158208K), 0.0055848 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:39.512+0000: 0.433: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 40736K->9408K(58368K)] 98714K->77528K(158208K), 0.0096767 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.535+0000: 0.457: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 39104K->9600K(58368K)] 107224K->86206K(158208K), 0.0125988 secs] [Times: user=0.03 sys=0.02, real=0.02 secs] 
+2026-12-19T14:00:39.561+0000: 0.483: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 39296K->9408K(58368K)] 115902K->94649K(158208K), 0.0116433 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:39.575+0000: 0.496: [Full GC (Ergonomics) [PSYoungGen: 9408K->0K(58368K)] [ParOldGen: 85241K->67369K(111616K)] 94649K->67369K(169984K), [Metaspace: 2681K->2681K(1056768K)], 0.0291001 secs] [Times: user=0.09 sys=0.01, real=0.03 secs] 
+2026-12-19T14:00:39.617+0000: 0.539: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 29696K->11168K(58368K)] 97065K->78538K(169984K), 0.0056741 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:39.639+0000: 0.561: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 40864K->9504K(58368K)] 108234K->87065K(169984K), 0.0088122 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.664+0000: 0.585: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 39200K->9664K(58368K)] 116761K->95754K(169984K), 0.0100705 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.687+0000: 0.609: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 39281K->9248K(58368K)] 125371K->103948K(169984K), 0.0117239 secs] [Times: user=0.03 sys=0.02, real=0.01 secs] 
+2026-12-19T14:00:39.712+0000: 0.634: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 38944K->11136K(58368K)] 133644K->114128K(169984K), 0.0113248 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:39.725+0000: 0.647: [Full GC (Ergonomics) [PSYoungGen: 11136K->0K(58368K)] [ParOldGen: 102992K->77010K(124416K)] 114128K->77010K(182784K), [Metaspace: 2681K->2681K(1056768K)], 0.0303342 secs] [Times: user=0.08 sys=0.02, real=0.03 secs] 
+2026-12-19T14:00:39.770+0000: 0.692: [GC (Allocation Failure) 
+Desired survivor size 28835840 bytes, new threshold 1 (max 15)
+[PSYoungGen: 29696K->9472K(57344K)] 106706K->86482K(181760K), 0.0053923 secs] [Times: user=0.01 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:39.836+0000: 0.758: [GC (Allocation Failure) 
+Desired survivor size 27787264 bytes, new threshold 1 (max 15)
+[PSYoungGen: 39168K->9408K(57856K)] 116178K->94869K(182272K), 0.0062172 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:39.851+0000: 0.773: [GC (Allocation Failure) 
+Desired survivor size 27262976 bytes, new threshold 1 (max 15)
+[PSYoungGen: 38389K->9216K(58368K)] 123851K->103194K(182784K), 0.0064680 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.867+0000: 0.789: [GC (Allocation Failure) 
+Desired survivor size 25690112 bytes, new threshold 1 (max 15)
+[PSYoungGen: 40960K->11520K(58368K)] 134938K->113829K(182784K), 0.0071075 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:39.880+0000: 0.802: [GC (Allocation Failure) 
+Desired survivor size 24641536 bytes, new threshold 1 (max 15)
+[PSYoungGen: 43264K->9728K(59392K)] 145573K->122533K(183808K), 0.0103992 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:39.892+0000: 0.813: [Full GC (Ergonomics) [PSYoungGen: 9728K->0K(59392K)] [ParOldGen: 112805K->84666K(135680K)] 122533K->84666K(195072K), [Metaspace: 2681K->2681K(1056768K)], 0.0225317 secs] [Times: user=0.08 sys=0.00, real=0.02 secs] 
+2026-12-19T14:00:39.921+0000: 0.842: [GC (Allocation Failure) 
+Desired survivor size 23592960 bytes, new threshold 1 (max 15)
+[PSYoungGen: 34816K->12064K(58880K)] 119482K->96730K(194560K), 0.0046013 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.931+0000: 0.853: [GC (Allocation Failure) 
+Desired survivor size 23068672 bytes, new threshold 1 (max 15)
+[PSYoungGen: 45541K->10112K(61952K)] 130208K->105775K(197632K), 0.0069593 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.946+0000: 0.868: [GC (Allocation Failure) 
+Desired survivor size 22544384 bytes, new threshold 1 (max 15)
+[PSYoungGen: 49024K->13024K(61440K)] 144687K->117632K(197120K), 0.0074356 secs] [Times: user=0.03 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:39.960+0000: 0.882: [GC (Allocation Failure) 
+Desired survivor size 21495808 bytes, new threshold 1 (max 15)
+[PSYoungGen: 51936K->13056K(63488K)] 156544K->129389K(199168K), 0.0087856 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:39.976+0000: 0.898: [GC (Allocation Failure) 
+Desired survivor size 21495808 bytes, new threshold 1 (max 15)
+[PSYoungGen: 54075K->13216K(63488K)] 170409K->141169K(199168K), 0.0122730 secs] [Times: user=0.02 sys=0.02, real=0.01 secs] 
+2026-12-19T14:00:39.990+0000: 0.912: [Full GC (Ergonomics) [PSYoungGen: 13216K->0K(63488K)] [ParOldGen: 127953K->91752K(148992K)] 141169K->91752K(212480K), [Metaspace: 2681K->2681K(1056768K)], 0.0263985 secs] [Times: user=0.09 sys=0.00, real=0.03 secs] 
+2026-12-19T14:00:40.074+0000: 0.996: [GC (Allocation Failure) 
+Desired survivor size 21495808 bytes, new threshold 1 (max 15)
+[PSYoungGen: 42496K->15232K(66048K)] 134248K->106984K(215040K), 0.0049497 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.087+0000: 1.008: [GC (Allocation Failure) 
+Desired survivor size 21495808 bytes, new threshold 1 (max 15)
+[PSYoungGen: 60288K->14240K(66048K)] 152040K->119937K(215040K), 0.0079847 secs] [Times: user=0.02 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:40.105+0000: 1.027: [GC (Allocation Failure) 
+Desired survivor size 20971520 bytes, new threshold 1 (max 15)
+[PSYoungGen: 59169K->13984K(65024K)] 164866K->132159K(214016K), 0.0074518 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.120+0000: 1.041: [GC (Allocation Failure) 
+Desired survivor size 21495808 bytes, new threshold 1 (max 15)
+[PSYoungGen: 59040K->15712K(65536K)] 177215K->146300K(214528K), 0.0090972 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.137+0000: 1.059: [GC (Allocation Failure) 
+Desired survivor size 20971520 bytes, new threshold 1 (max 15)
+[PSYoungGen: 60768K->14144K(66048K)] 191356K->159033K(215040K), 0.0129573 secs] [Times: user=0.01 sys=0.04, real=0.01 secs] 
+2026-12-19T14:00:40.151+0000: 1.073: [Full GC (Ergonomics) [PSYoungGen: 14144K->0K(66048K)] [ParOldGen: 144889K->97896K(161792K)] 159033K->97896K(227840K), [Metaspace: 2681K->2681K(1056768K)], 0.0288263 secs] [Times: user=0.10 sys=0.00, real=0.03 secs] 
+2026-12-19T14:00:40.189+0000: 1.110: [GC (Allocation Failure) 
+Desired survivor size 21495808 bytes, new threshold 1 (max 15)
+[PSYoungGen: 45568K->16032K(66048K)] 143464K->113928K(227840K), 0.0055131 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:40.203+0000: 1.124: [GC (Allocation Failure) 
+Desired survivor size 20971520 bytes, new threshold 1 (max 15)
+[PSYoungGen: 61600K->14208K(66048K)] 159496K->126524K(227840K), 0.0102692 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.271+0000: 1.192: [GC (Allocation Failure) 
+Desired survivor size 21495808 bytes, new threshold 1 (max 15)
+[PSYoungGen: 59776K->16032K(66048K)] 172092K->140928K(227840K), 0.0096406 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.288+0000: 1.210: [GC (Allocation Failure) 
+Desired survivor size 20447232 bytes, new threshold 1 (max 15)
+[PSYoungGen: 61600K->14112K(65024K)] 186496K->153398K(226816K), 0.0101774 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.306+0000: 1.228: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 57768K->13600K(65536K)] 197054K->165396K(227328K), 0.0122641 secs] [Times: user=0.04 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:40.320+0000: 1.241: [Full GC (Ergonomics) [PSYoungGen: 13600K->0K(65536K)] [ParOldGen: 151796K->102039K(171520K)] 165396K->102039K(237056K), [Metaspace: 2681K->2681K(1056768K)], 0.0281520 secs] [Times: user=0.10 sys=0.00, real=0.03 secs] 
+2026-12-19T14:00:40.356+0000: 1.277: [GC (Allocation Failure) 
+Desired survivor size 20447232 bytes, new threshold 1 (max 15)
+[PSYoungGen: 45568K->16032K(66560K)] 147607K->118071K(238080K), 0.0055862 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:40.370+0000: 1.292: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 63136K->14528K(67072K)] 165175K->131005K(238592K), 0.0093826 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.387+0000: 1.309: [GC (Allocation Failure) 
+Desired survivor size 20447232 bytes, new threshold 1 (max 15)
+[PSYoungGen: 61632K->16192K(66560K)] 178109K->145418K(238080K), 0.0097881 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.405+0000: 1.327: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 61877K->14304K(67072K)] 191103K->157981K(238592K), 0.0103715 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.425+0000: 1.346: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 61408K->16224K(67072K)] 205085K->172606K(238592K), 0.0113495 secs] [Times: user=0.02 sys=0.02, real=0.02 secs] 
+2026-12-19T14:00:40.437+0000: 1.359: [Full GC (Ergonomics) [PSYoungGen: 16224K->0K(67072K)] [ParOldGen: 156382K->105249K(175104K)] 172606K->105249K(242176K), [Metaspace: 2681K->2681K(1056768K)], 0.0313152 secs] [Times: user=0.12 sys=0.00, real=0.03 secs] 
+2026-12-19T14:00:40.528+0000: 1.450: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 47616K->16224K(67072K)] 152865K->121473K(242176K), 0.0071043 secs] [Times: user=0.02 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:40.544+0000: 1.466: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 63840K->14752K(67584K)] 169089K->134571K(242688K), 0.0121364 secs] [Times: user=0.04 sys=0.00, real=0.02 secs] 
+2026-12-19T14:00:40.566+0000: 1.488: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 62880K->16512K(67584K)] 182699K->149317K(242688K), 0.0105702 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.586+0000: 1.508: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 63162K->14528K(66560K)] 195967K->162151K(241664K), 0.0113815 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.607+0000: 1.529: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 62656K->16480K(67072K)] 210279K->176813K(242176K), 0.0117142 secs] [Times: user=0.00 sys=0.04, real=0.01 secs] 
+2026-12-19T14:00:40.621+0000: 1.543: [Full GC (Ergonomics) [PSYoungGen: 16480K->0K(67072K)] [ParOldGen: 160333K->107763K(175104K)] 176813K->107763K(242176K), [Metaspace: 2681K->2681K(1056768K)], 0.0347273 secs] [Times: user=0.13 sys=0.00, real=0.04 secs] 
+2026-12-19T14:00:40.665+0000: 1.587: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 48128K->16352K(67584K)] 155891K->124115K(242688K), 0.0065280 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:40.682+0000: 1.604: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 63956K->14752K(62976K)] 171719K->137181K(238080K), 0.0101035 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.751+0000: 1.673: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 62880K->16384K(67072K)] 185309K->151791K(242176K), 0.0105370 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.770+0000: 1.692: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 64512K->16640K(67072K)] 199919K->166967K(242176K), 0.0105025 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.790+0000: 1.712: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 64286K->14592K(67584K)] 214613K->179804K(242688K), 0.0136249 secs] [Times: user=0.05 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.805+0000: 1.727: [Full GC (Ergonomics) [PSYoungGen: 14592K->0K(67584K)] [ParOldGen: 165212K->109667K(175104K)] 179804K->109667K(242688K), [Metaspace: 2681K->2681K(1056768K)], 0.0318249 secs] [Times: user=0.12 sys=0.00, real=0.03 secs] 
+2026-12-19T14:00:40.847+0000: 1.768: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 48640K->16640K(67584K)] 158307K->126307K(242688K), 0.0063487 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:40.862+0000: 1.784: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65280K->16480K(67584K)] 174947K->140987K(242688K), 0.0104814 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.882+0000: 1.804: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 64036K->14496K(62976K)] 188543K->153680K(238080K), 0.0101645 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.952+0000: 1.873: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 62624K->16448K(67072K)] 201808K->168606K(242176K), 0.0115913 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:40.974+0000: 1.895: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 64576K->16704K(67072K)] 216734K->183599K(242176K), 0.0261196 secs] [Times: user=0.07 sys=0.04, real=0.03 secs] 
+2026-12-19T14:00:41.001+0000: 1.923: [Full GC (Ergonomics) [PSYoungGen: 16704K->0K(67072K)] [ParOldGen: 166895K->110930K(175104K)] 183599K->110930K(242176K), [Metaspace: 2681K->2681K(1056768K)], 0.0383277 secs] [Times: user=0.14 sys=0.00, real=0.04 secs] 
+2026-12-19T14:00:41.051+0000: 1.973: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 47591K->14592K(67584K)] 158522K->125522K(242688K), 0.0068357 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.068+0000: 1.989: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 63232K->16416K(67584K)] 174162K->140145K(242688K), 0.0109755 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.089+0000: 2.010: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65056K->16544K(68096K)] 188785K->154924K(243200K), 0.0123046 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.110+0000: 2.032: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 64074K->14720K(68096K)] 202455K->168007K(243200K), 0.0109785 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.131+0000: 2.053: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 63872K->16672K(68096K)] 217159K->182831K(243200K), 0.0105662 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.144+0000: 2.065: [Full GC (Ergonomics) [PSYoungGen: 16672K->0K(68096K)] [ParOldGen: 166159K->111552K(175104K)] 182831K->111552K(243200K), [Metaspace: 2681K->2681K(1056768K)], 0.0428689 secs] [Times: user=0.14 sys=0.01, real=0.05 secs] 
+2026-12-19T14:00:41.247+0000: 2.169: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 49152K->16608K(68096K)] 160704K->128160K(243200K), 0.0064348 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:41.264+0000: 2.185: [GC (Allocation Failure) 
+Desired survivor size 19922944 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65760K->16992K(67072K)] 177312K->143440K(242176K), 0.0110521 secs] [Times: user=0.04 sys=0.00, real=0.02 secs] 
+2026-12-19T14:00:41.285+0000: 2.207: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65120K->14720K(67584K)] 191568K->156266K(242688K), 0.0109979 secs] [Times: user=0.02 sys=0.01, real=0.02 secs] 
+2026-12-19T14:00:41.306+0000: 2.228: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 62848K->16448K(67584K)] 204394K->171038K(242688K), 0.0103061 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.326+0000: 2.248: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65088K->16512K(67584K)] 219678K->185873K(242688K), 0.0126675 secs] [Times: user=0.05 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.340+0000: 2.262: [Full GC (Ergonomics) [PSYoungGen: 16512K->0K(67584K)] [ParOldGen: 169361K->112312K(175104K)] 185873K->112312K(242688K), [Metaspace: 2681K->2681K(1056768K)], 0.0332286 secs] [Times: user=0.12 sys=0.00, real=0.03 secs] 
+2026-12-19T14:00:41.385+0000: 2.306: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 48640K->14784K(68096K)] 160952K->127096K(243200K), 0.0066022 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.399+0000: 2.321: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 63936K->16992K(68096K)] 176248K->142304K(243200K), 0.0094875 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.468+0000: 2.390: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 66144K->16768K(68096K)] 191456K->157257K(243200K), 0.0100964 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.487+0000: 2.409: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 64281K->14720K(68096K)] 204770K->170172K(243200K), 0.0106451 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.500+0000: 2.422: [Full GC (Ergonomics) [PSYoungGen: 14720K->0K(68096K)] [ParOldGen: 155452K->113109K(175104K)] 170172K->113109K(243200K), [Metaspace: 2681K->2681K(1056768K)], 0.0332672 secs] [Times: user=0.12 sys=0.00, real=0.03 secs] 
+2026-12-19T14:00:41.543+0000: 2.465: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 49152K->16704K(68096K)] 162261K->129814K(243200K), 0.0064951 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.559+0000: 2.481: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65856K->16704K(68096K)] 178966K->144703K(243200K), 0.0106444 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.579+0000: 2.500: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65856K->16672K(68096K)] 193855K->159528K(243200K), 0.0118246 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.600+0000: 2.522: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65824K->15104K(68096K)] 208680K->172887K(243200K), 0.0119211 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.614+0000: 2.535: [Full GC (Ergonomics) [PSYoungGen: 15104K->0K(68096K)] [ParOldGen: 157783K->113219K(175104K)] 172887K->113219K(243200K), [Metaspace: 2681K->2681K(1056768K)], 0.0394374 secs] [Times: user=0.14 sys=0.00, real=0.04 secs] 
+2026-12-19T14:00:41.664+0000: 2.585: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 49152K->16672K(68096K)] 162371K->129891K(243200K), 0.0069213 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.731+0000: 2.653: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65824K->16800K(68096K)] 179043K->144938K(243200K), 0.0129461 secs] [Times: user=0.05 sys=0.00, real=0.02 secs] 
+2026-12-19T14:00:41.754+0000: 2.676: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 64385K->14560K(68096K)] 192523K->157676K(243200K), 0.0101944 secs] [Times: user=0.03 sys=0.01, real=0.02 secs] 
+2026-12-19T14:00:41.774+0000: 2.696: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 63712K->16800K(68096K)] 206828K->172762K(243200K), 0.0095949 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:41.785+0000: 2.707: [Full GC (Ergonomics) [PSYoungGen: 16800K->0K(68096K)] [ParOldGen: 155962K->113372K(175104K)] 172762K->113372K(243200K), [Metaspace: 2681K->2681K(1056768K)], 0.0331769 secs] [Times: user=0.10 sys=0.01, real=0.04 secs] 
+2026-12-19T14:00:41.827+0000: 2.749: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 49152K->16448K(68096K)] 162524K->129820K(243200K), 0.0065351 secs] [Times: user=0.02 sys=0.01, real=0.00 secs] 
+2026-12-19T14:00:41.843+0000: 2.765: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65600K->16640K(68096K)] 178972K->144828K(243200K), 0.0102560 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.863+0000: 2.785: [GC (Allocation Failure) 
+Desired survivor size 19398656 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65792K->15168K(68096K)] 193980K->158307K(243200K), 0.0106232 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.933+0000: 2.855: [GC (Allocation Failure) 
+Desired survivor size 18874368 bytes, new threshold 1 (max 15)
+[PSYoungGen: 64320K->16512K(66048K)] 207459K->172796K(241152K), 0.0099141 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:41.944+0000: 2.866: [Full GC (Ergonomics) [PSYoungGen: 16512K->0K(66048K)] [ParOldGen: 156284K->113199K(175104K)] 172796K->113199K(241152K), [Metaspace: 2681K->2681K(1056768K)], 0.0329195 secs] [Times: user=0.12 sys=0.00, real=0.04 secs] 
+2026-12-19T14:00:41.986+0000: 2.908: [GC (Allocation Failure) 
+Desired survivor size 18874368 bytes, new threshold 1 (max 15)
+[PSYoungGen: 49152K->16544K(67584K)] 162351K->129743K(242688K), 0.0058496 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:42.001+0000: 2.922: [GC (Allocation Failure) 
+Desired survivor size 18874368 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65696K->16800K(67584K)] 178895K->144880K(242688K), 0.0103500 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:42.019+0000: 2.941: [GC (Allocation Failure) 
+Desired survivor size 18874368 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65952K->15200K(68608K)] 194032K->158275K(243712K), 0.0104324 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:42.038+0000: 2.960: [GC (Allocation Failure) 
+Desired survivor size 18874368 bytes, new threshold 1 (max 15)
+[PSYoungGen: 65376K->16928K(68608K)] 208451K->173267K(243712K), 0.0103097 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:42.050+0000: 2.971: [Full GC (Ergonomics) [PSYoungGen: 16928K->0K(68608K)] [ParOldGen: 156339K->113197K(175104K)] 173267K->113197K(243712K), [Metaspace: 2681K->2681K(1056768K)], 0.0359405 secs] [Times: user=0.12 sys=0.00, real=0.04 secs] 
+2026-12-19T14:00:42.096+0000: 3.017: [GC (Allocation Failure) 
+Desired survivor size 18874368 bytes, new threshold 1 (max 15)
+[PSYoungGen: 50176K->16896K(68608K)] 163373K->130093K(243712K), 0.0058732 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:00:42.112+0000: 3.034: [GC (Allocation Failure) 
+Desired survivor size 18874368 bytes, new threshold 1 (max 15)
+[PSYoungGen: 67072K->16864K(68608K)] 180269K->145284K(243712K), 0.0118289 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:00:42.133+0000: 3.055: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 67013K->18400K(48128K)] 195434K->179265K(223232K), 0.0167963 secs] [Times: user=0.06 sys=0.00, real=0.02 secs] 
+2026-12-19T14:00:42.151+0000: 3.073: [Full GC (Ergonomics) [PSYoungGen: 18400K->0K(48128K)] [ParOldGen: 160864K->143121K(175104K)] 179265K->143121K(223232K), [Metaspace: 2681K->2681K(1056768K)], 0.0364973 secs] [Times: user=0.14 sys=0.00, real=0.04 secs] 
+2026-12-19T14:00:42.194+0000: 3.116: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 29518K->28449K(58368K)] 172639K->172851K(233472K), 0.0104561 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:00:42.211+0000: 3.132: [GC (Allocation Failure) 
+Desired survivor size 29360128 bytes, new threshold 1 (max 15)
+[PSYoungGen: 57963K->28449K(58368K)] 202365K->202037K(233472K), 0.0196847 secs] [Times: user=0.08 sys=0.00, real=0.02 secs] 
+2026-12-19T14:00:42.231+0000: 3.153: [Full GC (Ergonomics) [PSYoungGen: 28449K->26881K(58368K)] [ParOldGen: 173587K->175099K(175104K)] 202037K->201981K(233472K), [Metaspace: 2683K->2683K(1056768K)], 0.0558185 secs] [Times: user=0.21 sys=0.00, real=0.06 secs] 
+2026-12-19T14:00:42.293+0000: 3.215: [Full GC (Ergonomics) [PSYoungGen: 56398K->56325K(58368K)] [ParOldGen: 175099K->175098K(175104K)] 231498K->231423K(233472K), [Metaspace: 2683K->2683K(1056768K)], 0.0173073 secs] [Times: user=0.05 sys=0.00, real=0.02 secs] 
+2026-12-19T14:00:42.312+0000: 3.233: [Full GC (Allocation Failure) [PSYoungGen: 56325K->56325K(58368K)] [ParOldGen: 175098K->175084K(175104K)] 231423K->231410K(233472K), [Metaspace: 2683K->2683K(1056768K)], 0.0651979 secs] [Times: user=0.24 sys=0.01, real=0.07 secs] 
+2026-12-19T14:00:42.379+0000: 3.300: [Full GC (System.gc()) [PSYoungGen: 56577K->0K(58368K)] [ParOldGen: 175084K->113130K(175104K)] 231662K->113130K(233472K), [Metaspace: 2683K->2683K(1056768K)], 0.0417881 secs] [Times: user=0.15 sys=0.01, real=0.04 secs] 
+Heap
+ PSYoungGen      total 58368K, used 973K [0x00000000fab00000, 0x0000000100000000, 0x0000000100000000)
+  eden space 29696K, 3% used [0x00000000fab00000,0x00000000fabf36f0,0x00000000fc800000)
+  from space 28672K, 0% used [0x00000000fe400000,0x00000000fe400000,0x0000000100000000)
+  to   space 28672K, 0% used [0x00000000fc800000,0x00000000fc800000,0x00000000fe400000)
+ ParOldGen       total 175104K, used 113130K [0x00000000f0000000, 0x00000000fab00000, 0x00000000fab00000)
+  object space 175104K, 64% used [0x00000000f0000000,0x00000000f6e7a950,0x00000000fab00000)
+ Metaspace       used 2691K, capacity 4486K, committed 4864K, reserved 1056768K
+  class space    used 280K, capacity 386K, committed 512K, reserved 1048576K

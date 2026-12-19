@@ -1,5 +1,5 @@
 import type { ToolDefinition } from '../../core/registry/tool-definition';
-import { migratablePackage } from './engine/mappings';
+import { migratablePackage } from './engine/packages';
 
 function detectsLegacyInput(text: string): boolean {
   if (/<artifactId>\s*javax\.servlet-api\s*<\/artifactId>/.test(text)) return true;

@@ -1,0 +1,7 @@
+{
+  "tool": "spring-boot-maven-plugin",
+  "toolVersion": "3.5.0",
+  "command": "mvn -B clean package -DskipTests (fixtures/generators/threads/springboot, Maven 3.9.4)",
+  "producedAt": "2026-12-19T14:07:25.912Z",
+  "synthetic": false
+}

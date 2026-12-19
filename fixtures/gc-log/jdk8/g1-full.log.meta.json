@@ -1,0 +1,7 @@
+{
+  "tool": "java",
+  "toolVersion": "1.8.0_514",
+  "command": "docker run --cpus=4 --memory=2g eclipse-temurin:8-jdk java -XX:+UseG1GC -Xms64m -Xmx256m -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintGCTimeStamps -XX:+PrintTenuringDistribution -Xloggc:/out/g1-full.log -cp /tmp/classes AllocationWorkload full",
+  "producedAt": "2026-12-19T14:00:13.227Z",
+  "synthetic": false
+}

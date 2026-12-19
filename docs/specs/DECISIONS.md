@@ -319,3 +319,18 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Alternatives:** Replacing Maven versions automatically would discard property references or guess which dependency-management entry controls the version. Using a versioned Persistence 3.1 configuration schema would reference an unpublished schema.
 - **Affects:** P4.S6.
 - **Verification blocker:** The sandbox returned `spawn EPERM` from Angular's esbuild subprocess for both focused and full unit runs and the production build. Playwright also returned `spawn EPERM`. The host approval request failed. Direct Vitest passed all 27 Jakarta tests, but running the whole source tree through direct Vitest bypassed Angular's harness and could not replace `npm run test:ci`.
+
+### #50 — GC log and class file fixture layout, and a stale palette test
+- **Date:** 2026-12-19 · **Who:** agent (anthropic/claude-sonnet-5-5)
+- **Decision:** GC logs live in `fixtures/gc-log/jdk<N>/`, class files and JARs in `fixtures/class-inspector/`. A combination the JDK cannot run has only a meta file with `"skipped": true` and the JVM's message (JDK 25 non-generational ZGC). Records and sealed types cannot be compiled with `--release 8` or `11`, so they exist in the 17 and 21 sets only; `module-info` exists from 11. The Spring Boot fat JAR is committed complete (about 11 MB) rather than trimmed (#13).
+- **Decision:** The palette test still listed the tools that existed before P4. The P4.S4 and P4.S6 partial commits registered `spring-config` and `jakarta` without running it. The two expected entries were added; no assertion was removed or relaxed.
+- **Affects:** P5.S1, P5.S2, P5.S5, P5.S6, P4.S4, P4.S6.
+- **Decision:** The production build exceeded the 350 kB initial budget by 2.23 kB because `jakarta/tool.ts` (P4.S6 partial work) pulled the Maven mapping table into the initial bundle. The package rules moved to `jakarta/engine/packages.ts`, re-exported by `mappings.ts`. The budget is unchanged.
+
+### #51 — Node pinned as a dev dependency
+- **Date:** 2026-12-19 · **Who:** agent (anthropic/claude-sonnet-5-5)
+- **Context:** The Node on PATH is 20.9.0 and Angular 22 needs 22.22.3, 24.15.0 or later, so `npm run test:ci` failed in the orchestrator.
+- **Decision:** `node@24.24.0` (MIT, with `node-bin-setup`, ISC) is an exact devDependency. `npm run` puts `node_modules/.bin` first on PATH, so every script uses it, including CI, whose `setup-node` 26 now only runs npm. It is not a runtime dependency and ships nothing in the app.
+- **Caveat:** A clean install must run npm itself on Node 20.17 or later (preferably 24): npm on 20.9 skips the native optional bindings of the build tools. Upgrading the machine's Node removes that limit.
+- **Alternatives:** Upgrading the Node installed on the machine changes software outside the repository.
+- **Affects:** all subtasks.

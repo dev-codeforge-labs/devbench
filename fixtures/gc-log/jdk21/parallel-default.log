@@ -1,0 +1,92 @@
+[0.005s][info][gc] Using Parallel
+[0.091s][info][gc] GC(0) Pause Young (Allocation Failure) 15M->5M(61M) 3.251ms
+[0.100s][info][gc] GC(1) Pause Young (Allocation Failure) 21M->11M(77M) 4.689ms
+[0.112s][info][gc] GC(2) Pause Young (Allocation Failure) 43M->20M(77M) 5.068ms
+[0.124s][info][gc] GC(3) Pause Young (Allocation Failure) 52M->30M(109M) 5.510ms
+[0.145s][info][gc] GC(4) Pause Young (Allocation Failure) 93M->48M(112M) 9.293ms
+[0.162s][info][gc] GC(5) Pause Young (Allocation Failure) 112M->66M(99M) 7.840ms
+[0.174s][info][gc] GC(6) Pause Young (Allocation Failure) 99M->77M(111M) 6.087ms
+[0.186s][info][gc] GC(7) Pause Young (Allocation Failure) 109M->82M(114M) 6.956ms
+[0.199s][info][gc] GC(8) Pause Young (Allocation Failure) 111M->87M(121M) 7.906ms
+[0.262s][info][gc] GC(9) Pause Young (Allocation Failure) 116M->91M(128M) 7.614ms
+[0.309s][info][gc] GC(10) Pause Young (Allocation Failure) 120M->98M(146M) 41.802ms
+[0.322s][info][gc] GC(11) Pause Young (Allocation Failure) 127M->106M(155M) 6.430ms
+[0.340s][info][gc] GC(12) Pause Young (Allocation Failure) 135M->116M(163M) 8.891ms
+[0.356s][info][gc] GC(13) Pause Young (Allocation Failure) 145M->125M(173M) 6.026ms
+[0.370s][info][gc] GC(14) Pause Young (Allocation Failure) 154M->133M(181M) 5.393ms
+[0.382s][info][gc] GC(15) Pause Young (Allocation Failure) 162M->141M(189M) 5.738ms
+[0.397s][info][gc] GC(16) Pause Young (Allocation Failure) 170M->151M(198M) 8.520ms
+[0.409s][info][gc] GC(17) Pause Young (Allocation Failure) 180M->160M(208M) 5.274ms
+[0.424s][info][gc] GC(18) Pause Young (Allocation Failure) 189M->168M(216M) 6.554ms
+[0.461s][info][gc] GC(19) Pause Full (Ergonomics) 197M->77M(167M) 27.733ms
+[0.521s][info][gc] GC(20) Pause Young (Allocation Failure) 106M->88M(150M) 2.233ms
+[0.533s][info][gc] GC(21) Pause Young (Allocation Failure) 117M->96M(166M) 4.500ms
+[0.544s][info][gc] GC(22) Pause Young (Allocation Failure) 126M->105M(165M) 4.034ms
+[0.555s][info][gc] GC(23) Pause Young (Allocation Failure) 133M->113M(168M) 3.724ms
+[0.569s][info][gc] GC(24) Pause Young (Allocation Failure) 146M->123M(170M) 5.113ms
+[0.583s][info][gc] GC(25) Pause Young (Allocation Failure) 157M->134M(184M) 6.857ms
+[0.597s][info][gc] GC(26) Pause Young (Allocation Failure) 170M->143M(194M) 6.445ms
+[0.615s][info][gc] GC(27) Pause Young (Allocation Failure) 181M->155M(205M) 9.015ms
+[0.633s][info][gc] GC(28) Pause Young (Allocation Failure) 195M->166M(216M) 9.561ms
+[0.702s][info][gc] GC(29) Pause Young (Allocation Failure) 207M->180M(230M) 9.084ms
+[0.740s][info][gc] GC(30) Pause Full (Ergonomics) 223M->92M(191M) 25.328ms
+[0.753s][info][gc] GC(31) Pause Young (Allocation Failure) 135M->106M(191M) 3.116ms
+[0.769s][info][gc] GC(32) Pause Young (Allocation Failure) 150M->119M(192M) 4.933ms
+[0.782s][info][gc] GC(33) Pause Young (Allocation Failure) 163M->132M(192M) 5.553ms
+[0.797s][info][gc] GC(34) Pause Young (Allocation Failure) 174M->144M(195M) 6.048ms
+[0.813s][info][gc] GC(35) Pause Young (Allocation Failure) 188M->158M(208M) 8.099ms
+[0.826s][info][gc] GC(36) Pause Young (Allocation Failure) 203M->170M(222M) 6.523ms
+[0.912s][info][gc] GC(37) Pause Full (Ergonomics) 215M->99M(206M) 25.607ms
+[0.927s][info][gc] GC(38) Pause Young (Allocation Failure) 144M->113M(200M) 3.603ms
+[0.945s][info][gc] GC(39) Pause Young (Allocation Failure) 158M->127M(205M) 5.509ms
+[0.963s][info][gc] GC(40) Pause Young (Allocation Failure) 172M->140M(205M) 6.273ms
+[0.982s][info][gc] GC(41) Pause Young (Allocation Failure) 184M->154M(206M) 6.123ms
+[1.003s][info][gc] GC(42) Pause Young (Allocation Failure) 199M->166M(217M) 8.598ms
+[1.026s][info][gc] GC(43) Pause Young (Allocation Failure) 211M->180M(229M) 10.307ms
+[1.119s][info][gc] GC(44) Pause Full (Ergonomics) 226M->103M(214M) 28.940ms
+[1.135s][info][gc] GC(45) Pause Young (Allocation Failure) 149M->119M(215M) 3.167ms
+[1.152s][info][gc] GC(46) Pause Young (Allocation Failure) 164M->132M(210M) 5.458ms
+[1.167s][info][gc] GC(47) Pause Young (Allocation Failure) 178M->146M(214M) 5.988ms
+[1.182s][info][gc] GC(48) Pause Young (Allocation Failure) 190M->158M(214M) 6.045ms
+[1.208s][info][gc] GC(49) Pause Young (Allocation Failure) 204M->172M(223M) 13.039ms
+[1.252s][info][gc] GC(50) Pause Full (Ergonomics) 219M->106M(221M) 31.681ms
+[1.315s][info][gc] GC(51) Pause Young (Allocation Failure) 153M->121M(220M) 2.781ms
+[1.329s][info][gc] GC(52) Pause Young (Allocation Failure) 168M->135M(221M) 5.561ms
+[1.345s][info][gc] GC(53) Pause Young (Allocation Failure) 182M->150M(221M) 5.500ms
+[1.357s][info][gc] GC(54) Pause Young (Allocation Failure) 197M->162M(217M) 4.667ms
+[1.373s][info][gc] GC(55) Pause Young (Allocation Failure) 209M->176M(226M) 6.715ms
+[1.407s][info][gc] GC(56) Pause Full (Ergonomics) 223M->108M(227M) 24.189ms
+[1.421s][info][gc] GC(57) Pause Young (Allocation Failure) 155M->123M(226M) 3.010ms
+[1.488s][info][gc] GC(58) Pause Young (Allocation Failure) 170M->137M(227M) 5.946ms
+[1.504s][info][gc] GC(59) Pause Young (Allocation Failure) 184M->151M(228M) 5.935ms
+[1.521s][info][gc] GC(60) Pause Young (Allocation Failure) 199M->164M(228M) 5.693ms
+[1.542s][info][gc] GC(61) Pause Young (Allocation Failure) 212M->179M(230M) 7.372ms
+[1.582s][info][gc] GC(62) Pause Full (Ergonomics) 227M->109M(232M) 26.431ms
+[1.597s][info][gc] GC(63) Pause Young (Allocation Failure) 157M->125M(232M) 3.952ms
+[1.616s][info][gc] GC(64) Pause Young (Allocation Failure) 173M->138M(232M) 6.256ms
+[1.679s][info][gc] GC(65) Pause Young (Allocation Failure) 186M->153M(232M) 5.213ms
+[1.692s][info][gc] GC(66) Pause Young (Allocation Failure) 201M->167M(232M) 4.826ms
+[1.725s][info][gc] GC(67) Pause Full (Ergonomics) 214M->110M(237M) 23.258ms
+[1.738s][info][gc] GC(68) Pause Young (Allocation Failure) 158M->126M(237M) 3.307ms
+[1.758s][info][gc] GC(69) Pause Young (Allocation Failure) 174M->141M(237M) 8.239ms
+[1.791s][info][gc] GC(70) Pause Young (Allocation Failure) 189M->155M(236M) 8.863ms
+[1.869s][info][gc] GC(71) Pause Young (Allocation Failure) 203M->168M(237M) 6.073ms
+[1.908s][info][gc] GC(72) Pause Full (Ergonomics) 216M->111M(237M) 26.577ms
+[1.923s][info][gc] GC(73) Pause Young (Allocation Failure) 158M->127M(237M) 3.151ms
+[1.941s][info][gc] GC(74) Pause Young (Allocation Failure) 174M->140M(237M) 5.569ms
+[1.956s][info][gc] GC(75) Pause Young (Allocation Failure) 187M->154M(237M) 4.672ms
+[1.971s][info][gc] GC(76) Pause Young (Allocation Failure) 202M->169M(237M) 5.170ms
+[2.004s][info][gc] GC(77) Pause Full (Ergonomics) 215M->111M(237M) 22.975ms
+[2.068s][info][gc] GC(78) Pause Young (Allocation Failure) 159M->128M(237M) 2.959ms
+[2.085s][info][gc] GC(79) Pause Young (Allocation Failure) 176M->142M(237M) 5.897ms
+[2.101s][info][gc] GC(80) Pause Young (Allocation Failure) 188M->155M(237M) 6.509ms
+[2.117s][info][gc] GC(81) Pause Young (Allocation Failure) 203M->169M(237M) 6.112ms
+[2.152s][info][gc] GC(82) Pause Full (Ergonomics) 217M->111M(237M) 26.781ms
+[2.167s][info][gc] GC(83) Pause Young (Allocation Failure) 159M->127M(237M) 3.117ms
+[2.182s][info][gc] GC(84) Pause Young (Allocation Failure) 175M->140M(237M) 6.176ms
+[2.247s][info][gc] GC(85) Pause Young (Allocation Failure) 188M->155M(237M) 5.904ms
+[2.266s][info][gc] GC(86) Pause Young (Allocation Failure) 203M->169M(235M) 7.022ms
+[2.348s][info][gc] GC(87) Pause Full (Ergonomics) 217M->111M(237M) 41.604ms
+[2.365s][info][gc] GC(88) Pause Young (Allocation Failure) 159M->126M(237M) 3.722ms
+[2.385s][info][gc] GC(89) Pause Young (Allocation Failure) 174M->141M(237M) 6.951ms
+[2.405s][info][gc] GC(90) Pause Young (Allocation Failure) 189M->155M(237M) 5.609ms

@@ -1,0 +1,9 @@
+{
+  "tool": "java",
+  "toolVersion": "25.0.5.1",
+  "command": "docker run eclipse-temurin:25-jdk java -XX:+UseZGC -XX:-ZGenerational -Xms64m -Xmx256m -Xlog:gc*:file=/out/zgc.log:time,uptime,level,tags -cp /tmp/classes AllocationWorkload",
+  "skipped": true,
+  "reason": "OpenJDK 64-Bit Server VM warning: Ignoring option ZGenerational; support was removed in 24.0",
+  "producedAt": "2026-12-19T14:05:57.100Z",
+  "synthetic": false
+}

@@ -1,0 +1,7 @@
+{
+  "tool": "java",
+  "toolVersion": "25.0.5.1",
+  "command": "docker run --cpus=4 --memory=2g eclipse-temurin:25-jdk java -XX:+UseParallelGC -Xms64m -Xmx256m -Xlog:gc*:file=/out/parallel-full.log:time,uptime,level,tags -cp /tmp/classes AllocationWorkload full",
+  "producedAt": "2026-12-19T14:05:41.064Z",
+  "synthetic": false
+}

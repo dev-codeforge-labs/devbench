@@ -1,0 +1,7 @@
+{
+  "tool": "java",
+  "toolVersion": "17.0.21.1",
+  "command": "docker run --cpus=4 --memory=2g eclipse-temurin:17-jdk java -XX:+UseShenandoahGC -Xms64m -Xmx256m -Xlog:gc*:file=/out/shenandoah.log:time,uptime,level,tags -cp /tmp/classes AllocationWorkload",
+  "producedAt": "2026-12-19T14:03:10.057Z",
+  "synthetic": false
+}

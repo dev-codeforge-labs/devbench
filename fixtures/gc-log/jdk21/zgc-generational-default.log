@@ -1,0 +1,434 @@
+[0.015s][info][gc] Using The Z Garbage Collector
+[0.114s][info][gc] GC(0) Major Collection (Warmup)
+[0.149s][info][gc] GC(0) Major Collection (Warmup) 26M(10%)->96M(38%) 0.036s
+[0.151s][info][gc] GC(1) Major Collection (Warmup)
+[0.194s][info][gc] GC(2) Minor Collection (Allocation Rate)
+[0.211s][info][gc] GC(2) Minor Collection (Allocation Rate) 160M(62%)->114M(45%) 0.017s
+[0.212s][info][gc] GC(1) Major Collection (Warmup) 100M(39%)->120M(47%) 0.061s
+[0.214s][info][gc] GC(3) Major Collection (Warmup)
+[0.235s][info][gc] GC(4) Minor Collection (Allocation Rate)
+[0.247s][info][gc] GC(4) Minor Collection (Allocation Rate) 166M(65%)->106M(41%) 0.012s
+[0.268s][info][gc] GC(5) Minor Collection (Allocation Rate)
+[0.275s][info][gc] GC(5) Minor Collection (Allocation Rate) 106M(41%)->100M(39%) 0.007s
+[0.275s][info][gc] GC(3) Major Collection (Warmup) 130M(51%)->100M(39%) 0.062s
+[0.289s][info][gc] GC(6) Major Collection (Allocation Rate)
+[0.300s][info][gc] GC(7) Minor Collection (Allocation Rate)
+[0.315s][info][gc] GC(7) Minor Collection (Allocation Rate) 154M(60%)->168M(66%) 0.015s
+[0.339s][info][gc] GC(8) Minor Collection (Allocation Rate)
+[0.370s][info][gc] GC(8) Minor Collection (Allocation Rate) 220M(86%)->188M(73%) 0.031s
+[0.406s][info][gc] GC(9) Minor Collection (Allocation Stall)
+[0.413s][info][gc] Allocation Stall (main) 21.690ms
+[0.423s][info][gc] GC(9) Minor Collection (Allocation Stall) 256M(100%)->182M(71%) 0.017s
+[0.424s][info][gc] GC(6) Major Collection (Allocation Rate) 108M(42%)->186M(73%) 0.135s
+[0.425s][info][gc] GC(10) Minor Collection (Allocation Rate)
+[0.443s][info][gc] GC(10) Minor Collection (Allocation Rate) 194M(76%)->190M(74%) 0.018s
+[0.444s][info][gc] GC(11) Minor Collection (Allocation Rate)
+[0.451s][info][gc] GC(11) Minor Collection (Allocation Rate) 190M(74%)->166M(65%) 0.007s
+[0.452s][info][gc] GC(12) Major Collection (Allocation Rate)
+[0.462s][info][gc] GC(13) Minor Collection (Allocation Rate)
+[0.466s][info][gc] GC(13) Minor Collection (Allocation Rate) 166M(65%)->122M(48%) 0.004s
+[0.499s][info][gc] GC(12) Major Collection (Allocation Rate) 166M(65%)->140M(55%) 0.048s
+[0.503s][info][gc] GC(14) Major Collection (Allocation Rate)
+[0.518s][info][gc] GC(15) Minor Collection (Allocation Rate)
+[0.536s][info][gc] GC(15) Minor Collection (Allocation Rate) 182M(71%)->216M(84%) 0.018s
+[0.537s][info][gc] GC(16) Minor Collection (Allocation Rate)
+[0.553s][info][gc] GC(16) Minor Collection (Allocation Rate) 218M(85%)->214M(84%) 0.016s
+[0.576s][info][gc] GC(17) Minor Collection (Allocation Rate)
+[0.577s][info][gc] Allocation Stall (main) 13.281ms
+[0.580s][info][gc] Allocation Stall (main) 1.244ms
+[0.586s][info][gc] Allocation Stall (main) 3.533ms
+[0.594s][info][gc] GC(17) Minor Collection (Allocation Rate) 256M(100%)->208M(81%) 0.018s
+[0.595s][info][gc] GC(14) Major Collection (Allocation Rate) 158M(62%)->212M(83%) 0.092s
+[0.596s][info][gc] GC(18) Minor Collection (Allocation Rate)
+[0.610s][info][gc] GC(18) Minor Collection (Allocation Rate) 218M(85%)->238M(93%) 0.014s
+[0.611s][info][gc] GC(19) Major Collection (Allocation Rate)
+[0.621s][info][gc] GC(20) Minor Collection (Allocation Rate)
+[0.624s][info][gc] GC(20) Minor Collection (Allocation Rate) 208M(81%)->148M(58%) 0.003s
+[0.624s][info][gc] GC(21) Minor Collection (Allocation Rate)
+[0.628s][info][gc] GC(21) Minor Collection (Allocation Rate) 148M(58%)->148M(58%) 0.004s
+[0.646s][info][gc] GC(22) Minor Collection (Allocation Rate)
+[0.653s][info][gc] GC(22) Minor Collection (Allocation Rate) 148M(58%)->128M(50%) 0.007s
+[0.657s][info][gc] GC(19) Major Collection (Allocation Rate) 246M(96%)->116M(45%) 0.046s
+[0.665s][info][gc] GC(23) Major Collection (Allocation Rate)
+[0.676s][info][gc] GC(24) Minor Collection (Allocation Rate)
+[0.688s][info][gc] GC(24) Minor Collection (Allocation Rate) 170M(66%)->192M(75%) 0.012s
+[0.689s][info][gc] GC(25) Minor Collection (Allocation Rate)
+[0.702s][info][gc] GC(25) Minor Collection (Allocation Rate) 200M(78%)->216M(84%) 0.013s
+[0.723s][info][gc] GC(26) Minor Collection (Allocation Rate)
+[0.724s][info][gc] Allocation Stall (main) 13.533ms
+[0.730s][info][gc] Allocation Stall (main) 4.884ms
+[0.736s][info][gc] GC(26) Minor Collection (Allocation Rate) 256M(100%)->212M(83%) 0.013s
+[0.737s][info][gc] GC(23) Major Collection (Allocation Rate) 134M(52%)->218M(85%) 0.072s
+[0.738s][info][gc] GC(27) Minor Collection (Allocation Rate)
+[0.751s][info][gc] GC(27) Minor Collection (Allocation Rate) 220M(86%)->240M(94%) 0.013s
+[0.751s][info][gc] GC(28) Major Collection (Allocation Rate)
+[0.756s][info][gc] Allocation Stall (main) 2.141ms
+[0.757s][info][gc] Relocation Stall (main) 0.140ms
+[0.760s][info][gc] GC(29) Minor Collection (Allocation Stall)
+[0.770s][info][gc] GC(28) O: Relocation Stall (ZWorkerOld#0) 0.218ms
+[0.770s][info][gc] Allocation Stall (main) 1.507ms
+[0.772s][info][gc] GC(29) Minor Collection (Allocation Stall) 230M(90%)->244M(95%) 0.012s
+[0.773s][info][gc] GC(30) Minor Collection (Allocation Rate)
+[0.780s][info][gc] Allocation Stall (main) 3.814ms
+[0.785s][info][gc] GC(30) Minor Collection (Allocation Rate) 248M(97%)->208M(81%) 0.013s
+[0.786s][info][gc] GC(31) Minor Collection (Allocation Rate)
+[0.792s][info][gc] GC(31) Minor Collection (Allocation Rate) 216M(84%)->194M(76%) 0.006s
+[0.813s][info][gc] GC(32) Minor Collection (Allocation Rate)
+[0.822s][info][gc] GC(32) Minor Collection (Allocation Rate) 194M(76%)->172M(67%) 0.009s
+[0.823s][info][gc] GC(33) Minor Collection (Allocation Rate)
+[0.833s][info][gc] GC(33) Minor Collection (Allocation Rate) 170M(66%)->160M(62%) 0.009s
+[0.833s][info][gc] GC(28) Major Collection (Allocation Rate) 244M(95%)->160M(62%) 0.082s
+[0.837s][info][gc] GC(34) Major Collection (Allocation Rate)
+[0.849s][info][gc] GC(35) Minor Collection (Allocation Rate)
+[0.865s][info][gc] GC(35) Minor Collection (Allocation Rate) 206M(80%)->228M(89%) 0.016s
+[0.866s][info][gc] GC(36) Minor Collection (Allocation Rate)
+[0.881s][info][gc] GC(36) Minor Collection (Allocation Rate) 232M(91%)->222M(87%) 0.014s
+[0.881s][info][gc] GC(37) Minor Collection (Allocation Rate)
+[0.891s][info][gc] Allocation Stall (main) 0.973ms
+[0.900s][info][gc] GC(37) Minor Collection (Allocation Rate) 226M(88%)->240M(94%) 0.018s
+[0.924s][info][gc] GC(38) Minor Collection (Allocation Rate)
+[0.925s][info][gc] Allocation Stall (main) 18.929ms
+[0.929s][info][gc] Allocation Stall (main) 0.347ms
+[0.932s][info][gc] Allocation Stall (main) 0.394ms
+[0.934s][info][gc] Allocation Stall (main) 0.456ms
+[0.940s][info][gc] Allocation Stall (main) 5.158ms
+[0.952s][info][gc] GC(38) Minor Collection (Allocation Rate) 256M(100%)->226M(88%) 0.027s
+[0.953s][info][gc] GC(34) Major Collection (Allocation Rate) 162M(63%)->228M(89%) 0.117s
+[0.956s][info][gc] GC(39) Major Collection (Allocation Rate)
+[0.968s][info][gc] Allocation Stall (main) 4.016ms
+[0.975s][info][gc] GC(40) Minor Collection (Allocation Stall)
+[0.983s][info][gc] Allocation Stall (main) 3.454ms
+[0.987s][info][gc] GC(40) Minor Collection (Allocation Stall) 246M(96%)->246M(96%) 0.012s
+[0.988s][info][gc] GC(41) Minor Collection (Allocation Rate)
+[0.995s][info][gc] Allocation Stall (main) 3.303ms
+[1.000s][info][gc] GC(41) Minor Collection (Allocation Rate) 250M(98%)->204M(80%) 0.013s
+[1.001s][info][gc] GC(42) Minor Collection (Allocation Rate)
+[1.013s][info][gc] GC(42) Minor Collection (Allocation Rate) 208M(81%)->224M(88%) 0.012s
+[1.014s][info][gc] GC(43) Minor Collection (Allocation Rate)
+[1.024s][info][gc] GC(43) Minor Collection (Allocation Rate) 226M(88%)->228M(89%) 0.010s
+[1.045s][info][gc] GC(44) Minor Collection (Allocation Rate)
+[1.057s][info][gc] GC(44) Minor Collection (Allocation Rate) 228M(89%)->200M(78%) 0.011s
+[1.058s][info][gc] GC(45) Minor Collection (Allocation Rate)
+[1.069s][info][gc] GC(45) Minor Collection (Allocation Rate) 198M(77%)->184M(72%) 0.011s
+[1.069s][info][gc] GC(39) Major Collection (Allocation Rate) 236M(92%)->184M(72%) 0.114s
+[1.074s][info][gc] GC(46) Major Collection (Allocation Rate)
+[1.086s][info][gc] GC(47) Minor Collection (Allocation Rate)
+[1.099s][info][gc] GC(47) Minor Collection (Allocation Rate) 224M(88%)->242M(95%) 0.013s
+[1.101s][info][gc] GC(48) Minor Collection (Allocation Rate)
+[1.109s][info][gc] Allocation Stall (main) 3.981ms
+[1.113s][info][gc] GC(48) Minor Collection (Allocation Rate) 248M(97%)->244M(95%) 0.012s
+[1.114s][info][gc] GC(49) Minor Collection (Allocation Rate)
+[1.126s][info][gc] GC(49) Minor Collection (Allocation Rate) 246M(96%)->224M(88%) 0.012s
+[1.148s][info][gc] GC(50) Minor Collection (Allocation Rate)
+[1.149s][info][gc] Relocation Stall (main) 0.241ms
+[1.149s][info][gc] Allocation Stall (main) 11.340ms
+[1.151s][info][gc] Allocation Stall (main) 0.528ms
+[1.153s][info][gc] Allocation Stall (main) 0.088ms
+[1.156s][info][gc] Allocation Stall (main) 0.362ms
+[1.157s][info][gc] Relocation Stall (main) 0.305ms
+[1.159s][info][gc] Allocation Stall (main) 0.796ms
+[1.162s][info][gc] Allocation Stall (main) 1.339ms
+[1.168s][info][gc] GC(50) Minor Collection (Allocation Rate) 256M(100%)->226M(88%) 0.020s
+[1.169s][info][gc] GC(51) Minor Collection (Allocation Rate)
+[1.180s][info][gc] Allocation Stall (main) 0.903ms
+[1.182s][info][gc] Allocation Stall (main) 0.658ms
+[1.184s][info][gc] GC(51) Minor Collection (Allocation Rate) 230M(90%)->244M(95%) 0.014s
+[1.185s][info][gc] GC(46) Major Collection (Allocation Rate) 200M(78%)->244M(95%) 0.111s
+[1.185s][info][gc] GC(52) Major Collection (Allocation Rate)
+[1.192s][info][gc] Allocation Stall (main) 4.056ms
+[1.194s][info][gc] GC(53) Minor Collection (Allocation Stall)
+[1.204s][info][gc] Allocation Stall (main) 3.562ms
+[1.204s][info][gc] GC(52) O: Relocation Stall (ZWorkerOld#0) 0.230ms
+[1.204s][info][gc] GC(53) Minor Collection (Allocation Stall) 242M(95%)->252M(98%) 0.010s
+[1.205s][info][gc] GC(54) Minor Collection (Allocation Rate)
+[1.212s][info][gc] Allocation Stall (main) 5.598ms
+[1.214s][info][gc] GC(54) Minor Collection (Allocation Rate) 252M(98%)->252M(98%) 0.009s
+[1.215s][info][gc] GC(55) Minor Collection (Allocation Rate)
+[1.216s][info][gc] Allocation Stall (main) 1.196ms
+[1.222s][info][gc] GC(55) Minor Collection (Allocation Rate) 256M(100%)->204M(80%) 0.007s
+[1.223s][info][gc] GC(56) Minor Collection (Allocation Rate)
+[1.232s][info][gc] GC(56) Minor Collection (Allocation Rate) 208M(81%)->222M(87%) 0.009s
+[1.233s][info][gc] GC(57) Minor Collection (Allocation Rate)
+[1.241s][info][gc] GC(57) Minor Collection (Allocation Rate) 226M(88%)->236M(92%) 0.009s
+[1.266s][info][gc] GC(58) Minor Collection (Allocation Rate)
+[1.278s][info][gc] GC(58) Minor Collection (Allocation Rate) 250M(98%)->198M(77%) 0.012s
+[1.280s][info][gc] GC(59) Minor Collection (Allocation Rate)
+[1.290s][info][gc] GC(59) Minor Collection (Allocation Rate) 198M(77%)->188M(73%) 0.010s
+[1.290s][info][gc] GC(52) Major Collection (Allocation Rate) 246M(96%)->188M(73%) 0.105s
+[1.296s][info][gc] GC(60) Major Collection (Allocation Rate)
+[1.307s][info][gc] GC(61) Minor Collection (Allocation Rate)
+[1.316s][info][gc] Allocation Stall (main) 0.086ms
+[1.318s][info][gc] GC(61) Minor Collection (Allocation Rate) 230M(90%)->236M(92%) 0.012s
+[1.319s][info][gc] GC(62) Minor Collection (Allocation Rate)
+[1.326s][info][gc] Allocation Stall (main) 2.229ms
+[1.328s][info][gc] GC(62) Minor Collection (Allocation Rate) 242M(95%)->238M(93%) 0.009s
+[1.329s][info][gc] GC(63) Minor Collection (Allocation Rate)
+[1.338s][info][gc] GC(63) Minor Collection (Allocation Rate) 238M(93%)->232M(91%) 0.009s
+[1.339s][info][gc] GC(64) Minor Collection (Allocation Rate)
+[1.348s][info][gc] GC(64) Minor Collection (Allocation Rate) 240M(94%)->246M(96%) 0.009s
+[1.348s][info][gc] GC(65) Minor Collection (Allocation Rate)
+[1.353s][info][gc] Allocation Stall (main) 2.059ms
+[1.355s][info][gc] GC(65) Minor Collection (Allocation Rate) 246M(96%)->238M(93%) 0.007s
+[1.374s][info][gc] GC(66) Minor Collection (Allocation Rate)
+[1.374s][info][gc] Allocation Stall (main) 15.483ms
+[1.377s][info][gc] Allocation Stall (main) 0.003ms
+[1.380s][info][gc] Allocation Stall (main) 1.204ms
+[1.382s][info][gc] Allocation Stall (main) 0.231ms
+[1.384s][info][gc] Allocation Stall (main) 0.565ms
+[1.388s][info][gc] GC(66) Minor Collection (Allocation Rate) 256M(100%)->250M(98%) 0.015s
+[1.389s][info][gc] GC(67) Minor Collection (Allocation Rate)
+[1.396s][info][gc] Allocation Stall (main) 0.267ms
+[1.397s][info][gc] Allocation Stall (main) 0.918ms
+[1.398s][info][gc] GC(67) Minor Collection (Allocation Rate) 250M(98%)->242M(95%) 0.010s
+[1.399s][info][gc] GC(60) Major Collection (Allocation Rate) 190M(74%)->242M(95%) 0.103s
+[1.399s][info][gc] GC(68) Major Collection (Allocation Rate)
+[1.404s][info][gc] Allocation Stall (main) 2.684ms
+[1.405s][info][gc] GC(69) Minor Collection (Allocation Stall)
+[1.412s][info][gc] GC(68) O: Relocation Stall (ZWorkerOld#0) 0.094ms
+[1.413s][info][gc] Allocation Stall (main) 2.759ms
+[1.413s][info][gc] GC(69) Minor Collection (Allocation Stall) 246M(96%)->252M(98%) 0.008s
+[1.414s][info][gc] GC(70) Minor Collection (Allocation Rate)
+[1.418s][info][gc] Allocation Stall (main) 2.689ms
+[1.419s][info][gc] GC(70) Minor Collection (Allocation Rate) 256M(100%)->186M(73%) 0.005s
+[1.438s][info][gc] GC(71) Minor Collection (Allocation Rate)
+[1.464s][info][gc] Allocation Stall (main) 1.638ms
+[1.469s][info][gc] Allocation Stall (main) 0.165ms
+[1.471s][info][gc] Allocation Stall (main) 0.351ms
+[1.474s][info][gc] Allocation Stall (main) 0.096ms
+[1.482s][info][gc] Allocation Stall (main) 3.008ms
+[1.495s][info][gc] GC(71) Minor Collection (Allocation Rate) 248M(97%)->214M(84%) 0.057s
+[1.501s][info][gc] GC(72) Minor Collection (Allocation Rate)
+[1.521s][info][gc] GC(72) Minor Collection (Allocation Rate) 210M(82%)->184M(72%) 0.021s
+[1.522s][info][gc] GC(68) Major Collection (Allocation Rate) 244M(95%)->184M(72%) 0.123s
+[1.544s][info][gc] GC(73) Major Collection (Allocation Rate)
+[1.554s][info][gc] GC(74) Minor Collection (Allocation Rate)
+[1.567s][info][gc] GC(74) Minor Collection (Allocation Rate) 214M(84%)->234M(91%) 0.013s
+[1.568s][info][gc] GC(75) Minor Collection (Allocation Rate)
+[1.577s][info][gc] Allocation Stall (main) 3.823ms
+[1.579s][info][gc] GC(75) Minor Collection (Allocation Rate) 238M(93%)->234M(91%) 0.011s
+[1.580s][info][gc] GC(76) Minor Collection (Allocation Rate)
+[1.593s][info][gc] GC(76) Minor Collection (Allocation Rate) 236M(92%)->230M(90%) 0.013s
+[1.594s][info][gc] GC(77) Minor Collection (Allocation Rate)
+[1.604s][info][gc] GC(77) Minor Collection (Allocation Rate) 236M(92%)->230M(90%) 0.010s
+[1.605s][info][gc] GC(78) Minor Collection (Allocation Rate)
+[1.614s][info][gc] Allocation Stall (main) 0.827ms
+[1.615s][info][gc] Allocation Stall (main) 0.203ms
+[1.618s][info][gc] GC(78) Minor Collection (Allocation Rate) 234M(91%)->246M(96%) 0.012s
+[1.618s][info][gc] GC(79) Minor Collection (Allocation Rate)
+[1.624s][info][gc] Allocation Stall (main) 1.881ms
+[1.625s][info][gc] Relocation Stall (main) 0.197ms
+[1.627s][info][gc] GC(79) Minor Collection (Allocation Rate) 250M(98%)->244M(95%) 0.009s
+[1.648s][info][gc] GC(80) Minor Collection (Allocation Rate)
+[1.648s][info][gc] Allocation Stall (main) 16.390ms
+[1.652s][info][gc] Allocation Stall (main) 2.124ms
+[1.655s][info][gc] Allocation Stall (main) 0.249ms
+[1.657s][info][gc] Allocation Stall (main) 0.099ms
+[1.662s][info][gc] GC(80) Minor Collection (Allocation Rate) 256M(100%)->248M(97%) 0.015s
+[1.663s][info][gc] GC(73) Major Collection (Allocation Rate) 186M(73%)->252M(98%) 0.120s
+[1.664s][info][gc] GC(81) Major Collection (Allocation Rate)
+[1.668s][info][gc] Allocation Stall (main) 3.180ms
+[1.669s][info][gc] Relocation Stall (main) 0.244ms
+[1.670s][info][gc] GC(82) Minor Collection (Allocation Stall)
+[1.679s][info][gc] GC(81) O: Relocation Stall (ZWorkerOld#0) 0.116ms
+[1.679s][info][gc] GC(82) Minor Collection (Allocation Stall) 244M(95%)->254M(99%) 0.009s
+[1.680s][info][gc] GC(83) Minor Collection (Allocation Stall)
+[1.684s][info][gc] Allocation Stall (main) 8.522ms
+[1.685s][info][gc] GC(83) Minor Collection (Allocation Stall) 254M(99%)->182M(71%) 0.005s
+[1.705s][info][gc] GC(84) Minor Collection (Allocation Rate)
+[1.716s][info][gc] Allocation Stall (main) 1.501ms
+[1.724s][info][gc] GC(84) Minor Collection (Allocation Rate) 252M(98%)->212M(83%) 0.019s
+[1.725s][info][gc] GC(85) Minor Collection (Allocation Rate)
+[1.740s][info][gc] GC(85) Minor Collection (Allocation Rate) 214M(84%)->186M(73%) 0.015s
+[1.741s][info][gc] GC(81) Major Collection (Allocation Rate) 256M(100%)->186M(73%) 0.076s
+[1.751s][info][gc] GC(86) Major Collection (Allocation Rate)
+[1.761s][info][gc] GC(87) Minor Collection (Allocation Rate)
+[1.769s][info][gc] GC(87) Minor Collection (Allocation Rate) 186M(73%)->186M(73%) 0.008s
+[1.770s][info][gc] GC(88) Minor Collection (Allocation Rate)
+[1.773s][info][gc] GC(88) Minor Collection (Allocation Rate) 186M(73%)->148M(58%) 0.004s
+[1.794s][info][gc] GC(89) Minor Collection (Allocation Rate)
+[1.814s][info][gc] GC(89) Minor Collection (Allocation Rate) 218M(85%)->218M(85%) 0.020s
+[1.814s][info][gc] GC(86) Major Collection (Allocation Rate) 186M(73%)->222M(87%) 0.064s
+[1.816s][info][gc] GC(90) Minor Collection (Allocation Rate)
+[1.827s][info][gc] Allocation Stall (main) 1.407ms
+[1.831s][info][gc] GC(90) Minor Collection (Allocation Rate) 226M(88%)->228M(89%) 0.015s
+[1.832s][info][gc] GC(91) Major Collection (Allocation Rate)
+[1.840s][info][gc] Relocation Stall (main) 0.455ms
+[1.844s][info][gc] GC(92) Minor Collection (Allocation Rate)
+[1.851s][info][gc] Allocation Stall (main) 1.050ms
+[1.852s][info][gc] Relocation Stall (main) 0.227ms
+[1.852s][info][gc] GC(91) O: Relocation Stall (ZWorkerOld#0) 0.266ms
+[1.853s][info][gc] GC(92) Minor Collection (Allocation Rate) 242M(95%)->244M(95%) 0.009s
+[1.854s][info][gc] GC(93) Minor Collection (Allocation Rate)
+[1.858s][info][gc] Allocation Stall (main) 1.087ms
+[1.863s][info][gc] GC(93) Minor Collection (Allocation Rate) 244M(95%)->214M(84%) 0.009s
+[1.864s][info][gc] GC(94) Minor Collection (Allocation Rate)
+[1.873s][info][gc] GC(94) Minor Collection (Allocation Rate) 216M(84%)->226M(88%) 0.009s
+[1.874s][info][gc] GC(95) Minor Collection (Allocation Rate)
+[1.888s][info][gc] GC(95) Minor Collection (Allocation Rate) 228M(89%)->252M(98%) 0.013s
+[1.889s][info][gc] GC(96) Minor Collection (Allocation Rate)
+[1.896s][info][gc] Allocation Stall (main) 5.589ms
+[1.897s][info][gc] Allocation Stall (main) 0.465ms
+[1.899s][info][gc] GC(96) Minor Collection (Allocation Rate) 254M(99%)->232M(91%) 0.010s
+[1.900s][info][gc] GC(97) Minor Collection (Allocation Rate)
+[1.908s][info][gc] Allocation Stall (main) 1.366ms
+[1.908s][info][gc] GC(97) Minor Collection (Allocation Rate) 234M(91%)->254M(99%) 0.008s
+[1.909s][info][gc] GC(98) Minor Collection (Allocation Stall)
+[1.915s][info][gc] Allocation Stall (main) 6.383ms
+[1.916s][info][gc] GC(98) Minor Collection (Allocation Stall) 256M(100%)->244M(95%) 0.007s
+[1.917s][info][gc] GC(99) Minor Collection (Allocation Rate)
+[1.923s][info][gc] GC(99) Minor Collection (Allocation Rate) 244M(95%)->256M(100%) 0.006s
+[1.923s][info][gc] GC(100) Minor Collection (Allocation Stall)
+[1.929s][info][gc] Allocation Stall (main) 7.613ms
+[1.929s][info][gc] GC(100) Minor Collection (Allocation Stall) 256M(100%)->252M(98%) 0.006s
+[1.982s][info][gc] GC(101) Minor Collection (Allocation Rate)
+[2.006s][info][gc] Allocation Stall (main) 0.194ms
+[2.009s][info][gc] Allocation Stall (main) 0.591ms
+[2.011s][info][gc] Allocation Stall (main) 0.831ms
+[2.012s][info][gc] GC(101) Minor Collection (Allocation Rate) 242M(95%)->254M(99%) 0.030s
+[2.012s][info][gc] GC(102) Minor Collection (Allocation Rate)
+[2.015s][info][gc] Allocation Stall (main) 0.298ms
+[2.018s][info][gc] Allocation Stall (main) 1.598ms
+[2.019s][info][gc] GC(102) Minor Collection (Allocation Rate) 254M(99%)->244M(95%) 0.006s
+[2.019s][info][gc] GC(91) Major Collection (Allocation Rate) 232M(91%)->248M(97%) 0.188s
+[2.020s][info][gc] GC(103) Major Collection (Allocation Rate)
+[2.023s][info][gc] Allocation Stall (main) 1.971ms
+[2.024s][info][gc] GC(104) Minor Collection (Allocation Stall)
+[2.029s][info][gc] GC(103) O: Relocation Stall (ZWorkerOld#0) 0.079ms
+[2.030s][info][gc] Allocation Stall (main) 4.577ms
+[2.030s][info][gc] GC(104) Minor Collection (Allocation Stall) 248M(97%)->254M(99%) 0.006s
+[2.031s][info][gc] GC(105) Minor Collection (Allocation Rate)
+[2.035s][info][gc] Allocation Stall (main) 3.571ms
+[2.036s][info][gc] GC(105) Minor Collection (Allocation Rate) 256M(100%)->188M(73%) 0.004s
+[2.036s][info][gc] GC(106) Minor Collection (Allocation Rate)
+[2.042s][info][gc] GC(106) Minor Collection (Allocation Rate) 190M(74%)->208M(81%) 0.006s
+[2.043s][info][gc] GC(107) Minor Collection (Allocation Rate)
+[2.051s][info][gc] GC(107) Minor Collection (Allocation Rate) 212M(83%)->220M(86%) 0.008s
+[2.052s][info][gc] GC(108) Minor Collection (Allocation Rate)
+[2.059s][info][gc] GC(108) Minor Collection (Allocation Rate) 226M(88%)->236M(92%) 0.007s
+[2.060s][info][gc] GC(109) Minor Collection (Allocation Rate)
+[2.065s][info][gc] Allocation Stall (main) 0.635ms
+[2.068s][info][gc] GC(109) Minor Collection (Allocation Rate) 242M(95%)->242M(95%) 0.008s
+[2.069s][info][gc] GC(110) Minor Collection (Allocation Rate)
+[2.073s][info][gc] Allocation Stall (main) 2.188ms
+[2.075s][info][gc] GC(110) Minor Collection (Allocation Rate) 246M(96%)->242M(95%) 0.006s
+[2.075s][info][gc] GC(111) Minor Collection (Allocation Rate)
+[2.082s][info][gc] Allocation Stall (main) 2.666ms
+[2.083s][info][gc] GC(111) Minor Collection (Allocation Rate) 244M(95%)->248M(97%) 0.008s
+[2.084s][info][gc] GC(112) Minor Collection (Allocation Rate)
+[2.088s][info][gc] Allocation Stall (main) 3.130ms
+[2.088s][info][gc] GC(112) Minor Collection (Allocation Rate) 252M(98%)->250M(98%) 0.005s
+[2.106s][info][gc] GC(113) Minor Collection (Allocation Rate)
+[2.106s][info][gc] Allocation Stall (main) 16.333ms
+[2.112s][info][gc] Allocation Stall (main) 1.029ms
+[2.117s][info][gc] Allocation Stall (main) 0.198ms
+[2.120s][info][gc] Allocation Stall (main) 0.297ms
+[2.121s][info][gc] GC(113) Minor Collection (Allocation Rate) 256M(100%)->254M(99%) 0.015s
+[2.121s][info][gc] GC(114) Minor Collection (Allocation Rate)
+[2.127s][info][gc] Allocation Stall (main) 1.329ms
+[2.130s][info][gc] Allocation Stall (main) 0.849ms
+[2.132s][info][gc] Allocation Stall (main) 0.271ms
+[2.133s][info][gc] GC(114) Minor Collection (Allocation Rate) 252M(98%)->242M(95%) 0.012s
+[2.134s][info][gc] GC(115) Minor Collection (Allocation Rate)
+[2.141s][info][gc] Allocation Stall (main) 1.404ms
+[2.142s][info][gc] GC(115) Minor Collection (Allocation Rate) 244M(95%)->248M(97%) 0.008s
+[2.143s][info][gc] GC(103) Major Collection (Allocation Rate) 252M(98%)->248M(97%) 0.123s
+[2.144s][info][gc] GC(116) Major Collection (Allocation Rate)
+[2.148s][info][gc] Allocation Stall (main) 3.073ms
+[2.149s][info][gc] GC(117) Minor Collection (Allocation Stall)
+[2.155s][info][gc] GC(116) O: Relocation Stall (ZWorkerOld#0) 0.072ms
+[2.156s][info][gc] GC(117) Minor Collection (Allocation Stall) 242M(95%)->256M(100%) 0.006s
+[2.156s][info][gc] Allocation Stall (main) 2.075ms
+[2.156s][info][gc] GC(118) Minor Collection (Allocation Rate)
+[2.163s][info][gc] Allocation Stall (main) 6.272ms
+[2.165s][info][gc] GC(118) Minor Collection (Allocation Rate) 256M(100%)->250M(98%) 0.008s
+[2.165s][info][gc] GC(119) Minor Collection (Allocation Rate)
+[2.168s][info][gc] Allocation Stall (main) 0.917ms
+[2.173s][info][gc] GC(119) Minor Collection (Allocation Rate) 252M(98%)->202M(79%) 0.008s
+[2.174s][info][gc] GC(120) Minor Collection (Allocation Rate)
+[2.184s][info][gc] GC(120) Minor Collection (Allocation Rate) 206M(80%)->220M(86%) 0.010s
+[2.205s][info][gc] GC(121) Minor Collection (Allocation Rate)
+[2.219s][info][gc] GC(121) Minor Collection (Allocation Rate) 248M(97%)->194M(76%) 0.014s
+[2.220s][info][gc] GC(122) Minor Collection (Allocation Rate)
+[2.235s][info][gc] GC(122) Minor Collection (Allocation Rate) 192M(75%)->182M(71%) 0.014s
+[2.236s][info][gc] GC(123) Minor Collection (Allocation Rate)
+[2.247s][info][gc] GC(123) Minor Collection (Allocation Rate) 180M(70%)->184M(72%) 0.011s
+[2.248s][info][gc] GC(116) Major Collection (Allocation Rate) 252M(98%)->188M(73%) 0.104s
+[2.250s][info][gc] GC(124) Major Collection (Allocation Rate)
+[2.267s][info][gc] GC(125) Minor Collection (Allocation Rate)
+[2.282s][info][gc] Allocation Stall (main) 1.253ms
+[2.285s][info][gc] GC(125) Minor Collection (Allocation Rate) 224M(88%)->236M(92%) 0.018s
+[2.286s][info][gc] GC(126) Minor Collection (Allocation Rate)
+[2.302s][info][gc] Allocation Stall (main) 5.437ms
+[2.311s][info][gc] GC(126) Minor Collection (Allocation Rate) 236M(92%)->220M(86%) 0.026s
+[2.313s][info][gc] GC(127) Minor Collection (Allocation Rate)
+[2.329s][info][gc] GC(127) Minor Collection (Allocation Rate) 226M(88%)->238M(93%) 0.017s
+[2.331s][info][gc] GC(128) Minor Collection (Allocation Rate)
+[2.339s][info][gc] Allocation Stall (main) 3.140ms
+[2.341s][info][gc] Allocation Stall (main) 0.733ms
+[2.346s][info][gc] GC(128) Minor Collection (Allocation Rate) 240M(94%)->238M(93%) 0.016s
+[2.372s][info][gc] GC(129) Minor Collection (Allocation Rate)
+[2.373s][info][gc] Allocation Stall (main) 19.334ms
+[2.377s][info][gc] Allocation Stall (main) 1.791ms
+[2.382s][info][gc] Allocation Stall (main) 0.789ms
+[2.390s][info][gc] Allocation Stall (main) 1.525ms
+[2.395s][info][gc] Allocation Stall (main) 3.350ms
+[2.399s][info][gc] GC(129) Minor Collection (Allocation Rate) 256M(100%)->242M(95%) 0.027s
+[2.400s][info][gc] GC(124) Major Collection (Allocation Rate) 196M(77%)->242M(95%) 0.150s
+[2.402s][info][gc] GC(130) Major Collection (Allocation Rate)
+[2.413s][info][gc] Allocation Stall (main) 7.604ms
+[2.415s][info][gc] GC(131) Minor Collection (Allocation Stall)
+[2.427s][info][gc] GC(130) O: Relocation Stall (ZWorkerOld#0) 0.238ms
+[2.427s][info][gc] Allocation Stall (main) 6.455ms
+[2.428s][info][gc] GC(131) Minor Collection (Allocation Stall) 244M(95%)->252M(98%) 0.013s
+[2.429s][info][gc] GC(132) Minor Collection (Allocation Rate)
+[2.439s][info][gc] Allocation Stall (main) 6.216ms
+[2.439s][info][gc] GC(130) O: Relocation Stall (ZWorkerOld#0) 0.350ms
+[2.440s][info][gc] GC(132) Minor Collection (Allocation Rate) 252M(98%)->250M(98%) 0.010s
+[2.442s][info][gc] GC(133) Minor Collection (Allocation Rate)
+[2.449s][info][gc] Allocation Stall (main) 6.608ms
+[2.452s][info][gc] GC(133) Minor Collection (Allocation Rate) 254M(99%)->192M(75%) 0.011s
+[2.477s][info][gc] GC(134) Minor Collection (Allocation Rate)
+[2.492s][info][gc] Allocation Stall (main) 0.233ms
+[2.508s][info][gc] GC(134) Minor Collection (Allocation Rate) 244M(95%)->220M(86%) 0.031s
+[2.544s][info][gc] GC(130) Major Collection (Allocation Rate) 244M(95%)->208M(81%) 0.142s
+[2.554s][info][gc] GC(135) Major Collection (Allocation Rate)
+[2.561s][info][gc] GC(136) Minor Collection (Allocation Rate)
+[2.574s][info][gc] GC(136) Minor Collection (Allocation Rate) 202M(79%)->232M(91%) 0.013s
+[2.575s][info][gc] GC(137) Minor Collection (Allocation Rate)
+[2.584s][info][gc] Allocation Stall (main) 2.435ms
+[2.587s][info][gc] GC(137) Minor Collection (Allocation Rate) 236M(92%)->206M(80%) 0.012s
+[2.587s][info][gc] GC(138) Minor Collection (Allocation Rate)
+[2.602s][info][gc] GC(138) Minor Collection (Allocation Rate) 210M(82%)->230M(90%) 0.014s
+[2.625s][info][gc] GC(139) Minor Collection (Allocation Rate)
+[2.626s][info][gc] Allocation Stall (main) 17.350ms
+[2.631s][info][gc] Allocation Stall (main) 0.162ms
+[2.634s][info][gc] Allocation Stall (main) 0.822ms
+[2.637s][info][gc] Allocation Stall (main) 0.516ms
+[2.639s][info][gc] Allocation Stall (main) 0.610ms
+[2.646s][info][gc] GC(139) Minor Collection (Allocation Rate) 254M(99%)->226M(88%) 0.021s
+[2.648s][info][gc] GC(140) Minor Collection (Allocation Rate)
+[2.660s][info][gc] Allocation Stall (main) 1.891ms
+[2.663s][info][gc] GC(140) Minor Collection (Allocation Rate) 228M(89%)->244M(95%) 0.015s
+[2.664s][info][gc] GC(135) Major Collection (Allocation Rate) 208M(81%)->248M(97%) 0.110s
+[2.665s][info][gc] GC(141) Major Collection (Allocation Rate)
+[2.671s][info][gc] Allocation Stall (main) 4.553ms
+[2.673s][info][gc] GC(142) Minor Collection (Allocation Stall)
+[2.684s][info][gc] Allocation Stall (main) 3.630ms
+[2.684s][info][gc] GC(141) O: Relocation Stall (ZWorkerOld#0) 0.398ms
+[2.685s][info][gc] GC(142) Minor Collection (Allocation Stall) 234M(91%)->252M(98%) 0.012s
+[2.687s][info][gc] GC(143) Minor Collection (Allocation Stall)
+[2.692s][info][gc] Allocation Stall (main) 5.395ms
+[2.693s][info][gc] GC(143) Minor Collection (Allocation Stall) 256M(100%)->186M(73%) 0.007s
+[2.694s][info][gc] GC(144) Minor Collection (Allocation Rate)
+[2.702s][info][gc] GC(144) Minor Collection (Allocation Rate) 186M(73%)->210M(82%) 0.008s
+[2.723s][info][gc] GC(145) Minor Collection (Allocation Rate)
+[2.723s][info][gc] Allocation Stall (main) 0.170ms
+[2.725s][info][gc] Allocation Stall (main) 0.605ms
+[2.730s][info][gc] Allocation Stall (main) 0.245ms
+[2.732s][info][gc] Allocation Stall (main) 0.214ms
+[2.733s][info][gc] Allocation Stall (main) 0.293ms
+[2.735s][info][gc] Allocation Stall (main) 0.068ms
+[2.741s][info][gc] GC(145) Minor Collection (Allocation Rate) 256M(100%)->220M(86%) 0.019s
+[2.743s][info][gc] GC(146) Minor Collection (Allocation Rate)
+[2.756s][info][gc] GC(146) Minor Collection (Allocation Rate) Aborted
+[2.757s][info][gc] GC(141) Major Collection (Allocation Rate) Aborted

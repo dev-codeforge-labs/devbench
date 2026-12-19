@@ -1,0 +1,7 @@
+{
+  "tool": "java",
+  "toolVersion": "21.0.13.1",
+  "command": "docker run --cpus=4 --memory=2g eclipse-temurin:21-jdk java -XX:+UseSerialGC -Xms64m -Xmx256m -Xlog:gc*:file=/out/serial-full.log:time,uptime,level,tags -cp /tmp/classes AllocationWorkload full",
+  "producedAt": "2026-12-19T14:04:09.449Z",
+  "synthetic": false
+}

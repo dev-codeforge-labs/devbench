@@ -1,0 +1,7 @@
+{
+  "tool": "javac",
+  "toolVersion": "21.0.13.1",
+  "command": "docker run eclipse-temurin:21-jdk javac --release 8 -encoding UTF-8 -parameters -d /out/release-8 <sources in fixtures/generators/classes/src>",
+  "producedAt": "2026-12-19T14:07:11.968Z",
+  "synthetic": false
+}

@@ -1,0 +1,611 @@
+OpenJDK 64-Bit Server VM (25.514-b01) for linux-amd64 JRE (1.8.0_514-b01), built on Nov 17 2026 22:58:55 by "jenkins" with gcc 7.5.0
+Memory: 4k page, physical 2097152k(2094236k free), swap 4194304k(4194304k free)
+CommandLine flags: -XX:InitialHeapSize=67108864 -XX:MaxHeapSize=268435456 -XX:MaxNewSize=89481216 -XX:MaxTenuringThreshold=6 -XX:OldPLABSize=16 -XX:+PrintGC -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintTenuringDistribution -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseConcMarkSweepGC -XX:+UseParNewGC 
+2026-12-19T14:01:01.100+0000: 0.137: [GC (Allocation Failure) 2026-12-19T14:01:01.101+0000: 0.137: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2217840 bytes,    2217840 total
+: 17472K->2174K(19648K), 0.0119824 secs] 17472K->6654K(63360K), 0.0131454 secs] [Times: user=0.01 sys=0.05, real=0.01 secs] 
+2026-12-19T14:01:01.118+0000: 0.154: [GC (Allocation Failure) 2026-12-19T14:01:01.118+0000: 0.155: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2223584 bytes,    2223584 total
+: 19646K->2174K(19648K), 0.0081945 secs] 24126K->11446K(63360K), 0.0093818 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.131+0000: 0.167: [GC (Allocation Failure) 2026-12-19T14:01:01.131+0000: 0.168: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227248 bytes,    2227248 total
+: 19646K->2176K(19648K), 0.0077715 secs] 28918K->16198K(63360K), 0.0087845 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.142+0000: 0.179: [GC (Allocation Failure) 2026-12-19T14:01:01.143+0000: 0.179: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226616 bytes,    2226616 total
+: 19648K->2174K(19648K), 0.0118809 secs] 33670K->22753K(63360K), 0.0126295 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.158+0000: 0.195: [GC (Allocation Failure) 2026-12-19T14:01:01.159+0000: 0.195: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227480 bytes,    2227480 total
+: 19646K->2175K(19648K), 0.0086297 secs] 40225K->27511K(63360K), 0.0094352 secs] [Times: user=0.02 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.169+0000: 0.205: [GC (CMS Initial Mark) [1 CMS-initial-mark: 25336K(43712K)] 28221K(63360K), 0.0006482 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.170+0000: 0.207: [CMS-concurrent-mark-start]
+2026-12-19T14:01:01.174+0000: 0.211: [GC (Allocation Failure) 2026-12-19T14:01:01.175+0000: 0.211: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227984 bytes,    2227984 total
+: 19647K->2175K(19648K), 0.0096158 secs] 44983K->32243K(63360K), 0.0103928 secs] [Times: user=0.02 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.188+0000: 0.225: [CMS-concurrent-mark: 0.007/0.018 secs] [Times: user=0.04 sys=0.01, real=0.02 secs] 
+2026-12-19T14:01:01.189+0000: 0.226: [GC (Allocation Failure) 2026-12-19T14:01:01.189+0000: 0.226: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227800 bytes,    2227800 total
+: 19647K->2175K(19648K), 0.0114209 secs] 49715K->38647K(63360K), 0.0122743 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.202+0000: 0.238: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:01.202+0000: 0.239: [CMS-concurrent-preclean: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.202+0000: 0.239: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:01.204+0000: 0.241: [GC (Allocation Failure) 2026-12-19T14:01:01.204+0000: 0.241: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227976 bytes,    2227976 total
+: 19647K->2175K(19648K), 0.0095989 secs] 56119K->43439K(63360K), 0.0102262 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.217+0000: 0.253: [GC (Allocation Failure) 2026-12-19T14:01:01.217+0000: 0.254: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227072 bytes,    2227072 total
+: 19647K->2174K(19648K), 0.0053153 secs] 60911K->48236K(66240K), 0.0059586 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.225+0000: 0.262: [GC (Allocation Failure) 2026-12-19T14:01:01.226+0000: 0.262: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227336 bytes,    2227336 total
+: 19646K->2175K(19648K), 0.0041936 secs] 65708K->54703K(72648K), 0.0048064 secs] [Times: user=0.01 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.232+0000: 0.269: [GC (Allocation Failure) 2026-12-19T14:01:01.233+0000: 0.269: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227472 bytes,    2227472 total
+: 19647K->2175K(19648K), 0.0041430 secs] 72175K->59515K(77388K), 0.0047904 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.241+0000: 0.277: [GC (Allocation Failure) 2026-12-19T14:01:01.241+0000: 0.278: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227856 bytes,    2227856 total
+: 19647K->2175K(19648K), 0.0047241 secs] 76987K->64226K(82128K), 0.0055523 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.249+0000: 0.286: [GC (Allocation Failure) 2026-12-19T14:01:01.250+0000: 0.286: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228112 bytes,    2228112 total
+: 17688K->2175K(19648K), 0.0042486 secs] 79738K->68726K(86676K), 0.0049872 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.258+0000: 0.294: [GC (Allocation Failure) 2026-12-19T14:01:01.258+0000: 0.295: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227104 bytes,    2227104 total
+: 19647K->2174K(19648K), 0.0046460 secs] 86198K->75187K(93084K), 0.0055944 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.267+0000: 0.304: [GC (Allocation Failure) 2026-12-19T14:01:01.268+0000: 0.304: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227304 bytes,    2227304 total
+: 19646K->2175K(19648K), 0.0046420 secs] 92659K->80031K(98016K), 0.0057618 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.276+0000: 0.313: [GC (Allocation Failure) 2026-12-19T14:01:01.276+0000: 0.313: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226776 bytes,    2226776 total
+: 19647K->2174K(19648K), 0.0055497 secs] 97503K->84841K(102756K), 0.0065853 secs] [Times: user=0.01 sys=0.01, real=0.00 secs] 
+2026-12-19T14:01:01.285+0000: 0.322: [CMS-concurrent-abortable-preclean: 0.009/0.082 secs] [Times: user=0.18 sys=0.03, real=0.08 secs] 
+2026-12-19T14:01:01.286+0000: 0.323: [GC (CMS Final Remark) [YG occupancy: 19646 K (19648 K)]2026-12-19T14:01:01.287+0000: 0.323: [Rescan (parallel) , 0.0011329 secs]2026-12-19T14:01:01.288+0000: 0.325: [weak refs processing, 0.0003226 secs]2026-12-19T14:01:01.289+0000: 0.325: [class unloading, 0.0007093 secs]2026-12-19T14:01:01.290+0000: 0.326: [scrub symbol table, 0.0005702 secs]2026-12-19T14:01:01.291+0000: 0.327: [scrub string table, 0.0003614 secs][1 CMS-remark: 82666K(83108K)] 102313K(102756K), 0.0049909 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.292+0000: 0.329: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:01.292+0000: 0.329: [GC (Allocation Failure) 2026-12-19T14:01:01.292+0000: 0.329: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226552 bytes,    2226552 total
+: 19646K->2174K(19648K), 0.0046835 secs] 100265K->89241K(107304K), 0.0053611 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.300+0000: 0.336: [CMS-concurrent-sweep: 0.002/0.008 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.301+0000: 0.338: [CMS-concurrent-reset-start]
+2026-12-19T14:01:01.302+0000: 0.338: [GC (Allocation Failure) 2026-12-19T14:01:01.302+0000: 0.339: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227992 bytes,    2227992 total
+: 19646K->2175K(19648K), 0.0093216 secs] 105784K->93055K(163216K), 0.0099437 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.314+0000: 0.351: [CMS-concurrent-reset: 0.002/0.013 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.315+0000: 0.351: [GC (Allocation Failure) 2026-12-19T14:01:01.315+0000: 0.352: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226632 bytes,    2226632 total
+: 19647K->2174K(19648K), 0.0061859 secs] 110527K->97801K(163216K), 0.0066904 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.322+0000: 0.359: [GC (CMS Initial Mark) [1 CMS-initial-mark: 95627K(143568K)] 98511K(163216K), 0.0004948 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.323+0000: 0.360: [CMS-concurrent-mark-start]
+2026-12-19T14:01:01.325+0000: 0.362: [CMS-concurrent-mark: 0.002/0.002 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.325+0000: 0.362: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:01.326+0000: 0.362: [CMS-concurrent-preclean: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.326+0000: 0.362: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:01.375+0000: 0.411: [GC (Allocation Failure) 2026-12-19T14:01:01.375+0000: 0.411: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227704 bytes,    2227704 total
+: 19646K->2175K(19648K), 0.0102803 secs] 115273K->104356K(163216K), 0.0109281 secs] [Times: user=0.03 sys=0.02, real=0.02 secs] 
+2026-12-19T14:01:01.388+0000: 0.425: [GC (Allocation Failure) 2026-12-19T14:01:01.389+0000: 0.425: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226224 bytes,    2226224 total
+: 19647K->2174K(19648K), 0.0195281 secs] 121828K->109172K(163216K), 0.0210389 secs] [Times: user=0.05 sys=0.02, real=0.02 secs] 
+2026-12-19T14:01:01.418+0000: 0.455: [GC (Allocation Failure) 2026-12-19T14:01:01.419+0000: 0.456: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227280 bytes,    2227280 total
+: 19646K->2175K(19648K), 0.0185231 secs] 126644K->113928K(163216K), 0.0232746 secs] [Times: user=0.03 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:01.468+0000: 0.504: [GC (Allocation Failure) 2026-12-19T14:01:01.469+0000: 0.506: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227760 bytes,    2227760 total
+: 19647K->2175K(19648K), 0.0671233 secs] 131400K->120448K(163216K), 0.0702344 secs] [Times: user=0.09 sys=0.03, real=0.07 secs] 
+2026-12-19T14:01:01.542+0000: 0.578: [CMS-concurrent-abortable-preclean: 0.006/0.216 secs] [Times: user=0.22 sys=0.07, real=0.21 secs] 
+2026-12-19T14:01:01.543+0000: 0.580: [GC (CMS Final Remark) [YG occupancy: 19647 K (19648 K)]2026-12-19T14:01:01.544+0000: 0.581: [Rescan (parallel) , 0.0023210 secs]2026-12-19T14:01:01.547+0000: 0.584: [weak refs processing, 0.0004487 secs]2026-12-19T14:01:01.548+0000: 0.584: [class unloading, 0.0007633 secs]2026-12-19T14:01:01.549+0000: 0.585: [scrub symbol table, 0.0011444 secs]2026-12-19T14:01:01.550+0000: 0.587: [scrub string table, 0.0005581 secs][1 CMS-remark: 118272K(143568K)] 137920K(163216K), 0.0079119 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.552+0000: 0.589: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:01.553+0000: 0.589: [GC (Allocation Failure) 2026-12-19T14:01:01.553+0000: 0.590: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2225536 bytes,    2225536 total
+: 19647K->2175K(19648K), 0.0160100 secs] 137920K->125184K(163216K), 0.0172784 secs] [Times: user=0.05 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:01.577+0000: 0.614: [GC (Allocation Failure) 2026-12-19T14:01:01.578+0000: 0.614: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228096 bytes,    2228096 total
+: 19647K->2175K(19648K), 0.0072690 secs] 98299K->85696K(163216K), 0.0089663 secs] [Times: user=0.02 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.588+0000: 0.625: [CMS-concurrent-sweep: 0.026/0.036 secs] [Times: user=0.09 sys=0.01, real=0.04 secs] 
+2026-12-19T14:01:01.589+0000: 0.626: [CMS-concurrent-reset-start]
+2026-12-19T14:01:01.589+0000: 0.626: [CMS-concurrent-reset: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.594+0000: 0.631: [GC (Allocation Failure) 2026-12-19T14:01:01.595+0000: 0.632: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228208 bytes,    2228208 total
+: 19647K->2175K(19648K), 0.0074129 secs] 103168K->92192K(163216K), 0.0091264 secs] [Times: user=0.02 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:01.605+0000: 0.641: [GC (CMS Initial Mark) [1 CMS-initial-mark: 90016K(143568K)] 92897K(163216K), 0.0011453 secs] [Times: user=0.00 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.607+0000: 0.644: [CMS-concurrent-mark-start]
+2026-12-19T14:01:01.613+0000: 0.649: [GC (Allocation Failure) 2026-12-19T14:01:01.613+0000: 0.650: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226760 bytes,    2226760 total
+: 19647K->2174K(19648K), 0.0072799 secs] 109664K->96903K(163216K), 0.0088585 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.626+0000: 0.663: [CMS-concurrent-mark: 0.009/0.019 secs] [Times: user=0.04 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:01.627+0000: 0.663: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:01.630+0000: 0.666: [CMS-concurrent-preclean: 0.003/0.003 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.630+0000: 0.667: [GC (Allocation Failure) 2026-12-19T14:01:01.631+0000: 0.668: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226656 bytes,    2226656 total
+: 19646K->2174K(19648K), 0.0063905 secs] 114375K->101792K(163216K), 0.0084257 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.640+0000: 0.676: [GC (CMS Final Remark) [YG occupancy: 2880 K (19648 K)]2026-12-19T14:01:01.640+0000: 0.677: [Rescan (parallel) , 0.0015539 secs]2026-12-19T14:01:01.643+0000: 0.679: [weak refs processing, 0.0004270 secs]2026-12-19T14:01:01.643+0000: 0.680: [class unloading, 0.0010577 secs]2026-12-19T14:01:01.645+0000: 0.681: [scrub symbol table, 0.0016302 secs]2026-12-19T14:01:01.647+0000: 0.684: [scrub string table, 0.0006666 secs][1 CMS-remark: 99618K(143568K)] 102498K(163216K), 0.0084400 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.650+0000: 0.686: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:01.656+0000: 0.693: [GC (Allocation Failure) 2026-12-19T14:01:01.657+0000: 0.693: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226264 bytes,    2226264 total
+: 19646K->2174K(19648K), 0.0064711 secs] 102749K->91802K(163216K), 0.0076828 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.666+0000: 0.703: [CMS-concurrent-sweep: 0.008/0.017 secs] [Times: user=0.04 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:01.667+0000: 0.704: [CMS-concurrent-reset-start]
+2026-12-19T14:01:01.668+0000: 0.704: [CMS-concurrent-reset: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.670+0000: 0.707: [GC (Allocation Failure) 2026-12-19T14:01:01.671+0000: 0.708: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228072 bytes,    2228072 total
+: 19646K->2175K(19648K), 0.0054717 secs] 98979K->86303K(163216K), 0.0070118 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.687+0000: 0.723: [GC (Allocation Failure) 2026-12-19T14:01:01.687+0000: 0.724: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226456 bytes,    2226456 total
+: 19647K->2174K(19648K), 0.0044919 secs] 103775K->91126K(163216K), 0.0057375 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.694+0000: 0.730: [GC (CMS Initial Mark) [1 CMS-initial-mark: 88951K(143568K)] 91831K(163216K), 0.0007962 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.695+0000: 0.732: [CMS-concurrent-mark-start]
+2026-12-19T14:01:01.700+0000: 0.736: [GC (Allocation Failure) 2026-12-19T14:01:01.700+0000: 0.737: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228048 bytes,    2228048 total
+: 19646K->2175K(19648K), 0.0066581 secs] 108598K->97662K(163216K), 0.0078908 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.713+0000: 0.749: [CMS-concurrent-mark: 0.009/0.018 secs] [Times: user=0.03 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:01.714+0000: 0.750: [GC (Allocation Failure) 2026-12-19T14:01:01.714+0000: 0.751: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228136 bytes,    2228136 total
+: 19647K->2175K(19648K), 0.0039767 secs] 115134K->102508K(163216K), 0.0049440 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.720+0000: 0.756: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:01.723+0000: 0.759: [CMS-concurrent-preclean: 0.003/0.003 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.724+0000: 0.760: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:01.725+0000: 0.762: [GC (Allocation Failure) 2026-12-19T14:01:01.725+0000: 0.762: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227440 bytes,    2227440 total
+: 19647K->2175K(19648K), 0.0043441 secs] 119980K->107203K(163216K), 0.0052888 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.731+0000: 0.768: [CMS-concurrent-abortable-preclean: 0.001/0.007 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.732+0000: 0.769: [GC (CMS Final Remark) [YG occupancy: 6323 K (19648 K)]2026-12-19T14:01:01.732+0000: 0.769: [Rescan (parallel) , 0.0011188 secs]2026-12-19T14:01:01.734+0000: 0.771: [weak refs processing, 0.0003344 secs]2026-12-19T14:01:01.734+0000: 0.771: [class unloading, 0.0006932 secs]2026-12-19T14:01:01.736+0000: 0.772: [scrub symbol table, 0.0008581 secs]2026-12-19T14:01:01.737+0000: 0.773: [scrub string table, 0.0005799 secs][1 CMS-remark: 105028K(143568K)] 111352K(163216K), 0.0056465 secs] [Times: user=0.00 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.739+0000: 0.775: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:01.742+0000: 0.779: [GC (Allocation Failure) 2026-12-19T14:01:01.743+0000: 0.780: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227304 bytes,    2227304 total
+: 19647K->2175K(19648K), 0.0056967 secs] 117472K->106467K(163216K), 0.0069425 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.754+0000: 0.791: [CMS-concurrent-sweep: 0.008/0.015 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.755+0000: 0.792: [GC (Allocation Failure) 2026-12-19T14:01:01.756+0000: 0.792: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227936 bytes,    2227936 total
+: 19647K->2175K(19648K), 0.0046905 secs] 109465K->96771K(163216K), 0.0057825 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.762+0000: 0.798: [CMS-concurrent-reset-start]
+2026-12-19T14:01:01.762+0000: 0.799: [CMS-concurrent-reset: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.766+0000: 0.803: [GC (Allocation Failure) 2026-12-19T14:01:01.767+0000: 0.804: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228152 bytes,    2228152 total
+: 19647K->2175K(19648K), 0.0048596 secs] 114243K->101568K(177308K), 0.0059028 secs] [Times: user=0.02 sys=0.01, real=0.00 secs] 
+2026-12-19T14:01:01.777+0000: 0.814: [GC (Allocation Failure) 2026-12-19T14:01:01.778+0000: 0.815: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227936 bytes,    2227936 total
+: 17945K->2175K(19648K), 0.0039461 secs] 117338K->106051K(177308K), 0.0051222 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.784+0000: 0.820: [GC (CMS Initial Mark) [1 CMS-initial-mark: 103876K(157660K)] 108099K(177308K), 0.0006519 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.785+0000: 0.822: [CMS-concurrent-mark-start]
+2026-12-19T14:01:01.789+0000: 0.826: [CMS-concurrent-mark: 0.004/0.004 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.790+0000: 0.827: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:01.790+0000: 0.827: [CMS-concurrent-preclean: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.791+0000: 0.827: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:01.839+0000: 0.875: [GC (Allocation Failure) 2026-12-19T14:01:01.839+0000: 0.876: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226656 bytes,    2226656 total
+: 19647K->2174K(19648K), 0.0049435 secs] 123523K->112547K(177308K), 0.0058682 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.848+0000: 0.885: [CMS-concurrent-abortable-preclean: 0.003/0.058 secs] [Times: user=0.02 sys=0.00, real=0.06 secs] 
+2026-12-19T14:01:01.850+0000: 0.886: [GC (CMS Final Remark) [YG occupancy: 17886 K (19648 K)]2026-12-19T14:01:01.850+0000: 0.887: [Rescan (parallel) , 0.0013153 secs]2026-12-19T14:01:01.852+0000: 0.889: [weak refs processing, 0.0003156 secs]2026-12-19T14:01:01.852+0000: 0.889: [class unloading, 0.0006170 secs]2026-12-19T14:01:01.853+0000: 0.890: [scrub symbol table, 0.0006398 secs]2026-12-19T14:01:01.854+0000: 0.891: [scrub string table, 0.0003619 secs][1 CMS-remark: 110373K(157660K)] 128259K(177308K), 0.0054056 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.856+0000: 0.893: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:01.857+0000: 0.893: [GC (Allocation Failure) 2026-12-19T14:01:01.857+0000: 0.893: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227632 bytes,    2227632 total
+: 19646K->2175K(19648K), 0.0037535 secs] 127502K->114741K(177308K), 0.0045592 secs] [Times: user=0.01 sys=0.01, real=0.00 secs] 
+2026-12-19T14:01:01.867+0000: 0.904: [GC (Allocation Failure) 2026-12-19T14:01:01.868+0000: 0.904: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227272 bytes,    2227272 total
+: 19647K->2175K(19648K), 0.0049575 secs] 113248K->100624K(177308K), 0.0060060 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.878+0000: 0.914: [CMS-concurrent-sweep: 0.009/0.022 secs] [Times: user=0.04 sys=0.02, real=0.02 secs] 
+2026-12-19T14:01:01.879+0000: 0.915: [CMS-concurrent-reset-start]
+2026-12-19T14:01:01.879+0000: 0.916: [CMS-concurrent-reset: 0.001/0.001 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.880+0000: 0.917: [GC (Allocation Failure) 2026-12-19T14:01:01.881+0000: 0.917: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227696 bytes,    2227696 total
+: 19647K->2175K(19648K), 0.0061460 secs] 110799K->99802K(177308K), 0.0071546 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.891+0000: 0.928: [GC (Allocation Failure) 2026-12-19T14:01:01.892+0000: 0.929: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227432 bytes,    2227432 total
+: 19647K->2175K(19648K), 0.0052359 secs] 117274K->104565K(177308K), 0.0066676 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.902+0000: 0.939: [GC (Allocation Failure) 2026-12-19T14:01:01.903+0000: 0.940: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227200 bytes,    2227200 total
+: 19647K->2175K(19648K), 0.0057644 secs] 122037K->109366K(177308K), 0.0072031 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.911+0000: 0.948: [GC (CMS Initial Mark) [1 CMS-initial-mark: 107191K(157660K)] 112130K(177308K), 0.0010115 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.913+0000: 0.950: [CMS-concurrent-mark-start]
+2026-12-19T14:01:01.916+0000: 0.952: [GC (Allocation Failure) 2026-12-19T14:01:01.916+0000: 0.953: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228176 bytes,    2228176 total
+: 19647K->2175K(19648K), 0.0057383 secs] 126838K->115833K(177308K), 0.0068219 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.926+0000: 0.963: [GC (Allocation Failure) 2026-12-19T14:01:01.927+0000: 0.963: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226264 bytes,    2226264 total
+: 19647K->2174K(19648K), 0.0042931 secs] 133305K->120596K(177308K), 0.0053093 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.935+0000: 0.972: [CMS-concurrent-mark: 0.008/0.022 secs] [Times: user=0.06 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:01.936+0000: 0.972: [GC (Allocation Failure) 2026-12-19T14:01:01.936+0000: 0.973: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226840 bytes,    2226840 total
+: 19646K->2174K(19648K), 0.0084208 secs] 138068K->125301K(177308K), 0.0093557 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.946+0000: 0.983: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:01.948+0000: 0.985: [CMS-concurrent-preclean: 0.002/0.002 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.949+0000: 0.985: [GC (Allocation Failure) 2026-12-19T14:01:01.949+0000: 0.986: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226776 bytes,    2226776 total
+: 19646K->2174K(19648K), 0.0051408 secs] 142773K->131819K(177308K), 0.0062524 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.956+0000: 0.993: [GC (CMS Final Remark) [YG occupancy: 3247 K (19648 K)]2026-12-19T14:01:01.956+0000: 0.993: [Rescan (parallel) , 0.0007318 secs]2026-12-19T14:01:01.957+0000: 0.994: [weak refs processing, 0.0002278 secs]2026-12-19T14:01:01.958+0000: 0.994: [class unloading, 0.0007108 secs]2026-12-19T14:01:01.959+0000: 0.995: [scrub symbol table, 0.0007706 secs]2026-12-19T14:01:01.960+0000: 0.996: [scrub string table, 0.0003195 secs][1 CMS-remark: 129644K(157660K)] 132892K(177308K), 0.0041996 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:01.961+0000: 0.998: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:01.963+0000: 1.000: [GC (Allocation Failure) 2026-12-19T14:01:01.964+0000: 1.001: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227152 bytes,    2227152 total
+: 19646K->2174K(19648K), 0.0043320 secs] 140905K->128161K(177308K), 0.0053759 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.973+0000: 1.010: [GC (Allocation Failure) 2026-12-19T14:01:01.974+0000: 1.011: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228056 bytes,    2228056 total
+: 19646K->2175K(19648K), 0.0049709 secs] 142602K->129987K(177308K), 0.0062774 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.983+0000: 1.020: [GC (Allocation Failure) 2026-12-19T14:01:01.984+0000: 1.020: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226352 bytes,    2226352 total
+: 19647K->2174K(19648K), 0.0047555 secs] 143000K->132004K(177308K), 0.0057329 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.992+0000: 1.029: [GC (Allocation Failure) 2026-12-19T14:01:01.993+0000: 1.030: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227120 bytes,    2227120 total
+: 19646K->2174K(19648K), 0.0033949 secs] 139907K->127192K(177308K), 0.0042230 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:01.998+0000: 1.034: [CMS-concurrent-sweep: 0.011/0.037 secs] [Times: user=0.09 sys=0.00, real=0.04 secs] 
+2026-12-19T14:01:01.999+0000: 1.035: [CMS-concurrent-reset-start]
+2026-12-19T14:01:01.999+0000: 1.036: [CMS-concurrent-reset: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.000+0000: 1.037: [GC (Allocation Failure) 2026-12-19T14:01:02.000+0000: 1.037: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228112 bytes,    2228112 total
+: 19646K->2175K(19648K), 0.0038967 secs] 142103K->129436K(194432K), 0.0046665 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.006+0000: 1.042: [GC (CMS Initial Mark) [1 CMS-initial-mark: 127260K(174784K)] 130865K(194432K), 0.0009181 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.007+0000: 1.044: [CMS-concurrent-mark-start]
+2026-12-19T14:01:02.010+0000: 1.046: [GC (Allocation Failure) 2026-12-19T14:01:02.010+0000: 1.047: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227048 bytes,    2227048 total
+: 19647K->2174K(19648K), 0.0044537 secs] 146908K->135946K(194432K), 0.0053545 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.018+0000: 1.055: [GC (Allocation Failure) 2026-12-19T14:01:02.019+0000: 1.056: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227928 bytes,    2227928 total
+: 19646K->2175K(19648K), 0.0061158 secs] 153418K->140656K(194432K), 0.0071172 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.029+0000: 1.065: [GC (Allocation Failure) 2026-12-19T14:01:02.029+0000: 1.066: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228176 bytes,    2228176 total
+: 19647K->2175K(19648K), 0.0069052 secs] 158128K->145400K(194432K), 0.0079218 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.040+0000: 1.076: [CMS-concurrent-mark: 0.009/0.032 secs] [Times: user=0.08 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:02.041+0000: 1.077: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:02.043+0000: 1.079: [CMS-concurrent-preclean: 0.002/0.002 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.043+0000: 1.080: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:02.092+0000: 1.129: [GC (Allocation Failure) 2026-12-19T14:01:02.094+0000: 1.130: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227200 bytes,    2227200 total
+: 19647K->2175K(19648K), 0.0154713 secs] 162872K->151849K(194432K), 0.0175722 secs] [Times: user=0.03 sys=0.01, real=0.02 secs] 
+2026-12-19T14:01:02.113+0000: 1.149: [CMS-concurrent-abortable-preclean: 0.003/0.069 secs] [Times: user=0.04 sys=0.01, real=0.07 secs] 
+2026-12-19T14:01:02.113+0000: 1.150: [GC (Allocation Failure) 2026-12-19T14:01:02.114+0000: 1.150: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228144 bytes,    2228144 total
+: 19647K->2175K(19648K), 0.0048184 secs] 169321K->156610K(194432K), 0.0062970 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.121+0000: 1.157: [GC (CMS Final Remark) [YG occupancy: 3586 K (19648 K)]2026-12-19T14:01:02.121+0000: 1.158: [Rescan (parallel) , 0.0012395 secs]2026-12-19T14:01:02.123+0000: 1.159: [weak refs processing, 0.0002735 secs]2026-12-19T14:01:02.123+0000: 1.160: [class unloading, 0.0007394 secs]2026-12-19T14:01:02.124+0000: 1.161: [scrub symbol table, 0.0013330 secs]2026-12-19T14:01:02.126+0000: 1.163: [scrub string table, 0.0004649 secs][1 CMS-remark: 154434K(174784K)] 158021K(194432K), 0.0061172 secs] [Times: user=0.00 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.128+0000: 1.164: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:02.130+0000: 1.167: [GC (Allocation Failure) 2026-12-19T14:01:02.131+0000: 1.167: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227736 bytes,    2227736 total
+: 19647K->2175K(19648K), 0.0055236 secs] 164105K->151365K(194432K), 0.0065507 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.141+0000: 1.177: [GC (Allocation Failure) 2026-12-19T14:01:02.141+0000: 1.178: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228088 bytes,    2228088 total
+: 19647K->2175K(19648K), 0.0071815 secs] 155622K->144690K(194432K), 0.0083799 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.153+0000: 1.190: [GC (Allocation Failure) 2026-12-19T14:01:02.154+0000: 1.191: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227440 bytes,    2227440 total
+: 19647K->2175K(19648K), 0.0057549 secs] 151490K->138825K(194432K), 0.0071189 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.165+0000: 1.201: [GC (Allocation Failure) 2026-12-19T14:01:02.165+0000: 1.202: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2226192 bytes,    2226192 total
+: 19647K->2174K(19648K), 0.0059201 secs] 148535K->135792K(194432K), 0.0071690 secs] [Times: user=0.01 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:02.173+0000: 1.210: [CMS-concurrent-sweep: 0.012/0.045 secs] [Times: user=0.10 sys=0.01, real=0.04 secs] 
+2026-12-19T14:01:02.174+0000: 1.211: [CMS-concurrent-reset-start]
+2026-12-19T14:01:02.175+0000: 1.211: [CMS-concurrent-reset: 0.001/0.001 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.176+0000: 1.213: [GC (Allocation Failure) 2026-12-19T14:01:02.176+0000: 1.213: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227632 bytes,    2227632 total
+: 17757K->2175K(19648K), 0.0051886 secs] 151376K->140219K(194432K), 0.0062979 secs] [Times: user=0.02 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.184+0000: 1.220: [GC (CMS Initial Mark) [1 CMS-initial-mark: 138043K(174784K)] 142267K(194432K), 0.0009124 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.185+0000: 1.222: [CMS-concurrent-mark-start]
+2026-12-19T14:01:02.188+0000: 1.225: [GC (Allocation Failure) 2026-12-19T14:01:02.189+0000: 1.225: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227232 bytes,    2227232 total
+: 19647K->2175K(19648K), 0.0062408 secs] 157691K->146684K(194432K), 0.0073625 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.199+0000: 1.236: [GC (Allocation Failure) 2026-12-19T14:01:02.200+0000: 1.236: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227128 bytes,    2227128 total
+: 19647K->2174K(19648K), 0.0058751 secs] 164156K->151379K(194432K), 0.0070611 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.210+0000: 1.247: [GC (Allocation Failure) 2026-12-19T14:01:02.211+0000: 1.248: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2228040 bytes,    2228040 total
+: 19646K->2175K(19648K), 0.0049469 secs] 168851K->156168K(194432K), 0.0061593 secs] [Times: user=0.01 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:02.220+0000: 1.257: [GC (Allocation Failure) 2026-12-19T14:01:02.221+0000: 1.257: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227080 bytes,    2227080 total
+: 19637K->2174K(19648K), 0.0064686 secs] 173630K->162554K(194432K), 0.0076928 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.232+0000: 1.268: [CMS-concurrent-mark: 0.013/0.046 secs] [Times: user=0.09 sys=0.03, real=0.04 secs] 
+2026-12-19T14:01:02.233+0000: 1.269: [GC (Allocation Failure) 2026-12-19T14:01:02.233+0000: 1.270: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227632 bytes,    2227632 total
+: 19646K->2175K(19648K), 0.0068386 secs] 180026K->167322K(194432K), 0.0080625 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.242+0000: 1.278: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:02.245+0000: 1.281: [GC (Allocation Failure) 2026-12-19T14:01:02.245+0000: 1.282: [ParNew
+Desired survivor size 1114112 bytes, new threshold 1 (max 6)
+- age   1:    2227256 bytes,    2227256 total
+: 19647K->2175K(19648K), 0.0063678 secs] 184794K->172200K(194432K), 0.0076216 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.256+0000: 1.293: [GC (Allocation Failure) 2026-12-19T14:01:02.257+0000: 1.293: [ParNew: 19647K->19647K(19648K), 0.0004513 secs]2026-12-19T14:01:02.257+0000: 1.294: [CMS2026-12-19T14:01:02.258+0000: 1.295: [CMS-concurrent-preclean: 0.006/0.016 secs] [Times: user=0.03 sys=0.00, real=0.02 secs] 
+ (concurrent mode failure): 170025K->98568K(174784K), 0.0507603 secs] 189672K->98568K(194432K), [Metaspace: 2681K->2681K(1056768K)], 0.0530692 secs] [Times: user=0.05 sys=0.00, real=0.05 secs] 
+2026-12-19T14:01:02.351+0000: 1.388: [GC (Allocation Failure) 2026-12-19T14:01:02.352+0000: 1.388: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912104 bytes,    8912104 total
+: 69952K->8703K(78656K), 0.0126801 secs] 168520K->119011K(253440K), 0.0137105 secs] [Times: user=0.04 sys=0.02, real=0.01 secs] 
+2026-12-19T14:01:02.426+0000: 1.462: [GC (Allocation Failure) 2026-12-19T14:01:02.426+0000: 1.463: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912664 bytes,    8912664 total
+: 78655K->8703K(78656K), 0.0136696 secs] 188963K->138974K(253440K), 0.0147132 secs] [Times: user=0.05 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.442+0000: 1.478: [GC (CMS Initial Mark) [1 CMS-initial-mark: 130270K(174784K)] 142434K(253440K), 0.0006105 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.443+0000: 1.480: [CMS-concurrent-mark-start]
+2026-12-19T14:01:02.453+0000: 1.490: [GC (Allocation Failure) 2026-12-19T14:01:02.454+0000: 1.491: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8911120 bytes,    8911120 total
+: 78655K->8702K(78656K), 0.0103166 secs] 208926K->154660K(253440K), 0.0115205 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.467+0000: 1.504: [CMS-concurrent-mark: 0.012/0.024 secs] [Times: user=0.06 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:02.468+0000: 1.505: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:02.472+0000: 1.509: [CMS-concurrent-preclean: 0.004/0.004 secs] [Times: user=0.00 sys=0.01, real=0.00 secs] 
+2026-12-19T14:01:02.474+0000: 1.511: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:02.478+0000: 1.514: [GC (Allocation Failure) 2026-12-19T14:01:02.478+0000: 1.515: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912872 bytes,    8912872 total
+: 78654K->8703K(78656K), 0.0114942 secs] 224612K->170882K(253440K), 0.0127269 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.497+0000: 1.534: [CMS-concurrent-abortable-preclean: 0.007/0.023 secs] [Times: user=0.06 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:02.500+0000: 1.536: [GC (CMS Final Remark) [YG occupancy: 51302 K (78656 K)]2026-12-19T14:01:02.500+0000: 1.537: [Rescan (parallel) , 0.0015874 secs]2026-12-19T14:01:02.502+0000: 1.539: [weak refs processing, 0.0004560 secs]2026-12-19T14:01:02.503+0000: 1.540: [class unloading, 0.0007634 secs]2026-12-19T14:01:02.504+0000: 1.541: [scrub symbol table, 0.0010894 secs]2026-12-19T14:01:02.506+0000: 1.542: [scrub string table, 0.0004387 secs][1 CMS-remark: 162178K(174784K)] 213481K(253440K), 0.0066620 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.507+0000: 1.544: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:02.511+0000: 1.548: [GC (Allocation Failure) 2026-12-19T14:01:02.512+0000: 1.549: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8911672 bytes,    8911672 total
+: 78655K->8702K(78656K), 0.0125395 secs] 231158K->180929K(253440K), 0.0138409 secs] [Times: user=0.05 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:02.535+0000: 1.571: [CMS-concurrent-sweep: 0.013/0.028 secs] [Times: user=0.06 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:02.536+0000: 1.573: [CMS-concurrent-reset-start]
+2026-12-19T14:01:02.537+0000: 1.573: [GC (Allocation Failure) 2026-12-19T14:01:02.537+0000: 1.574: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8911248 bytes,    8911248 total
+: 78654K->8702K(78656K), 0.0122994 secs] 217800K->165523K(253440K), 0.0135144 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:02.551+0000: 1.588: [CMS-concurrent-reset: 0.000/0.015 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:02.613+0000: 1.650: [GC (Allocation Failure) 2026-12-19T14:01:02.614+0000: 1.650: [ParNew: 78654K->78654K(78656K), 0.0006155 secs]2026-12-19T14:01:02.615+0000: 1.651: [CMS: 156821K->105999K(174784K), 0.0555637 secs] 235475K->105999K(253440K), [Metaspace: 2681K->2681K(1056768K)], 0.0580358 secs] [Times: user=0.06 sys=0.00, real=0.06 secs] 
+2026-12-19T14:01:02.683+0000: 1.720: [GC (Allocation Failure) 2026-12-19T14:01:02.684+0000: 1.721: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912832 bytes,    8912832 total
+: 69952K->8703K(78656K), 0.0113151 secs] 175951K->126674K(253440K), 0.0127273 secs] [Times: user=0.04 sys=0.01, real=0.02 secs] 
+2026-12-19T14:01:02.707+0000: 1.744: [GC (Allocation Failure) 2026-12-19T14:01:02.708+0000: 1.744: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912560 bytes,    8912560 total
+: 78655K->8703K(78656K), 0.0107635 secs] 196626K->142700K(253440K), 0.0117898 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.720+0000: 1.757: [GC (CMS Initial Mark) [1 CMS-initial-mark: 133997K(174784K)] 144105K(253440K), 0.0007131 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.722+0000: 1.758: [CMS-concurrent-mark-start]
+2026-12-19T14:01:02.731+0000: 1.768: [GC (Allocation Failure) 2026-12-19T14:01:02.732+0000: 1.768: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8911512 bytes,    8911512 total
+: 78655K->8702K(78656K), 0.0095018 secs] 212652K->158985K(253440K), 0.0105473 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.748+0000: 1.785: [CMS-concurrent-mark: 0.015/0.027 secs] [Times: user=0.06 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:02.750+0000: 1.786: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:02.752+0000: 1.789: [CMS-concurrent-preclean: 0.002/0.002 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.753+0000: 1.789: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:02.803+0000: 1.840: [GC (Allocation Failure) 2026-12-19T14:01:02.804+0000: 1.840: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912592 bytes,    8912592 total
+: 78654K->8703K(78656K), 0.0109141 secs] 228937K->175277K(253440K), 0.0120039 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.816+0000: 1.852: [CMS-concurrent-abortable-preclean: 0.000/0.063 secs] [Times: user=0.04 sys=0.00, real=0.07 secs] 
+2026-12-19T14:01:02.816+0000: 1.853: [GC (CMS Final Remark) [YG occupancy: 13566 K (78656 K)]2026-12-19T14:01:02.817+0000: 1.853: [Rescan (parallel) , 0.0011117 secs]2026-12-19T14:01:02.818+0000: 1.854: [weak refs processing, 0.0002378 secs]2026-12-19T14:01:02.818+0000: 1.855: [class unloading, 0.0004815 secs]2026-12-19T14:01:02.819+0000: 1.856: [scrub symbol table, 0.0007879 secs]2026-12-19T14:01:02.820+0000: 1.857: [scrub string table, 0.0002837 secs][1 CMS-remark: 166574K(174784K)] 180140K(253440K), 0.0042471 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.821+0000: 1.858: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:02.830+0000: 1.867: [GC (Allocation Failure) 2026-12-19T14:01:02.831+0000: 1.867: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8911592 bytes,    8911592 total
+: 78655K->8702K(78656K), 0.0121343 secs] 206702K->152955K(253440K), 0.0131027 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.845+0000: 1.882: [CMS-concurrent-sweep: 0.010/0.024 secs] [Times: user=0.06 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:02.846+0000: 1.882: [CMS-concurrent-reset-start]
+2026-12-19T14:01:02.846+0000: 1.883: [CMS-concurrent-reset: 0.001/0.001 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.856+0000: 1.892: [GC (Allocation Failure) 2026-12-19T14:01:02.856+0000: 1.893: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912536 bytes,    8912536 total
+: 78654K->8703K(78656K), 0.0141107 secs] 222907K->169358K(253440K), 0.0153052 secs] [Times: user=0.05 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:02.872+0000: 1.909: [GC (CMS Initial Mark) [1 CMS-initial-mark: 160655K(174784K)] 170760K(253440K), 0.0006903 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.873+0000: 1.910: [CMS-concurrent-mark-start]
+2026-12-19T14:01:02.883+0000: 1.920: [GC (Allocation Failure) 2026-12-19T14:01:02.884+0000: 1.921: [ParNew: 78655K->78655K(78656K), 0.0004224 secs]2026-12-19T14:01:02.885+0000: 1.921: [CMS2026-12-19T14:01:02.888+0000: 1.925: [CMS-concurrent-mark: 0.013/0.015 secs] [Times: user=0.02 sys=0.00, real=0.02 secs] 
+ (concurrent mode failure): 160655K->109946K(174784K), 0.0553192 secs] 239310K->109946K(253440K), [Metaspace: 2681K->2681K(1056768K)], 0.0572385 secs] [Times: user=0.05 sys=0.00, real=0.06 secs] 
+2026-12-19T14:01:02.952+0000: 1.988: [GC (Allocation Failure) 2026-12-19T14:01:02.953+0000: 1.989: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8911736 bytes,    8911736 total
+: 69952K->8702K(78656K), 0.0104493 secs] 179898K->132048K(253440K), 0.0118606 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.965+0000: 2.001: [GC (CMS Initial Mark) [1 CMS-initial-mark: 123345K(174784K)] 133455K(253440K), 0.0008243 secs] [Times: user=0.00 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:02.966+0000: 2.003: [CMS-concurrent-mark-start]
+2026-12-19T14:01:02.973+0000: 2.010: [CMS-concurrent-mark: 0.007/0.007 secs] [Times: user=0.01 sys=0.01, real=0.00 secs] 
+2026-12-19T14:01:02.974+0000: 2.010: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:02.974+0000: 2.011: [CMS-concurrent-preclean: 0.001/0.001 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:02.975+0000: 2.011: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:03.026+0000: 2.062: [GC (Allocation Failure) 2026-12-19T14:01:03.026+0000: 2.063: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912800 bytes,    8912800 total
+: 78654K->8703K(78656K), 0.0089850 secs] 202000K->148008K(253440K), 0.0099183 secs] [Times: user=0.02 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:03.046+0000: 2.083: [GC (Allocation Failure) 2026-12-19T14:01:03.047+0000: 2.083: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912120 bytes,    8912120 total
+: 78655K->8703K(78656K), 0.0091144 secs] 217960K->166207K(253440K), 0.0101130 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.057+0000: 2.094: [CMS-concurrent-abortable-preclean: 0.007/0.082 secs] [Times: user=0.07 sys=0.01, real=0.09 secs] 
+2026-12-19T14:01:03.058+0000: 2.094: [GC (CMS Final Remark) [YG occupancy: 14961 K (78656 K)]2026-12-19T14:01:03.058+0000: 2.095: [Rescan (parallel) , 0.0008914 secs]2026-12-19T14:01:03.059+0000: 2.096: [weak refs processing, 0.0002411 secs]2026-12-19T14:01:03.060+0000: 2.096: [class unloading, 0.0004846 secs]2026-12-19T14:01:03.060+0000: 2.097: [scrub symbol table, 0.0005429 secs]2026-12-19T14:01:03.061+0000: 2.098: [scrub string table, 0.0003063 secs][1 CMS-remark: 157504K(174784K)] 172465K(253440K), 0.0040586 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.063+0000: 2.099: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:03.072+0000: 2.109: [GC (Allocation Failure) 2026-12-19T14:01:03.073+0000: 2.109: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912344 bytes,    8912344 total
+: 78655K->8703K(78656K), 0.0121811 secs] 213377K->160900K(253440K), 0.0134335 secs] [Times: user=0.04 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:03.087+0000: 2.124: [CMS-concurrent-sweep: 0.010/0.024 secs] [Times: user=0.06 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:03.088+0000: 2.125: [CMS-concurrent-reset-start]
+2026-12-19T14:01:03.088+0000: 2.125: [CMS-concurrent-reset: 0.001/0.001 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.096+0000: 2.132: [GC (Allocation Failure) 2026-12-19T14:01:03.096+0000: 2.133: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912784 bytes,    8912784 total
+: 78655K->8703K(78656K), 0.0084543 secs] 230852K->177203K(253440K), 0.0093863 secs] [Times: user=0.03 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.106+0000: 2.143: [GC (CMS Initial Mark) [1 CMS-initial-mark: 168499K(174784K)] 178615K(253440K), 0.0005605 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.107+0000: 2.144: [CMS-concurrent-mark-start]
+2026-12-19T14:01:03.116+0000: 2.153: [GC (Allocation Failure) 2026-12-19T14:01:03.117+0000: 2.153: [ParNew: 78655K->78655K(78656K), 0.0003498 secs]2026-12-19T14:01:03.117+0000: 2.154: [CMS2026-12-19T14:01:03.118+0000: 2.155: [CMS-concurrent-mark: 0.010/0.011 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+ (concurrent mode failure): 168499K->111480K(174784K), 0.0410890 secs] 247155K->111480K(253440K), [Metaspace: 2681K->2681K(1056768K)], 0.0426996 secs] [Times: user=0.04 sys=0.00, real=0.04 secs] 
+2026-12-19T14:01:03.219+0000: 2.255: [GC (Allocation Failure) 2026-12-19T14:01:03.219+0000: 2.256: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912808 bytes,    8912808 total
+: 69952K->8703K(78656K), 0.0091366 secs] 181432K->133828K(253440K), 0.0101510 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.230+0000: 2.267: [GC (CMS Initial Mark) [1 CMS-initial-mark: 125124K(174784K)] 135229K(253440K), 0.0007474 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.231+0000: 2.268: [CMS-concurrent-mark-start]
+2026-12-19T14:01:03.241+0000: 2.278: [GC (Allocation Failure) 2026-12-19T14:01:03.242+0000: 2.279: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912408 bytes,    8912408 total
+: 78655K->8703K(78656K), 0.0105236 secs] 203780K->150109K(253440K), 0.0117297 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.257+0000: 2.293: [CMS-concurrent-mark: 0.013/0.025 secs] [Times: user=0.06 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:03.258+0000: 2.294: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:03.260+0000: 2.297: [CMS-concurrent-preclean: 0.002/0.002 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.261+0000: 2.298: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:03.264+0000: 2.301: [GC (Allocation Failure) 2026-12-19T14:01:03.265+0000: 2.301: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912048 bytes,    8912048 total
+: 78655K->8703K(78656K), 0.0102435 secs] 220061K->166433K(253440K), 0.0110661 secs] [Times: user=0.04 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:03.280+0000: 2.317: [CMS-concurrent-abortable-preclean: 0.005/0.019 secs] [Times: user=0.06 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:03.282+0000: 2.318: [GC (CMS Final Remark) [YG occupancy: 47110 K (78656 K)]2026-12-19T14:01:03.282+0000: 2.319: [Rescan (parallel) , 0.0014745 secs]2026-12-19T14:01:03.284+0000: 2.321: [weak refs processing, 0.0004113 secs]2026-12-19T14:01:03.285+0000: 2.321: [class unloading, 0.0005878 secs]2026-12-19T14:01:03.286+0000: 2.322: [scrub symbol table, 0.0008607 secs]2026-12-19T14:01:03.287+0000: 2.324: [scrub string table, 0.0005788 secs][1 CMS-remark: 157729K(174784K)] 204839K(253440K), 0.0062676 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.289+0000: 2.326: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:03.293+0000: 2.330: [GC (Allocation Failure) 2026-12-19T14:01:03.294+0000: 2.331: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8910920 bytes,    8910920 total
+: 78655K->8702K(78656K), 0.0119094 secs] 229502K->175531K(253440K), 0.0128634 secs] [Times: user=0.03 sys=0.01, real=0.02 secs] 
+2026-12-19T14:01:03.313+0000: 2.349: [CMS-concurrent-sweep: 0.010/0.024 secs] [Times: user=0.05 sys=0.01, real=0.02 secs] 
+2026-12-19T14:01:03.314+0000: 2.351: [CMS-concurrent-reset-start]
+2026-12-19T14:01:03.315+0000: 2.351: [CMS-concurrent-reset: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.367+0000: 2.404: [GC (Allocation Failure) 2026-12-19T14:01:03.368+0000: 2.404: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912760 bytes,    8912760 total
+: 78654K->8703K(78656K), 0.0109225 secs] 226632K->173279K(253440K), 0.0116893 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.380+0000: 2.416: [GC (CMS Initial Mark) [1 CMS-initial-mark: 164575K(174784K)] 174687K(253440K), 0.0005500 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.381+0000: 2.417: [CMS-concurrent-mark-start]
+2026-12-19T14:01:03.391+0000: 2.427: [GC (Allocation Failure) 2026-12-19T14:01:03.391+0000: 2.428: [ParNew: 78655K->78655K(78656K), 0.0003491 secs]2026-12-19T14:01:03.392+0000: 2.429: [CMS2026-12-19T14:01:03.393+0000: 2.430: [CMS-concurrent-mark: 0.011/0.012 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+ (concurrent mode failure): 164575K->113077K(174784K), 0.0427774 secs] 243231K->113077K(253440K), [Metaspace: 2681K->2681K(1056768K)], 0.0444781 secs] [Times: user=0.05 sys=0.00, real=0.05 secs] 
+2026-12-19T14:01:03.446+0000: 2.482: [GC (Allocation Failure) 2026-12-19T14:01:03.446+0000: 2.483: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8911536 bytes,    8911536 total
+: 69952K->8702K(78656K), 0.0093803 secs] 183029K->135345K(253440K), 0.0107503 secs] [Times: user=0.03 sys=0.01, real=0.01 secs] 
+2026-12-19T14:01:03.457+0000: 2.494: [GC (CMS Initial Mark) [1 CMS-initial-mark: 126643K(174784K)] 136755K(253440K), 0.0007147 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.459+0000: 2.495: [CMS-concurrent-mark-start]
+2026-12-19T14:01:03.468+0000: 2.505: [GC (Allocation Failure) 2026-12-19T14:01:03.469+0000: 2.506: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912448 bytes,    8912448 total
+: 78654K->8703K(78656K), 0.0114320 secs] 205297K->151703K(253440K), 0.0125638 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.487+0000: 2.523: [CMS-concurrent-mark: 0.014/0.028 secs] [Times: user=0.07 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:03.488+0000: 2.525: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:03.492+0000: 2.529: [CMS-concurrent-preclean: 0.004/0.004 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.492+0000: 2.530: [GC (Allocation Failure) 2026-12-19T14:01:03.493+0000: 2.530: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912560 bytes,    8912560 total
+: 78655K->8703K(78656K), 0.0121000 secs] 221655K->168028K(253440K), 0.0137496 secs] [Times: user=0.05 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:03.507+0000: 2.544: [GC (CMS Final Remark) [YG occupancy: 10113 K (78656 K)]2026-12-19T14:01:03.508+0000: 2.544: [Rescan (parallel) , 0.0020206 secs]2026-12-19T14:01:03.510+0000: 2.547: [weak refs processing, 0.0004248 secs]2026-12-19T14:01:03.511+0000: 2.547: [class unloading, 0.0006588 secs]2026-12-19T14:01:03.512+0000: 2.548: [scrub symbol table, 0.0006706 secs]2026-12-19T14:01:03.513+0000: 2.549: [scrub string table, 0.0003485 secs][1 CMS-remark: 159324K(174784K)] 169437K(253440K), 0.0062079 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.514+0000: 2.551: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:03.524+0000: 2.561: [CMS-concurrent-sweep: 0.010/0.010 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.525+0000: 2.561: [CMS-concurrent-reset-start]
+2026-12-19T14:01:03.525+0000: 2.562: [CMS-concurrent-reset: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.574+0000: 2.611: [GC (Allocation Failure) 2026-12-19T14:01:03.575+0000: 2.612: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912688 bytes,    8912688 total
+: 78655K->8703K(78656K), 0.0126812 secs] 212306K->158634K(253440K), 0.0139982 secs] [Times: user=0.04 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:03.590+0000: 2.626: [GC (CMS Initial Mark) [1 CMS-initial-mark: 149931K(174784K)] 160037K(253440K), 0.0009200 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.591+0000: 2.628: [CMS-concurrent-mark-start]
+2026-12-19T14:01:03.601+0000: 2.638: [GC (Allocation Failure) 2026-12-19T14:01:03.602+0000: 2.639: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912168 bytes,    8912168 total
+: 78655K->8703K(78656K), 0.0129981 secs] 228586K->174992K(253440K), 0.0145027 secs] [Times: user=0.05 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:03.621+0000: 2.658: [CMS-concurrent-mark: 0.014/0.030 secs] [Times: user=0.07 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:03.622+0000: 2.659: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:03.626+0000: 2.663: [CMS-concurrent-preclean: 0.004/0.004 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.627+0000: 2.664: [GC (Allocation Failure) 2026-12-19T14:01:03.628+0000: 2.665: [ParNew: 78655K->78655K(78656K), 0.0003852 secs]2026-12-19T14:01:03.629+0000: 2.665: [CMS (concurrent mode failure): 166289K->113282K(174784K), 0.0491492 secs] 244944K->113282K(253440K), [Metaspace: 2681K->2681K(1056768K)], 0.0517345 secs] [Times: user=0.05 sys=0.00, real=0.05 secs] 
+2026-12-19T14:01:03.691+0000: 2.727: [GC (Allocation Failure) 2026-12-19T14:01:03.691+0000: 2.728: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912776 bytes,    8912776 total
+: 69952K->8703K(78656K), 0.0087250 secs] 183234K->135587K(253440K), 0.0096487 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.701+0000: 2.738: [GC (CMS Initial Mark) [1 CMS-initial-mark: 126883K(174784K)] 136998K(253440K), 0.0005737 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.703+0000: 2.739: [CMS-concurrent-mark-start]
+2026-12-19T14:01:03.712+0000: 2.749: [GC (Allocation Failure) 2026-12-19T14:01:03.713+0000: 2.750: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912656 bytes,    8912656 total
+: 78655K->8703K(78656K), 0.0102638 secs] 205539K->152031K(253440K), 0.0113016 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.726+0000: 2.763: [CMS-concurrent-mark: 0.011/0.023 secs] [Times: user=0.07 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:03.727+0000: 2.764: [CMS-concurrent-preclean-start]
+2026-12-19T14:01:03.728+0000: 2.765: [CMS-concurrent-preclean: 0.001/0.001 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.729+0000: 2.765: [CMS-concurrent-abortable-preclean-start]
+2026-12-19T14:01:03.784+0000: 2.821: [GC (Allocation Failure) 2026-12-19T14:01:03.785+0000: 2.821: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912432 bytes,    8912432 total
+: 78655K->8703K(78656K), 0.0082396 secs] 221983K->168239K(253440K), 0.0091458 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.797+0000: 2.833: [CMS-concurrent-abortable-preclean: 0.003/0.068 secs] [Times: user=0.04 sys=0.00, real=0.07 secs] 
+2026-12-19T14:01:03.798+0000: 2.834: [GC (CMS Final Remark) [YG occupancy: 36651 K (78656 K)]2026-12-19T14:01:03.798+0000: 2.835: [Rescan (parallel) , 0.0014202 secs]2026-12-19T14:01:03.800+0000: 2.837: [weak refs processing, 0.0003689 secs]2026-12-19T14:01:03.801+0000: 2.837: [class unloading, 0.0006194 secs]2026-12-19T14:01:03.802+0000: 2.838: [scrub symbol table, 0.0005796 secs]2026-12-19T14:01:03.802+0000: 2.839: [scrub string table, 0.0004818 secs][1 CMS-remark: 159535K(174784K)] 196187K(253440K), 0.0052899 secs] [Times: user=0.01 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.804+0000: 2.841: [CMS-concurrent-sweep-start]
+2026-12-19T14:01:03.810+0000: 2.847: [GC (Allocation Failure) 2026-12-19T14:01:03.810+0000: 2.847: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912296 bytes,    8912296 total
+: 78655K->8703K(78656K), 0.0095919 secs] 227111K->173116K(253440K), 0.0103988 secs] [Times: user=0.04 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.824+0000: 2.860: [CMS-concurrent-sweep: 0.009/0.020 secs] [Times: user=0.05 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:03.824+0000: 2.861: [CMS-concurrent-reset-start]
+2026-12-19T14:01:03.825+0000: 2.861: [CMS-concurrent-reset: 0.000/0.000 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.830+0000: 2.866: [GC (Allocation Failure) 2026-12-19T14:01:03.830+0000: 2.867: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8912888 bytes,    8912888 total
+: 78655K->8703K(78656K), 0.0086033 secs] 228057K->174445K(253440K), 0.0095530 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.840+0000: 2.877: [GC (CMS Initial Mark) [1 CMS-initial-mark: 165741K(174784K)] 175862K(253440K), 0.0004712 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.841+0000: 2.878: [CMS-concurrent-mark-start]
+2026-12-19T14:01:03.850+0000: 2.886: [GC (Allocation Failure) 2026-12-19T14:01:03.850+0000: 2.887: [ParNew: 78655K->78655K(78656K), 0.0002603 secs]2026-12-19T14:01:03.851+0000: 2.887: [CMS2026-12-19T14:01:03.851+0000: 2.888: [CMS-concurrent-mark: 0.009/0.010 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+ (concurrent mode failure): 165741K->113234K(174784K), 0.0317101 secs] 244397K->113234K(253440K), [Metaspace: 2681K->2681K(1056768K)], 0.0329658 secs] [Times: user=0.03 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:03.891+0000: 2.928: [GC (Allocation Failure) 2026-12-19T14:01:03.892+0000: 2.928: [ParNew
+Desired survivor size 4456448 bytes, new threshold 1 (max 6)
+- age   1:    8906480 bytes,    8906480 total
+: 69772K->8703K(78656K), 0.0068503 secs] 183006K->135644K(253440K), 0.0075556 secs] [Times: user=0.03 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.900+0000: 2.936: [GC (CMS Initial Mark) [1 CMS-initial-mark: 126941K(174784K)] 137286K(253440K), 0.0003876 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:03.900+0000: 2.937: [CMS-concurrent-mark-start]
+2026-12-19T14:01:03.909+0000: 2.946: [CMS-concurrent-mark: 0.009/0.009 secs] [Times: user=0.02 sys=0.00, real=0.01 secs] 
+2026-12-19T14:01:03.910+0000: 2.946: [GC (Allocation Failure) 2026-12-19T14:01:03.910+0000: 2.947: [ParNew (promotion failed): 78446K->78192K(78656K), 0.0167172 secs]2026-12-19T14:01:03.928+0000: 2.964: [CMS (concurrent mode failure): 174559K->174590K(174784K), 0.0553504 secs] 205387K->185344K(253440K), [Metaspace: 2683K->2683K(1056768K)], 0.0738536 secs] [Times: user=0.11 sys=0.00, real=0.07 secs] 
+2026-12-19T14:01:03.994+0000: 3.030: [Full GC (Allocation Failure) 2026-12-19T14:01:03.994+0000: 3.031: [CMS: 174590K->174590K(174784K), 0.0272521 secs] 252786K->252677K(253440K), [Metaspace: 2683K->2683K(1056768K)], 0.0284792 secs] [Times: user=0.03 sys=0.00, real=0.03 secs] 
+2026-12-19T14:01:04.023+0000: 3.060: [GC (CMS Initial Mark) [1 CMS-initial-mark: 174590K(174784K)] 252933K(253440K), 0.0009338 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:04.025+0000: 3.062: [CMS-concurrent-mark-start]
+2026-12-19T14:01:04.025+0000: 3.062: [Full GC (Allocation Failure) 2026-12-19T14:01:04.026+0000: 3.062: [CMS2026-12-19T14:01:04.031+0000: 3.068: [CMS-concurrent-mark: 0.005/0.006 secs] [Times: user=0.01 sys=0.00, real=0.01 secs] 
+ (concurrent mode failure): 174590K->174590K(174784K), 0.0178727 secs] 252933K->252933K(253440K), [Metaspace: 2683K->2683K(1056768K)], 0.0189285 secs] [Times: user=0.02 sys=0.00, real=0.02 secs] 
+2026-12-19T14:01:04.045+0000: 3.081: [Full GC (Allocation Failure) 2026-12-19T14:01:04.045+0000: 3.082: [CMS: 174590K->174576K(174784K), 0.0533552 secs] 252933K->252919K(253440K), [Metaspace: 2683K->2683K(1056768K)], 0.0544337 secs] [Times: user=0.05 sys=0.00, real=0.06 secs] 
+2026-12-19T14:01:04.101+0000: 3.137: [Full GC (System.gc()) 2026-12-19T14:01:04.101+0000: 3.138: [CMS: 174576K->113134K(174784K), 0.0416653 secs] 252977K->113134K(253440K), [Metaspace: 2683K->2683K(1056768K)], 0.0432892 secs] [Times: user=0.04 sys=0.00, real=0.04 secs] 
+2026-12-19T14:01:04.146+0000: 3.182: [GC (CMS Initial Mark) [1 CMS-initial-mark: 113134K(174784K)] 113134K(253440K), 0.0007747 secs] [Times: user=0.00 sys=0.00, real=0.00 secs] 
+2026-12-19T14:01:04.147+0000: 3.184: [CMS-concurrent-mark-start]
+Heap
+ par new generation   total 78656K, used 2293K [0x00000000f0000000, 0x00000000f5550000, 0x00000000f5550000)
+  eden space 69952K,   3% used [0x00000000f0000000, 0x00000000f023d410, 0x00000000f4450000)
+  from space 8704K,   0% used [0x00000000f4450000, 0x00000000f4450000, 0x00000000f4cd0000)
+  to   space 8704K,   0% used [0x00000000f4cd0000, 0x00000000f4cd0000, 0x00000000f5550000)
+ concurrent mark-sweep generation total 174784K, used 113134K [0x00000000f5550000, 0x0000000100000000, 0x0000000100000000)
+ Metaspace       used 2691K, capacity 4486K, committed 4864K, reserved 1056768K
+  class space    used 280K, capacity 386K, committed 512K, reserved 1048576K

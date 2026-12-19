@@ -1,0 +1,1805 @@
+Classfile /out/release-21/demo/Color.class
+  Last modified Dec 19, 2026; size 1284 bytes
+  SHA-256 checksum 50fe96e55cb90d448196695352d4cd150f37eead3b75d2de10d9a713db1d7f00
+  Compiled from "Color.java"
+public final class demo.Color extends java.lang.Enum<demo.Color>
+  minor version: 0
+  major version: 65
+  flags: (0x4031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER, ACC_ENUM
+  this_class: #1                          // demo/Color
+  super_class: #23                        // java/lang/Enum
+  interfaces: 0, fields: 5, methods: 7, attributes: 2
+Constant pool:
+   #1 = Class              #2             // demo/Color
+   #2 = Utf8               demo/Color
+   #3 = Fieldref           #1.#4          // demo/Color.RED:Ldemo/Color;
+   #4 = NameAndType        #5:#6          // RED:Ldemo/Color;
+   #5 = Utf8               RED
+   #6 = Utf8               Ldemo/Color;
+   #7 = Fieldref           #1.#8          // demo/Color.GREEN:Ldemo/Color;
+   #8 = NameAndType        #9:#6          // GREEN:Ldemo/Color;
+   #9 = Utf8               GREEN
+  #10 = Fieldref           #1.#11         // demo/Color.BLUE:Ldemo/Color;
+  #11 = NameAndType        #12:#6         // BLUE:Ldemo/Color;
+  #12 = Utf8               BLUE
+  #13 = Fieldref           #1.#14         // demo/Color.$VALUES:[Ldemo/Color;
+  #14 = NameAndType        #15:#16        // $VALUES:[Ldemo/Color;
+  #15 = Utf8               $VALUES
+  #16 = Utf8               [Ldemo/Color;
+  #17 = Methodref          #18.#19        // "[Ldemo/Color;".clone:()Ljava/lang/Object;
+  #18 = Class              #16            // "[Ldemo/Color;"
+  #19 = NameAndType        #20:#21        // clone:()Ljava/lang/Object;
+  #20 = Utf8               clone
+  #21 = Utf8               ()Ljava/lang/Object;
+  #22 = Methodref          #23.#24        // java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+  #23 = Class              #25            // java/lang/Enum
+  #24 = NameAndType        #26:#27        // valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+  #25 = Utf8               java/lang/Enum
+  #26 = Utf8               valueOf
+  #27 = Utf8               (Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+  #28 = Methodref          #23.#29        // java/lang/Enum."<init>":(Ljava/lang/String;I)V
+  #29 = NameAndType        #30:#31        // "<init>":(Ljava/lang/String;I)V
+  #30 = Utf8               <init>
+  #31 = Utf8               (Ljava/lang/String;I)V
+  #32 = Fieldref           #1.#33         // demo/Color.rgb:I
+  #33 = NameAndType        #34:#35        // rgb:I
+  #34 = Utf8               rgb
+  #35 = Utf8               I
+  #36 = Methodref          #1.#37         // demo/Color.ordinal:()I
+  #37 = NameAndType        #38:#39        // ordinal:()I
+  #38 = Utf8               ordinal
+  #39 = Utf8               ()I
+  #40 = String             #5             // RED
+  #41 = Integer            16711680
+  #42 = Methodref          #1.#43         // demo/Color."<init>":(Ljava/lang/String;II)V
+  #43 = NameAndType        #30:#44        // "<init>":(Ljava/lang/String;II)V
+  #44 = Utf8               (Ljava/lang/String;II)V
+  #45 = String             #9             // GREEN
+  #46 = Integer            65280
+  #47 = String             #12            // BLUE
+  #48 = Methodref          #1.#49         // demo/Color.$values:()[Ldemo/Color;
+  #49 = NameAndType        #50:#51        // $values:()[Ldemo/Color;
+  #50 = Utf8               $values
+  #51 = Utf8               ()[Ldemo/Color;
+  #52 = Utf8               values
+  #53 = Utf8               Code
+  #54 = Utf8               LineNumberTable
+  #55 = Utf8               (Ljava/lang/String;)Ldemo/Color;
+  #56 = Utf8               MethodParameters
+  #57 = Utf8               name
+  #58 = Utf8               $enum$name
+  #59 = Utf8               $enum$ordinal
+  #60 = Utf8               Signature
+  #61 = Utf8               (I)V
+  #62 = Utf8               next
+  #63 = Utf8               ()Ldemo/Color;
+  #64 = Utf8               StackMapTable
+  #65 = Utf8               <clinit>
+  #66 = Utf8               ()V
+  #67 = Utf8               Ljava/lang/Enum<Ldemo/Color;>;
+  #68 = Utf8               SourceFile
+  #69 = Utf8               Color.java
+{
+  public static final demo.Color RED;
+    descriptor: Ldemo/Color;
+    flags: (0x4019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL, ACC_ENUM
+
+  public static final demo.Color GREEN;
+    descriptor: Ldemo/Color;
+    flags: (0x4019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL, ACC_ENUM
+
+  public static final demo.Color BLUE;
+    descriptor: Ldemo/Color;
+    flags: (0x4019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL, ACC_ENUM
+
+  private final int rgb;
+    descriptor: I
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private static final demo.Color[] $VALUES;
+    descriptor: [Ldemo/Color;
+    flags: (0x101a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL, ACC_SYNTHETIC
+
+  public static demo.Color[] values();
+    descriptor: ()[Ldemo/Color;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #13                 // Field $VALUES:[Ldemo/Color;
+         3: invokevirtual #17                 // Method "[Ldemo/Color;".clone:()Ljava/lang/Object;
+         6: checkcast     #18                 // class "[Ldemo/Color;"
+         9: areturn
+      LineNumberTable:
+        line 4: 0
+
+  public static demo.Color valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ldemo/Color;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: ldc           #1                  // class demo/Color
+         2: aload_0
+         3: invokestatic  #22                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+         6: checkcast     #1                  // class demo/Color
+         9: areturn
+      LineNumberTable:
+        line 4: 0
+    MethodParameters:
+      Name                           Flags
+      name                           mandated
+
+  private demo.Color(int);
+    descriptor: (Ljava/lang/String;II)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #28                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+         6: aload_0
+         7: iload_3
+         8: putfield      #32                 // Field rgb:I
+        11: return
+      LineNumberTable:
+        line 11: 0
+        line 12: 6
+        line 13: 11
+    MethodParameters:
+      Name                           Flags
+      $enum$name                     synthetic
+      $enum$ordinal                  synthetic
+      rgb
+    Signature: #61                          // (I)V
+
+  public int rgb();
+    descriptor: ()I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #32                 // Field rgb:I
+         4: ireturn
+      LineNumberTable:
+        line 16: 0
+
+  public demo.Color next();
+    descriptor: ()Ldemo/Color;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokevirtual #36                 // Method ordinal:()I
+         4: lookupswitch  { // 2
+                       0: 32
+                       1: 36
+                 default: 40
+            }
+        32: getstatic     #7                  // Field GREEN:Ldemo/Color;
+        35: areturn
+        36: getstatic     #10                 // Field BLUE:Ldemo/Color;
+        39: areturn
+        40: getstatic     #3                  // Field RED:Ldemo/Color;
+        43: areturn
+      LineNumberTable:
+        line 20: 0
+        line 22: 32
+        line 24: 36
+        line 26: 40
+      StackMapTable: number_of_entries = 3
+        frame_type = 32 /* same */
+        frame_type = 3 /* same */
+        frame_type = 3 /* same */
+
+  private static demo.Color[] $values();
+    descriptor: ()[Ldemo/Color;
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=0, args_size=0
+         0: iconst_3
+         1: anewarray     #1                  // class demo/Color
+         4: dup
+         5: iconst_0
+         6: getstatic     #3                  // Field RED:Ldemo/Color;
+         9: aastore
+        10: dup
+        11: iconst_1
+        12: getstatic     #7                  // Field GREEN:Ldemo/Color;
+        15: aastore
+        16: dup
+        17: iconst_2
+        18: getstatic     #10                 // Field BLUE:Ldemo/Color;
+        21: aastore
+        22: areturn
+      LineNumberTable:
+        line 4: 0
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=5, locals=0, args_size=0
+         0: new           #1                  // class demo/Color
+         3: dup
+         4: ldc           #40                 // String RED
+         6: iconst_0
+         7: ldc           #41                 // int 16711680
+         9: invokespecial #42                 // Method "<init>":(Ljava/lang/String;II)V
+        12: putstatic     #3                  // Field RED:Ldemo/Color;
+        15: new           #1                  // class demo/Color
+        18: dup
+        19: ldc           #45                 // String GREEN
+        21: iconst_1
+        22: ldc           #46                 // int 65280
+        24: invokespecial #42                 // Method "<init>":(Ljava/lang/String;II)V
+        27: putstatic     #7                  // Field GREEN:Ldemo/Color;
+        30: new           #1                  // class demo/Color
+        33: dup
+        34: ldc           #47                 // String BLUE
+        36: iconst_2
+        37: sipush        255
+        40: invokespecial #42                 // Method "<init>":(Ljava/lang/String;II)V
+        43: putstatic     #10                 // Field BLUE:Ldemo/Color;
+        46: invokestatic  #48                 // Method $values:()[Ldemo/Color;
+        49: putstatic     #13                 // Field $VALUES:[Ldemo/Color;
+        52: return
+      LineNumberTable:
+        line 5: 0
+        line 6: 15
+        line 7: 30
+        line 4: 46
+}
+Signature: #67                          // Ljava/lang/Enum<Ldemo/Color;>;
+SourceFile: "Color.java"
+Classfile /out/release-21/demo/internal/DefaultGreeter.class
+  Last modified Dec 19, 2026; size 784 bytes
+  SHA-256 checksum 29334131ad803f389a7ef9c361133981c9759fe31f483b94a0e212190e0665d8
+  Compiled from "DefaultGreeter.java"
+public final class demo.internal.DefaultGreeter implements demo.spi.Greeter
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #11                         // demo/internal/DefaultGreeter
+  super_class: #2                         // java/lang/Object
+  interfaces: 1, fields: 0, methods: 2, attributes: 3
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = InvokeDynamic      #0:#8          // #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #8 = NameAndType        #9:#10         // makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+   #9 = Utf8               makeConcatWithConstants
+  #10 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #11 = Class              #12            // demo/internal/DefaultGreeter
+  #12 = Utf8               demo/internal/DefaultGreeter
+  #13 = Class              #14            // demo/spi/Greeter
+  #14 = Utf8               demo/spi/Greeter
+  #15 = Utf8               Code
+  #16 = Utf8               LineNumberTable
+  #17 = Utf8               greet
+  #18 = Utf8               MethodParameters
+  #19 = Utf8               name
+  #20 = Utf8               SourceFile
+  #21 = Utf8               DefaultGreeter.java
+  #22 = Utf8               BootstrapMethods
+  #23 = String             #24            // Hello, \u0001
+  #24 = Utf8               Hello, \u0001
+  #25 = MethodHandle       6:#26          // REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #26 = Methodref          #27.#28        // java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #27 = Class              #29            // java/lang/invoke/StringConcatFactory
+  #28 = NameAndType        #9:#30         // makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #29 = Utf8               java/lang/invoke/StringConcatFactory
+  #30 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+  #31 = Utf8               InnerClasses
+  #32 = Class              #33            // java/lang/invoke/MethodHandles$Lookup
+  #33 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #34 = Class              #35            // java/lang/invoke/MethodHandles
+  #35 = Utf8               java/lang/invoke/MethodHandles
+  #36 = Utf8               Lookup
+{
+  public demo.internal.DefaultGreeter();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 5: 0
+
+  public java.lang.String greet(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_1
+         1: invokedynamic #7,  0              // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+         6: areturn
+      LineNumberTable:
+        line 8: 0
+    MethodParameters:
+      Name                           Flags
+      name
+}
+SourceFile: "DefaultGreeter.java"
+BootstrapMethods:
+  0: #25 REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #23 Hello, \u0001
+InnerClasses:
+  public static final #36= #32 of #34;    // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Classfile /out/release-21/demo/Pair.class
+  Last modified Dec 19, 2026; size 1552 bytes
+  SHA-256 checksum 4a4354f948074d7b390276433f6f2adc567b8314adffe286463edd77f4adf67c
+  Compiled from "Pair.java"
+public final class demo.Pair<K extends java.lang.Comparable<K>, V extends java.lang.Object> extends java.lang.Record
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #8                          // demo/Pair
+  super_class: #2                         // java/lang/Record
+  interfaces: 0, fields: 2, methods: 6, attributes: 5
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Record."<init>":()V
+   #2 = Class              #4             // java/lang/Record
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Record
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Fieldref           #8.#9          // demo/Pair.key:Ljava/lang/Comparable;
+   #8 = Class              #10            // demo/Pair
+   #9 = NameAndType        #11:#12        // key:Ljava/lang/Comparable;
+  #10 = Utf8               demo/Pair
+  #11 = Utf8               key
+  #12 = Utf8               Ljava/lang/Comparable;
+  #13 = Fieldref           #8.#14         // demo/Pair.values:Ljava/util/List;
+  #14 = NameAndType        #15:#16        // values:Ljava/util/List;
+  #15 = Utf8               values
+  #16 = Utf8               Ljava/util/List;
+  #17 = InvokeDynamic      #0:#18         // #0:toString:(Ldemo/Pair;)Ljava/lang/String;
+  #18 = NameAndType        #19:#20        // toString:(Ldemo/Pair;)Ljava/lang/String;
+  #19 = Utf8               toString
+  #20 = Utf8               (Ldemo/Pair;)Ljava/lang/String;
+  #21 = InvokeDynamic      #0:#22         // #0:hashCode:(Ldemo/Pair;)I
+  #22 = NameAndType        #23:#24        // hashCode:(Ldemo/Pair;)I
+  #23 = Utf8               hashCode
+  #24 = Utf8               (Ldemo/Pair;)I
+  #25 = InvokeDynamic      #0:#26         // #0:equals:(Ldemo/Pair;Ljava/lang/Object;)Z
+  #26 = NameAndType        #27:#28        // equals:(Ldemo/Pair;Ljava/lang/Object;)Z
+  #27 = Utf8               equals
+  #28 = Utf8               (Ldemo/Pair;Ljava/lang/Object;)Z
+  #29 = Utf8               Signature
+  #30 = Utf8               TK;
+  #31 = Utf8               Ljava/util/List<TV;>;
+  #32 = Utf8               (Ljava/lang/Comparable;Ljava/util/List;)V
+  #33 = Utf8               Code
+  #34 = Utf8               LineNumberTable
+  #35 = Utf8               MethodParameters
+  #36 = Utf8               (TK;Ljava/util/List<TV;>;)V
+  #37 = Utf8               ()Ljava/lang/String;
+  #38 = Utf8               ()I
+  #39 = Utf8               (Ljava/lang/Object;)Z
+  #40 = Utf8               o
+  #41 = Utf8               ()Ljava/lang/Comparable;
+  #42 = Utf8               ()TK;
+  #43 = Utf8               ()Ljava/util/List;
+  #44 = Utf8               ()Ljava/util/List<TV;>;
+  #45 = Utf8               <K::Ljava/lang/Comparable<TK;>;V:Ljava/lang/Object;>Ljava/lang/Record;
+  #46 = Utf8               SourceFile
+  #47 = Utf8               Pair.java
+  #48 = Utf8               Record
+  #49 = Utf8               BootstrapMethods
+  #50 = String             #51            // key;values
+  #51 = Utf8               key;values
+  #52 = MethodHandle       1:#7           // REF_getField demo/Pair.key:Ljava/lang/Comparable;
+  #53 = MethodHandle       1:#13          // REF_getField demo/Pair.values:Ljava/util/List;
+  #54 = MethodHandle       6:#55          // REF_invokeStatic java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #55 = Methodref          #56.#57        // java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #56 = Class              #58            // java/lang/runtime/ObjectMethods
+  #57 = NameAndType        #59:#60        // bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #58 = Utf8               java/lang/runtime/ObjectMethods
+  #59 = Utf8               bootstrap
+  #60 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #61 = Utf8               InnerClasses
+  #62 = Class              #63            // java/lang/invoke/MethodHandles$Lookup
+  #63 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #64 = Class              #65            // java/lang/invoke/MethodHandles
+  #65 = Utf8               java/lang/invoke/MethodHandles
+  #66 = Utf8               Lookup
+{
+  private final K key;
+    descriptor: Ljava/lang/Comparable;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Signature: #30                          // TK;
+
+  private final java.util.List<V> values;
+    descriptor: Ljava/util/List;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Signature: #31                          // Ljava/util/List<TV;>;
+
+  public demo.Pair(K, java.util.List<V>);
+    descriptor: (Ljava/lang/Comparable;Ljava/util/List;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=3
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field key:Ljava/lang/Comparable;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field values:Ljava/util/List;
+        14: return
+      LineNumberTable:
+        line 5: 0
+    MethodParameters:
+      Name                           Flags
+      key
+      values
+    Signature: #36                          // (TK;Ljava/util/List<TV;>;)V
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #17,  0             // InvokeDynamic #0:toString:(Ldemo/Pair;)Ljava/lang/String;
+         6: areturn
+      LineNumberTable:
+        line 5: 0
+
+  public final int hashCode();
+    descriptor: ()I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #21,  0             // InvokeDynamic #0:hashCode:(Ldemo/Pair;)I
+         6: ireturn
+      LineNumberTable:
+        line 5: 0
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #25,  0             // InvokeDynamic #0:equals:(Ldemo/Pair;Ljava/lang/Object;)Z
+         7: ireturn
+      LineNumberTable:
+        line 5: 0
+    MethodParameters:
+      Name                           Flags
+      o
+
+  public K key();
+    descriptor: ()Ljava/lang/Comparable;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #7                  // Field key:Ljava/lang/Comparable;
+         4: areturn
+      LineNumberTable:
+        line 5: 0
+    Signature: #42                          // ()TK;
+
+  public java.util.List<V> values();
+    descriptor: ()Ljava/util/List;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #13                 // Field values:Ljava/util/List;
+         4: areturn
+      LineNumberTable:
+        line 5: 0
+    Signature: #44                          // ()Ljava/util/List<TV;>;
+}
+Signature: #45                          // <K::Ljava/lang/Comparable<TK;>;V:Ljava/lang/Object;>Ljava/lang/Record;
+SourceFile: "Pair.java"
+Record:
+  K key;
+    descriptor: Ljava/lang/Comparable;
+    Signature: #30                          // TK;
+
+  java.util.List<V> values;
+    descriptor: Ljava/util/List;
+    Signature: #31                          // Ljava/util/List<TV;>;
+
+BootstrapMethods:
+  0: #54 REF_invokeStatic java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+    Method arguments:
+      #8 demo/Pair
+      #50 key;values
+      #52 REF_getField demo/Pair.key:Ljava/lang/Comparable;
+      #53 REF_getField demo/Pair.values:Ljava/util/List;
+InnerClasses:
+  public static final #66= #62 of #64;    // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Classfile /out/release-21/demo/Sample$1.class
+  Last modified Dec 19, 2026; size 502 bytes
+  SHA-256 checksum 942cca11dbf69c3238deab90047fbf0dd500a980e800349a13fd844ee3a42cb7
+  Compiled from "Sample.java"
+class demo.Sample$1 implements java.lang.Runnable
+  minor version: 0
+  major version: 65
+  flags: (0x0020) ACC_SUPER
+  this_class: #2                          // demo/Sample$1
+  super_class: #8                         // java/lang/Object
+  interfaces: 1, fields: 1, methods: 2, attributes: 4
+Constant pool:
+   #1 = Fieldref           #2.#3          // demo/Sample$1.this$0:Ldemo/Sample;
+   #2 = Class              #4             // demo/Sample$1
+   #3 = NameAndType        #5:#6          // this$0:Ldemo/Sample;
+   #4 = Utf8               demo/Sample$1
+   #5 = Utf8               this$0
+   #6 = Utf8               Ldemo/Sample;
+   #7 = Methodref          #8.#9          // java/lang/Object."<init>":()V
+   #8 = Class              #10            // java/lang/Object
+   #9 = NameAndType        #11:#12        // "<init>":()V
+  #10 = Utf8               java/lang/Object
+  #11 = Utf8               <init>
+  #12 = Utf8               ()V
+  #13 = Fieldref           #14.#15        // demo/Sample.counter:I
+  #14 = Class              #16            // demo/Sample
+  #15 = NameAndType        #17:#18        // counter:I
+  #16 = Utf8               demo/Sample
+  #17 = Utf8               counter
+  #18 = Utf8               I
+  #19 = Class              #20            // java/lang/Runnable
+  #20 = Utf8               java/lang/Runnable
+  #21 = Utf8               (Ldemo/Sample;)V
+  #22 = Utf8               Code
+  #23 = Utf8               LineNumberTable
+  #24 = Utf8               MethodParameters
+  #25 = Utf8               run
+  #26 = Utf8               SourceFile
+  #27 = Utf8               Sample.java
+  #28 = Utf8               EnclosingMethod
+  #29 = NameAndType        #25:#12        // run:()V
+  #30 = Utf8               NestHost
+  #31 = Utf8               InnerClasses
+{
+  final demo.Sample this$0;
+    descriptor: Ldemo/Sample;
+    flags: (0x1010) ACC_FINAL, ACC_SYNTHETIC
+
+  demo.Sample$1(demo.Sample);
+    descriptor: (Ldemo/Sample;)V
+    flags: (0x0000)
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #1                  // Field this$0:Ldemo/Sample;
+         5: aload_0
+         6: invokespecial #7                  // Method java/lang/Object."<init>":()V
+         9: return
+      LineNumberTable:
+        line 37: 0
+    MethodParameters:
+      Name                           Flags
+      this$0                         final mandated
+
+  public void run();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #1                  // Field this$0:Ldemo/Sample;
+         4: dup
+         5: getfield      #13                 // Field demo/Sample.counter:I
+         8: iconst_1
+         9: iadd
+        10: putfield      #13                 // Field demo/Sample.counter:I
+        13: return
+      LineNumberTable:
+        line 40: 0
+        line 41: 13
+}
+SourceFile: "Sample.java"
+EnclosingMethod: #14.#29                // demo.Sample.run
+NestHost: class demo/Sample
+InnerClasses:
+  #2;                                     // class demo/Sample$1
+Classfile /out/release-21/demo/Sample$1Collector.class
+  Last modified Dec 19, 2026; size 563 bytes
+  SHA-256 checksum 885889c6fff32aabb736d5f25590926810b989d2c87118b12fec3c5596f1f7d8
+  Compiled from "Sample.java"
+class demo.Sample$1Collector
+  minor version: 0
+  major version: 65
+  flags: (0x0020) ACC_SUPER
+  this_class: #11                         // demo/Sample$1Collector
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 1, attributes: 4
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Class              #8             // java/util/ArrayList
+   #8 = Utf8               java/util/ArrayList
+   #9 = Methodref          #7.#3          // java/util/ArrayList."<init>":()V
+  #10 = Fieldref           #11.#12        // demo/Sample$1Collector.result:Ljava/util/List;
+  #11 = Class              #13            // demo/Sample$1Collector
+  #12 = NameAndType        #14:#15        // result:Ljava/util/List;
+  #13 = Utf8               demo/Sample$1Collector
+  #14 = Utf8               result
+  #15 = Utf8               Ljava/util/List;
+  #16 = Utf8               Signature
+  #17 = Utf8               Ljava/util/List<TR;>;
+  #18 = Utf8               (Ldemo/Sample;)V
+  #19 = Utf8               Code
+  #20 = Utf8               LineNumberTable
+  #21 = Utf8               MethodParameters
+  #22 = Utf8               this$0
+  #23 = Utf8               SourceFile
+  #24 = Utf8               Sample.java
+  #25 = Utf8               EnclosingMethod
+  #26 = Class              #27            // demo/Sample
+  #27 = Utf8               demo/Sample
+  #28 = NameAndType        #29:#30        // map:(Ljava/util/function/Function;)Ljava/util/List;
+  #29 = Utf8               map
+  #30 = Utf8               (Ljava/util/function/Function;)Ljava/util/List;
+  #31 = Utf8               NestHost
+  #32 = Utf8               InnerClasses
+  #33 = Utf8               Collector
+{
+  final java.util.List<R> result;
+    descriptor: Ljava/util/List;
+    flags: (0x0010) ACC_FINAL
+    Signature: #17                          // Ljava/util/List<TR;>;
+
+  demo.Sample$1Collector(demo.Sample);
+    descriptor: (Ldemo/Sample;)V
+    flags: (0x0000)
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #10                 // Field result:Ljava/util/List;
+        15: return
+      LineNumberTable:
+        line 47: 0
+        line 48: 4
+    MethodParameters:
+      Name                           Flags
+      this$0                         final mandated
+}
+SourceFile: "Sample.java"
+EnclosingMethod: #26.#28                // demo.Sample.map
+NestHost: class demo/Sample
+InnerClasses:
+  #33= #11;                               // Collector=class demo/Sample$1Collector
+Classfile /out/release-21/demo/Sample$Inner.class
+  Last modified Dec 19, 2026; size 500 bytes
+  SHA-256 checksum 171b69e652724ce72d97345e9e68a87aad1b02ccf0a604db243f842d4230f8e7
+  Compiled from "Sample.java"
+class demo.Sample$Inner
+  minor version: 0
+  major version: 65
+  flags: (0x0020) ACC_SUPER
+  this_class: #2                          // demo/Sample$Inner
+  super_class: #8                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 2, attributes: 3
+Constant pool:
+   #1 = Fieldref           #2.#3          // demo/Sample$Inner.this$0:Ldemo/Sample;
+   #2 = Class              #4             // demo/Sample$Inner
+   #3 = NameAndType        #5:#6          // this$0:Ldemo/Sample;
+   #4 = Utf8               demo/Sample$Inner
+   #5 = Utf8               this$0
+   #6 = Utf8               Ldemo/Sample;
+   #7 = Methodref          #8.#9          // java/lang/Object."<init>":()V
+   #8 = Class              #10            // java/lang/Object
+   #9 = NameAndType        #11:#12        // "<init>":()V
+  #10 = Utf8               java/lang/Object
+  #11 = Utf8               <init>
+  #12 = Utf8               ()V
+  #13 = Fieldref           #14.#15        // demo/Sample.items:Ljava/util/List;
+  #14 = Class              #16            // demo/Sample
+  #15 = NameAndType        #17:#18        // items:Ljava/util/List;
+  #16 = Utf8               demo/Sample
+  #17 = Utf8               items
+  #18 = Utf8               Ljava/util/List;
+  #19 = InterfaceMethodref #20.#21        // java/util/List.size:()I
+  #20 = Class              #22            // java/util/List
+  #21 = NameAndType        #23:#24        // size:()I
+  #22 = Utf8               java/util/List
+  #23 = Utf8               size
+  #24 = Utf8               ()I
+  #25 = Utf8               (Ldemo/Sample;)V
+  #26 = Utf8               Code
+  #27 = Utf8               LineNumberTable
+  #28 = Utf8               MethodParameters
+  #29 = Utf8               SourceFile
+  #30 = Utf8               Sample.java
+  #31 = Utf8               NestHost
+  #32 = Utf8               InnerClasses
+  #33 = Utf8               Inner
+{
+  final demo.Sample this$0;
+    descriptor: Ldemo/Sample;
+    flags: (0x1010) ACC_FINAL, ACC_SYNTHETIC
+
+  demo.Sample$Inner(demo.Sample);
+    descriptor: (Ldemo/Sample;)V
+    flags: (0x0000)
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #1                  // Field this$0:Ldemo/Sample;
+         5: aload_0
+         6: invokespecial #7                  // Method java/lang/Object."<init>":()V
+         9: return
+      LineNumberTable:
+        line 29: 0
+    MethodParameters:
+      Name                           Flags
+      this$0                         final mandated
+
+  int size();
+    descriptor: ()I
+    flags: (0x0000)
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #1                  // Field this$0:Ldemo/Sample;
+         4: getfield      #13                 // Field demo/Sample.items:Ljava/util/List;
+         7: invokeinterface #19,  1           // InterfaceMethod java/util/List.size:()I
+        12: ireturn
+      LineNumberTable:
+        line 31: 0
+}
+SourceFile: "Sample.java"
+NestHost: class demo/Sample
+InnerClasses:
+  #33= #2 of #14;                         // Inner=class demo/Sample$Inner of class demo/Sample
+Classfile /out/release-21/demo/Sample$Nested.class
+  Last modified Dec 19, 2026; size 310 bytes
+  SHA-256 checksum d973ccd60e8cc6d1061b22f25fefda087c852654232c8767f512aa87ca9a1cd0
+  Compiled from "Sample.java"
+public class demo.Sample$Nested
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #7                          // demo/Sample$Nested
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 1, attributes: 3
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Class              #8             // demo/Sample$Nested
+   #8 = Utf8               demo/Sample$Nested
+   #9 = Utf8               name
+  #10 = Utf8               Ljava/lang/String;
+  #11 = Utf8               Code
+  #12 = Utf8               LineNumberTable
+  #13 = Utf8               SourceFile
+  #14 = Utf8               Sample.java
+  #15 = Utf8               NestHost
+  #16 = Class              #17            // demo/Sample
+  #17 = Utf8               demo/Sample
+  #18 = Utf8               InnerClasses
+  #19 = Utf8               Nested
+{
+  public java.lang.String name;
+    descriptor: Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+
+  public demo.Sample$Nested();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 24: 0
+}
+SourceFile: "Sample.java"
+NestHost: class demo/Sample
+InnerClasses:
+  public static #19= #7 of #16;           // Nested=class demo/Sample$Nested of class demo/Sample
+Classfile /out/release-21/demo/Sample.class
+  Last modified Dec 19, 2026; size 3018 bytes
+  SHA-256 checksum f059f4aa54a743d955c8f3b3e9324025bd468dccd5635f64c416dbd9b90a9ec3
+  Compiled from "Sample.java"
+public class demo.Sample<T extends java.lang.Comparable<T>> extends java.lang.Object implements java.io.Serializable, java.lang.Runnable
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #11                         // demo/Sample
+  super_class: #2                         // java/lang/Object
+  interfaces: 2, fields: 9, methods: 6, attributes: 5
+Constant pool:
+    #1 = Methodref          #2.#3         // java/lang/Object."<init>":()V
+    #2 = Class              #4            // java/lang/Object
+    #3 = NameAndType        #5:#6         // "<init>":()V
+    #4 = Utf8               java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = Class              #8            // java/util/ArrayList
+    #8 = Utf8               java/util/ArrayList
+    #9 = Methodref          #7.#3         // java/util/ArrayList."<init>":()V
+   #10 = Fieldref           #11.#12       // demo/Sample.items:Ljava/util/List;
+   #11 = Class              #13           // demo/Sample
+   #12 = NameAndType        #14:#15       // items:Ljava/util/List;
+   #13 = Utf8               demo/Sample
+   #14 = Utf8               items
+   #15 = Utf8               Ljava/util/List;
+   #16 = Class              #17           // demo/Sample$1
+   #17 = Utf8               demo/Sample$1
+   #18 = Methodref          #16.#19       // demo/Sample$1."<init>":(Ldemo/Sample;)V
+   #19 = NameAndType        #5:#20        // "<init>":(Ldemo/Sample;)V
+   #20 = Utf8               (Ldemo/Sample;)V
+   #21 = InterfaceMethodref #22.#23       // java/lang/Runnable.run:()V
+   #22 = Class              #24           // java/lang/Runnable
+   #23 = NameAndType        #25:#6        // run:()V
+   #24 = Utf8               java/lang/Runnable
+   #25 = Utf8               run
+   #26 = Class              #27           // demo/Sample$1Collector
+   #27 = Utf8               demo/Sample$1Collector
+   #28 = Methodref          #26.#19       // demo/Sample$1Collector."<init>":(Ldemo/Sample;)V
+   #29 = InvokeDynamic      #0:#30        // #0:accept:(Ldemo/Sample$1Collector;Ljava/util/function/Function;)Ljava/util/function/Consumer;
+   #30 = NameAndType        #31:#32       // accept:(Ldemo/Sample$1Collector;Ljava/util/function/Function;)Ljava/util/function/Consumer;
+   #31 = Utf8               accept
+   #32 = Utf8               (Ldemo/Sample$1Collector;Ljava/util/function/Function;)Ljava/util/function/Consumer;
+   #33 = InterfaceMethodref #34.#35       // java/util/List.forEach:(Ljava/util/function/Consumer;)V
+   #34 = Class              #36           // java/util/List
+   #35 = NameAndType        #37:#38       // forEach:(Ljava/util/function/Consumer;)V
+   #36 = Utf8               java/util/List
+   #37 = Utf8               forEach
+   #38 = Utf8               (Ljava/util/function/Consumer;)V
+   #39 = Fieldref           #26.#40       // demo/Sample$1Collector.result:Ljava/util/List;
+   #40 = NameAndType        #41:#15       // result:Ljava/util/List;
+   #41 = Utf8               result
+   #42 = InvokeDynamic      #1:#43        // #1:apply:()Ljava/util/function/Function;
+   #43 = NameAndType        #44:#45       // apply:()Ljava/util/function/Function;
+   #44 = Utf8               apply
+   #45 = Utf8               ()Ljava/util/function/Function;
+   #46 = String             #47           // héllo € \u0000 world
+   #47 = Utf8               héllo € \u0000 world
+   #48 = InterfaceMethodref #49.#50       // java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+   #49 = Class              #51           // java/util/function/Function
+   #50 = NameAndType        #44:#52       // apply:(Ljava/lang/Object;)Ljava/lang/Object;
+   #51 = Utf8               java/util/function/Function
+   #52 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+   #53 = Class              #54           // java/lang/Integer
+   #54 = Utf8               java/lang/Integer
+   #55 = Methodref          #53.#56       // java/lang/Integer.intValue:()I
+   #56 = NameAndType        #57:#58       // intValue:()I
+   #57 = Utf8               intValue
+   #58 = Utf8               ()I
+   #59 = Class              #60           // java/io/IOException
+   #60 = Utf8               java/io/IOException
+   #61 = String             #62           // too many numbers
+   #62 = Utf8               too many numbers
+   #63 = Methodref          #59.#64       // java/io/IOException."<init>":(Ljava/lang/String;)V
+   #64 = NameAndType        #5:#65        // "<init>":(Ljava/lang/String;)V
+   #65 = Utf8               (Ljava/lang/String;)V
+   #66 = InterfaceMethodref #34.#67       // java/util/List.add:(Ljava/lang/Object;)Z
+   #67 = NameAndType        #68:#69       // add:(Ljava/lang/Object;)Z
+   #68 = Utf8               add
+   #69 = Utf8               (Ljava/lang/Object;)Z
+   #70 = Class              #71           // java/io/Serializable
+   #71 = Utf8               java/io/Serializable
+   #72 = Utf8               BIG
+   #73 = Utf8               J
+   #74 = Utf8               ConstantValue
+   #75 = Long               1234567890123l
+   #77 = Utf8               RATIO
+   #78 = Utf8               D
+   #79 = Double             2.718281828459045d
+   #81 = Utf8               HALF
+   #82 = Utf8               F
+   #83 = Float              0.5f
+   #84 = Utf8               ANSWER
+   #85 = Utf8               I
+   #86 = Integer            42
+   #87 = Utf8               GREETING
+   #88 = Utf8               Ljava/lang/String;
+   #89 = Utf8               serialVersionUID
+   #90 = Long               1l
+   #92 = Utf8               counter
+   #93 = Utf8               Signature
+   #94 = Utf8               Ljava/util/List<TT;>;
+   #95 = Utf8               matrix
+   #96 = Utf8               [[I
+   #97 = Utf8               Code
+   #98 = Utf8               LineNumberTable
+   #99 = Utf8               map
+  #100 = Utf8               (Ljava/util/function/Function;)Ljava/util/List;
+  #101 = Utf8               MethodParameters
+  #102 = Utf8               mapper
+  #103 = Utf8               <R:Ljava/lang/Object;>(Ljava/util/function/Function<-TT;+TR;>;)Ljava/util/List<TR;>;
+  #104 = Utf8               join
+  #105 = Utf8               ([I[Ljava/lang/String;)[Ljava/lang/String;
+  #106 = Utf8               StackMapTable
+  #107 = Utf8               Exceptions
+  #108 = Utf8               numbers
+  #109 = Utf8               parts
+  #110 = Utf8               legacy
+  #111 = Utf8               (JD[Ljava/lang/Object;)V
+  #112 = Utf8               first
+  #113 = Utf8               second
+  #114 = Utf8               rest
+  #115 = Utf8               Deprecated
+  #116 = Utf8               RuntimeVisibleAnnotations
+  #117 = Utf8               Ljava/lang/Deprecated;
+  #118 = Utf8               lambda$map$0
+  #119 = Utf8               (Ldemo/Sample$1Collector;Ljava/util/function/Function;Ljava/lang/Comparable;)V
+  #120 = Utf8               <T::Ljava/lang/Comparable<TT;>;>Ljava/lang/Object;Ljava/io/Serializable;Ljava/lang/Runnable;
+  #121 = Utf8               SourceFile
+  #122 = Utf8               Sample.java
+  #123 = Utf8               NestMembers
+  #124 = Class              #125          // demo/Sample$Inner
+  #125 = Utf8               demo/Sample$Inner
+  #126 = Class              #127          // demo/Sample$Nested
+  #127 = Utf8               demo/Sample$Nested
+  #128 = Utf8               BootstrapMethods
+  #129 = MethodType         #130          //  (Ljava/lang/Object;)V
+  #130 = Utf8               (Ljava/lang/Object;)V
+  #131 = MethodHandle       6:#132        // REF_invokeStatic demo/Sample.lambda$map$0:(Ldemo/Sample$1Collector;Ljava/util/function/Function;Ljava/lang/Comparable;)V
+  #132 = Methodref          #11.#133      // demo/Sample.lambda$map$0:(Ldemo/Sample$1Collector;Ljava/util/function/Function;Ljava/lang/Comparable;)V
+  #133 = NameAndType        #118:#119     // lambda$map$0:(Ldemo/Sample$1Collector;Ljava/util/function/Function;Ljava/lang/Comparable;)V
+  #134 = MethodType         #135          //  (Ljava/lang/Comparable;)V
+  #135 = Utf8               (Ljava/lang/Comparable;)V
+  #136 = MethodType         #52           //  (Ljava/lang/Object;)Ljava/lang/Object;
+  #137 = MethodHandle       5:#138        // REF_invokeVirtual java/lang/String.length:()I
+  #138 = Methodref          #139.#140     // java/lang/String.length:()I
+  #139 = Class              #141          // java/lang/String
+  #140 = NameAndType        #142:#58      // length:()I
+  #141 = Utf8               java/lang/String
+  #142 = Utf8               length
+  #143 = MethodType         #144          //  (Ljava/lang/String;)Ljava/lang/Integer;
+  #144 = Utf8               (Ljava/lang/String;)Ljava/lang/Integer;
+  #145 = MethodHandle       6:#146        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #146 = Methodref          #147.#148     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #147 = Class              #149          // java/lang/invoke/LambdaMetafactory
+  #148 = NameAndType        #150:#151     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #149 = Utf8               java/lang/invoke/LambdaMetafactory
+  #150 = Utf8               metafactory
+  #151 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #152 = Utf8               InnerClasses
+  #153 = Utf8               Collector
+  #154 = Utf8               Inner
+  #155 = Utf8               Nested
+  #156 = Class              #157          // java/lang/invoke/MethodHandles$Lookup
+  #157 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #158 = Class              #159          // java/lang/invoke/MethodHandles
+  #159 = Utf8               java/lang/invoke/MethodHandles
+  #160 = Utf8               Lookup
+{
+  public static final long BIG;
+    descriptor: J
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: long 1234567890123l
+
+  public static final double RATIO;
+    descriptor: D
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: double 2.718281828459045d
+
+  public static final float HALF;
+    descriptor: F
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: float 0.5f
+
+  public static final int ANSWER;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 42
+
+  public static final java.lang.String GREETING;
+    descriptor: Ljava/lang/String;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    ConstantValue: String héllo € \u0000 world
+
+  private static final long serialVersionUID;
+    descriptor: J
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: long 1l
+
+  protected volatile transient int counter;
+    descriptor: I
+    flags: (0x00c4) ACC_PROTECTED, ACC_VOLATILE, ACC_TRANSIENT
+
+  final java.util.List<T> items;
+    descriptor: Ljava/util/List;
+    flags: (0x0010) ACC_FINAL
+    Signature: #94                          // Ljava/util/List<TT;>;
+
+  int[][] matrix;
+    descriptor: [[I
+    flags: (0x0000)
+
+  public demo.Sample();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/ArrayList
+         8: dup
+         9: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+        12: putfield      #10                 // Field items:Ljava/util/List;
+        15: return
+      LineNumberTable:
+        line 10: 0
+        line 20: 4
+
+  public synchronized void run();
+    descriptor: ()V
+    flags: (0x0021) ACC_PUBLIC, ACC_SYNCHRONIZED
+    Code:
+      stack=3, locals=2, args_size=1
+         0: new           #16                 // class demo/Sample$1
+         3: dup
+         4: aload_0
+         5: invokespecial #18                 // Method demo/Sample$1."<init>":(Ldemo/Sample;)V
+         8: astore_1
+         9: aload_1
+        10: invokeinterface #21,  1           // InterfaceMethod java/lang/Runnable.run:()V
+        15: return
+      LineNumberTable:
+        line 37: 0
+        line 43: 9
+        line 44: 15
+
+  public <R extends java.lang.Object> java.util.List<R> map(java.util.function.Function<? super T, ? extends R>);
+    descriptor: (Ljava/util/function/Function;)Ljava/util/List;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=2
+         0: new           #26                 // class demo/Sample$1Collector
+         3: dup
+         4: aload_0
+         5: invokespecial #28                 // Method demo/Sample$1Collector."<init>":(Ldemo/Sample;)V
+         8: astore_2
+         9: aload_0
+        10: getfield      #10                 // Field items:Ljava/util/List;
+        13: aload_2
+        14: aload_1
+        15: invokedynamic #29,  0             // InvokeDynamic #0:accept:(Ldemo/Sample$1Collector;Ljava/util/function/Function;)Ljava/util/function/Consumer;
+        20: invokeinterface #33,  2           // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        25: aload_2
+        26: getfield      #39                 // Field demo/Sample$1Collector.result:Ljava/util/List;
+        29: areturn
+      LineNumberTable:
+        line 50: 0
+        line 51: 9
+        line 52: 25
+    MethodParameters:
+      Name                           Flags
+      mapper
+    Signature: #103                         // <R:Ljava/lang/Object;>(Ljava/util/function/Function<-TT;+TR;>;)Ljava/util/List<TR;>;
+
+  public static java.lang.String[] join(int[], java.lang.String...) throws java.io.IOException;
+    descriptor: ([I[Ljava/lang/String;)[Ljava/lang/String;
+    flags: (0x0089) ACC_PUBLIC, ACC_STATIC, ACC_VARARGS
+    Code:
+      stack=3, locals=3, args_size=2
+         0: invokedynamic #42,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+         5: astore_2
+         6: aload_0
+         7: arraylength
+         8: aload_2
+         9: ldc           #46                 // String héllo € \u0000 world
+        11: invokeinterface #48,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        16: checkcast     #53                 // class java/lang/Integer
+        19: invokevirtual #55                 // Method java/lang/Integer.intValue:()I
+        22: if_icmple     35
+        25: new           #59                 // class java/io/IOException
+        28: dup
+        29: ldc           #61                 // String too many numbers
+        31: invokespecial #63                 // Method java/io/IOException."<init>":(Ljava/lang/String;)V
+        34: athrow
+        35: aload_1
+        36: areturn
+      LineNumberTable:
+        line 56: 0
+        line 57: 6
+        line 58: 25
+        line 60: 35
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 35
+          locals = [ class java/util/function/Function ]
+    Exceptions:
+      throws java.io.IOException
+    MethodParameters:
+      Name                           Flags
+      numbers
+      parts
+
+  public native void legacy(long, double, java.lang.Object[]);
+    descriptor: (JD[Ljava/lang/Object;)V
+    flags: (0x0101) ACC_PUBLIC, ACC_NATIVE
+    MethodParameters:
+      Name                           Flags
+      first
+      second
+      rest
+    Deprecated: true
+    RuntimeVisibleAnnotations:
+      0: #117()
+        java.lang.Deprecated
+
+  private static void lambda$map$0(demo.Sample$1Collector, java.util.function.Function, java.lang.Comparable);
+    descriptor: (Ldemo/Sample$1Collector;Ljava/util/function/Function;Ljava/lang/Comparable;)V
+    flags: (0x100a) ACC_PRIVATE, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #39                 // Field demo/Sample$1Collector.result:Ljava/util/List;
+         4: aload_1
+         5: aload_2
+         6: invokeinterface #48,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        11: invokeinterface #66,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        16: pop
+        17: return
+      LineNumberTable:
+        line 51: 0
+}
+Signature: #120                         // <T::Ljava/lang/Comparable<TT;>;>Ljava/lang/Object;Ljava/io/Serializable;Ljava/lang/Runnable;
+SourceFile: "Sample.java"
+NestMembers:
+  demo/Sample$Inner
+  demo/Sample$Nested
+  demo/Sample$1Collector
+  demo/Sample$1
+BootstrapMethods:
+  0: #145 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #129 (Ljava/lang/Object;)V
+      #131 REF_invokeStatic demo/Sample.lambda$map$0:(Ldemo/Sample$1Collector;Ljava/util/function/Function;Ljava/lang/Comparable;)V
+      #134 (Ljava/lang/Comparable;)V
+  1: #145 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #136 (Ljava/lang/Object;)Ljava/lang/Object;
+      #137 REF_invokeVirtual java/lang/String.length:()I
+      #143 (Ljava/lang/String;)Ljava/lang/Integer;
+InnerClasses:
+  #16;                                    // class demo/Sample$1
+  #153= #26;                              // Collector=class demo/Sample$1Collector
+  #154= #124 of #11;                      // Inner=class demo/Sample$Inner of class demo/Sample
+  public static #155= #126 of #11;        // Nested=class demo/Sample$Nested of class demo/Sample
+  public static final #160= #156 of #158; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Classfile /out/release-21/demo/Shape$Circle.class
+  Last modified Dec 19, 2026; size 1264 bytes
+  SHA-256 checksum ce2485f19749bfafedde81d3371dd3080d2ce5aa988492ccbf4398d27c57552a
+  Compiled from "Shape.java"
+public final class demo.Shape$Circle extends java.lang.Record implements demo.Shape
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #8                          // demo/Shape$Circle
+  super_class: #2                         // java/lang/Record
+  interfaces: 1, fields: 1, methods: 6, attributes: 5
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Record."<init>":()V
+   #2 = Class              #4             // java/lang/Record
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Record
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Fieldref           #8.#9          // demo/Shape$Circle.radius:D
+   #8 = Class              #10            // demo/Shape$Circle
+   #9 = NameAndType        #11:#12        // radius:D
+  #10 = Utf8               demo/Shape$Circle
+  #11 = Utf8               radius
+  #12 = Utf8               D
+  #13 = Class              #14            // java/lang/Math
+  #14 = Utf8               java/lang/Math
+  #15 = Double             3.141592653589793d
+  #17 = InvokeDynamic      #0:#18         // #0:toString:(Ldemo/Shape$Circle;)Ljava/lang/String;
+  #18 = NameAndType        #19:#20        // toString:(Ldemo/Shape$Circle;)Ljava/lang/String;
+  #19 = Utf8               toString
+  #20 = Utf8               (Ldemo/Shape$Circle;)Ljava/lang/String;
+  #21 = InvokeDynamic      #0:#22         // #0:hashCode:(Ldemo/Shape$Circle;)I
+  #22 = NameAndType        #23:#24        // hashCode:(Ldemo/Shape$Circle;)I
+  #23 = Utf8               hashCode
+  #24 = Utf8               (Ldemo/Shape$Circle;)I
+  #25 = InvokeDynamic      #0:#26         // #0:equals:(Ldemo/Shape$Circle;Ljava/lang/Object;)Z
+  #26 = NameAndType        #27:#28        // equals:(Ldemo/Shape$Circle;Ljava/lang/Object;)Z
+  #27 = Utf8               equals
+  #28 = Utf8               (Ldemo/Shape$Circle;Ljava/lang/Object;)Z
+  #29 = Class              #30            // demo/Shape
+  #30 = Utf8               demo/Shape
+  #31 = Utf8               (D)V
+  #32 = Utf8               Code
+  #33 = Utf8               LineNumberTable
+  #34 = Utf8               MethodParameters
+  #35 = Utf8               area
+  #36 = Utf8               ()D
+  #37 = Utf8               ()Ljava/lang/String;
+  #38 = Utf8               ()I
+  #39 = Utf8               (Ljava/lang/Object;)Z
+  #40 = Utf8               o
+  #41 = Utf8               SourceFile
+  #42 = Utf8               Shape.java
+  #43 = Utf8               NestHost
+  #44 = Utf8               Record
+  #45 = Utf8               BootstrapMethods
+  #46 = String             #11            // radius
+  #47 = MethodHandle       1:#7           // REF_getField demo/Shape$Circle.radius:D
+  #48 = MethodHandle       6:#49          // REF_invokeStatic java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #49 = Methodref          #50.#51        // java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #50 = Class              #52            // java/lang/runtime/ObjectMethods
+  #51 = NameAndType        #53:#54        // bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #52 = Utf8               java/lang/runtime/ObjectMethods
+  #53 = Utf8               bootstrap
+  #54 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #55 = Utf8               InnerClasses
+  #56 = Utf8               Circle
+  #57 = Class              #58            // java/lang/invoke/MethodHandles$Lookup
+  #58 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #59 = Class              #60            // java/lang/invoke/MethodHandles
+  #60 = Utf8               java/lang/invoke/MethodHandles
+  #61 = Utf8               Lookup
+{
+  private final double radius;
+    descriptor: D
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  public demo.Shape$Circle(double);
+    descriptor: (D)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=2
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: dload_1
+         6: putfield      #7                  // Field radius:D
+         9: return
+      LineNumberTable:
+        line 7: 0
+    MethodParameters:
+      Name                           Flags
+      radius
+
+  public double area();
+    descriptor: ()D
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=1, args_size=1
+         0: ldc2_w        #15                 // double 3.141592653589793d
+         3: aload_0
+         4: getfield      #7                  // Field radius:D
+         7: dmul
+         8: aload_0
+         9: getfield      #7                  // Field radius:D
+        12: dmul
+        13: dreturn
+      LineNumberTable:
+        line 10: 0
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #17,  0             // InvokeDynamic #0:toString:(Ldemo/Shape$Circle;)Ljava/lang/String;
+         6: areturn
+      LineNumberTable:
+        line 7: 0
+
+  public final int hashCode();
+    descriptor: ()I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #21,  0             // InvokeDynamic #0:hashCode:(Ldemo/Shape$Circle;)I
+         6: ireturn
+      LineNumberTable:
+        line 7: 0
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #25,  0             // InvokeDynamic #0:equals:(Ldemo/Shape$Circle;Ljava/lang/Object;)Z
+         7: ireturn
+      LineNumberTable:
+        line 7: 0
+    MethodParameters:
+      Name                           Flags
+      o
+
+  public double radius();
+    descriptor: ()D
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #7                  // Field radius:D
+         4: dreturn
+      LineNumberTable:
+        line 7: 0
+}
+SourceFile: "Shape.java"
+NestHost: class demo/Shape
+Record:
+  double radius;
+    descriptor: D
+
+BootstrapMethods:
+  0: #48 REF_invokeStatic java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+    Method arguments:
+      #8 demo/Shape$Circle
+      #46 radius
+      #47 REF_getField demo/Shape$Circle.radius:D
+InnerClasses:
+  public static final #56= #8 of #29;     // Circle=class demo/Shape$Circle of class demo/Shape
+  public static final #61= #57 of #59;    // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Classfile /out/release-21/demo/Shape$Freeform.class
+  Last modified Dec 19, 2026; size 330 bytes
+  SHA-256 checksum 9adee952305f07737310ad3c8f12ad5c24971836d2c0b4204981ca0b753bdd8f
+  Compiled from "Shape.java"
+public class demo.Shape$Freeform implements demo.Shape
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #7                          // demo/Shape$Freeform
+  super_class: #2                         // java/lang/Object
+  interfaces: 1, fields: 0, methods: 2, attributes: 3
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Class              #8             // demo/Shape$Freeform
+   #8 = Utf8               demo/Shape$Freeform
+   #9 = Class              #10            // demo/Shape
+  #10 = Utf8               demo/Shape
+  #11 = Utf8               Code
+  #12 = Utf8               LineNumberTable
+  #13 = Utf8               area
+  #14 = Utf8               ()D
+  #15 = Utf8               SourceFile
+  #16 = Utf8               Shape.java
+  #17 = Utf8               NestHost
+  #18 = Utf8               InnerClasses
+  #19 = Utf8               Freeform
+{
+  public demo.Shape$Freeform();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 27: 0
+
+  public double area();
+    descriptor: ()D
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: dconst_0
+         1: dreturn
+      LineNumberTable:
+        line 30: 0
+}
+SourceFile: "Shape.java"
+NestHost: class demo/Shape
+InnerClasses:
+  public static #19= #7 of #9;            // Freeform=class demo/Shape$Freeform of class demo/Shape
+Classfile /out/release-21/demo/Shape$Rectangle.class
+  Last modified Dec 19, 2026; size 1520 bytes
+  SHA-256 checksum 70d6607823925f5392dbb36b7725836b1de7461981e8107938d549857f5050f4
+  Compiled from "Shape.java"
+public final class demo.Shape$Rectangle extends java.lang.Record implements demo.Shape
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #15                         // demo/Shape$Rectangle
+  super_class: #2                         // java/lang/Record
+  interfaces: 1, fields: 2, methods: 7, attributes: 5
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Record."<init>":()V
+   #2 = Class              #4             // java/lang/Record
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Record
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Class              #8             // java/lang/IllegalArgumentException
+   #8 = Utf8               java/lang/IllegalArgumentException
+   #9 = String             #10            // negative size
+  #10 = Utf8               negative size
+  #11 = Methodref          #7.#12         // java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+  #12 = NameAndType        #5:#13         // "<init>":(Ljava/lang/String;)V
+  #13 = Utf8               (Ljava/lang/String;)V
+  #14 = Fieldref           #15.#16        // demo/Shape$Rectangle.width:D
+  #15 = Class              #17            // demo/Shape$Rectangle
+  #16 = NameAndType        #18:#19        // width:D
+  #17 = Utf8               demo/Shape$Rectangle
+  #18 = Utf8               width
+  #19 = Utf8               D
+  #20 = Fieldref           #15.#21        // demo/Shape$Rectangle.height:D
+  #21 = NameAndType        #22:#19        // height:D
+  #22 = Utf8               height
+  #23 = InvokeDynamic      #0:#24         // #0:toString:(Ldemo/Shape$Rectangle;)Ljava/lang/String;
+  #24 = NameAndType        #25:#26        // toString:(Ldemo/Shape$Rectangle;)Ljava/lang/String;
+  #25 = Utf8               toString
+  #26 = Utf8               (Ldemo/Shape$Rectangle;)Ljava/lang/String;
+  #27 = InvokeDynamic      #0:#28         // #0:hashCode:(Ldemo/Shape$Rectangle;)I
+  #28 = NameAndType        #29:#30        // hashCode:(Ldemo/Shape$Rectangle;)I
+  #29 = Utf8               hashCode
+  #30 = Utf8               (Ldemo/Shape$Rectangle;)I
+  #31 = InvokeDynamic      #0:#32         // #0:equals:(Ldemo/Shape$Rectangle;Ljava/lang/Object;)Z
+  #32 = NameAndType        #33:#34        // equals:(Ldemo/Shape$Rectangle;Ljava/lang/Object;)Z
+  #33 = Utf8               equals
+  #34 = Utf8               (Ldemo/Shape$Rectangle;Ljava/lang/Object;)Z
+  #35 = Class              #36            // demo/Shape
+  #36 = Utf8               demo/Shape
+  #37 = Utf8               (DD)V
+  #38 = Utf8               Code
+  #39 = Utf8               LineNumberTable
+  #40 = Utf8               StackMapTable
+  #41 = Utf8               MethodParameters
+  #42 = Utf8               area
+  #43 = Utf8               ()D
+  #44 = Utf8               ()Ljava/lang/String;
+  #45 = Utf8               ()I
+  #46 = Utf8               (Ljava/lang/Object;)Z
+  #47 = Utf8               o
+  #48 = Utf8               SourceFile
+  #49 = Utf8               Shape.java
+  #50 = Utf8               NestHost
+  #51 = Utf8               Record
+  #52 = Utf8               BootstrapMethods
+  #53 = String             #54            // width;height
+  #54 = Utf8               width;height
+  #55 = MethodHandle       1:#14          // REF_getField demo/Shape$Rectangle.width:D
+  #56 = MethodHandle       1:#20          // REF_getField demo/Shape$Rectangle.height:D
+  #57 = MethodHandle       6:#58          // REF_invokeStatic java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #58 = Methodref          #59.#60        // java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #59 = Class              #61            // java/lang/runtime/ObjectMethods
+  #60 = NameAndType        #62:#63        // bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #61 = Utf8               java/lang/runtime/ObjectMethods
+  #62 = Utf8               bootstrap
+  #63 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+  #64 = Utf8               InnerClasses
+  #65 = Utf8               Rectangle
+  #66 = Class              #67            // java/lang/invoke/MethodHandles$Lookup
+  #67 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #68 = Class              #69            // java/lang/invoke/MethodHandles
+  #69 = Utf8               java/lang/invoke/MethodHandles
+  #70 = Utf8               Lookup
+{
+  private final double width;
+    descriptor: D
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private final double height;
+    descriptor: D
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  public demo.Shape$Rectangle(double, double);
+    descriptor: (DD)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=5, args_size=3
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: dload_1
+         5: dconst_0
+         6: dcmpg
+         7: iflt          16
+        10: dload_3
+        11: dconst_0
+        12: dcmpg
+        13: ifge          26
+        16: new           #7                  // class java/lang/IllegalArgumentException
+        19: dup
+        20: ldc           #9                  // String negative size
+        22: invokespecial #11                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        25: athrow
+        26: aload_0
+        27: dload_1
+        28: putfield      #14                 // Field width:D
+        31: aload_0
+        32: dload_3
+        33: putfield      #20                 // Field height:D
+        36: return
+      LineNumberTable:
+        line 15: 0
+        line 16: 4
+        line 17: 16
+        line 15: 26
+        line 19: 36
+      StackMapTable: number_of_entries = 2
+        frame_type = 255 /* full_frame */
+          offset_delta = 16
+          locals = [ class demo/Shape$Rectangle, double, double ]
+          stack = []
+        frame_type = 9 /* same */
+    MethodParameters:
+      Name                           Flags
+      width                          mandated
+      height                         mandated
+
+  public double area();
+    descriptor: ()D
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #14                 // Field width:D
+         4: aload_0
+         5: getfield      #20                 // Field height:D
+         8: dmul
+         9: dreturn
+      LineNumberTable:
+        line 23: 0
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #23,  0             // InvokeDynamic #0:toString:(Ldemo/Shape$Rectangle;)Ljava/lang/String;
+         6: areturn
+      LineNumberTable:
+        line 14: 0
+
+  public final int hashCode();
+    descriptor: ()I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokedynamic #27,  0             // InvokeDynamic #0:hashCode:(Ldemo/Shape$Rectangle;)I
+         6: ireturn
+      LineNumberTable:
+        line 14: 0
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #31,  0             // InvokeDynamic #0:equals:(Ldemo/Shape$Rectangle;Ljava/lang/Object;)Z
+         7: ireturn
+      LineNumberTable:
+        line 14: 0
+    MethodParameters:
+      Name                           Flags
+      o
+
+  public double width();
+    descriptor: ()D
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #14                 // Field width:D
+         4: dreturn
+      LineNumberTable:
+        line 14: 0
+
+  public double height();
+    descriptor: ()D
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #20                 // Field height:D
+         4: dreturn
+      LineNumberTable:
+        line 14: 0
+}
+SourceFile: "Shape.java"
+NestHost: class demo/Shape
+Record:
+  double width;
+    descriptor: D
+
+  double height;
+    descriptor: D
+
+BootstrapMethods:
+  0: #57 REF_invokeStatic java/lang/runtime/ObjectMethods.bootstrap:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/TypeDescriptor;Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/invoke/MethodHandle;)Ljava/lang/Object;
+    Method arguments:
+      #15 demo/Shape$Rectangle
+      #53 width;height
+      #55 REF_getField demo/Shape$Rectangle.width:D
+      #56 REF_getField demo/Shape$Rectangle.height:D
+InnerClasses:
+  public static final #65= #15 of #35;    // Rectangle=class demo/Shape$Rectangle of class demo/Shape
+  public static final #70= #66 of #68;    // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+Classfile /out/release-21/demo/Shape.class
+  Last modified Dec 19, 2026; size 334 bytes
+  SHA-256 checksum 7918ce1e155964c7189a0aca5edc93d47be795d6f5020f04b4399f04b65ba36b
+  Compiled from "Shape.java"
+public interface demo.Shape
+  minor version: 0
+  major version: 65
+  flags: (0x0601) ACC_PUBLIC, ACC_INTERFACE, ACC_ABSTRACT
+  this_class: #1                          // demo/Shape
+  super_class: #3                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 1, attributes: 4
+Constant pool:
+   #1 = Class              #2             // demo/Shape
+   #2 = Utf8               demo/Shape
+   #3 = Class              #4             // java/lang/Object
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               area
+   #6 = Utf8               ()D
+   #7 = Utf8               SourceFile
+   #8 = Utf8               Shape.java
+   #9 = Utf8               NestMembers
+  #10 = Class              #11            // demo/Shape$Freeform
+  #11 = Utf8               demo/Shape$Freeform
+  #12 = Class              #13            // demo/Shape$Rectangle
+  #13 = Utf8               demo/Shape$Rectangle
+  #14 = Class              #15            // demo/Shape$Circle
+  #15 = Utf8               demo/Shape$Circle
+  #16 = Utf8               PermittedSubclasses
+  #17 = Utf8               InnerClasses
+  #18 = Utf8               Freeform
+  #19 = Utf8               Rectangle
+  #20 = Utf8               Circle
+{
+  public abstract double area();
+    descriptor: ()D
+    flags: (0x0401) ACC_PUBLIC, ACC_ABSTRACT
+}
+SourceFile: "Shape.java"
+NestMembers:
+  demo/Shape$Freeform
+  demo/Shape$Rectangle
+  demo/Shape$Circle
+PermittedSubclasses:
+  demo/Shape$Circle
+  demo/Shape$Rectangle
+  demo/Shape$Freeform
+InnerClasses:
+  public static #18= #10 of #1;           // Freeform=class demo/Shape$Freeform of class demo/Shape
+  public static final #19= #12 of #1;     // Rectangle=class demo/Shape$Rectangle of class demo/Shape
+  public static final #20= #14 of #1;     // Circle=class demo/Shape$Circle of class demo/Shape
+Classfile /out/release-21/demo/spi/Greeter.class
+  Last modified Dec 19, 2026; size 327 bytes
+  SHA-256 checksum 60259f5d1b4f1fd95e0edff10eb468aeeb977f0afae69f7124ae8d019c3c719e
+  Compiled from "Greeter.java"
+public interface demo.spi.Greeter
+  minor version: 0
+  major version: 65
+  flags: (0x0601) ACC_PUBLIC, ACC_INTERFACE, ACC_ABSTRACT
+  this_class: #4                          // demo/spi/Greeter
+  super_class: #9                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 1
+Constant pool:
+   #1 = String             #2             // world
+   #2 = Utf8               world
+   #3 = InterfaceMethodref #4.#5          // demo/spi/Greeter.greet:(Ljava/lang/String;)Ljava/lang/String;
+   #4 = Class              #6             // demo/spi/Greeter
+   #5 = NameAndType        #7:#8          // greet:(Ljava/lang/String;)Ljava/lang/String;
+   #6 = Utf8               demo/spi/Greeter
+   #7 = Utf8               greet
+   #8 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+   #9 = Class              #10            // java/lang/Object
+  #10 = Utf8               java/lang/Object
+  #11 = Utf8               MethodParameters
+  #12 = Utf8               name
+  #13 = Utf8               greetWorld
+  #14 = Utf8               ()Ljava/lang/String;
+  #15 = Utf8               Code
+  #16 = Utf8               LineNumberTable
+  #17 = Utf8               SourceFile
+  #18 = Utf8               Greeter.java
+{
+  public abstract java.lang.String greet(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0401) ACC_PUBLIC, ACC_ABSTRACT
+    MethodParameters:
+      Name                           Flags
+      name
+
+  public default java.lang.String greetWorld();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #1                  // String world
+         3: invokeinterface #3,  2            // InterfaceMethod greet:(Ljava/lang/String;)Ljava/lang/String;
+         8: areturn
+      LineNumberTable:
+        line 7: 0
+}
+SourceFile: "Greeter.java"
+Classfile /out/release-21/module-info.class
+  Last modified Dec 19, 2026; size 314 bytes
+  SHA-256 checksum 1bffed94e07d67d5e1011618ec46a5547ca6caca9c86ad46cac47910a789318e
+  Compiled from "module-info.java"
+module demo.fixture
+  minor version: 0
+  major version: 65
+  flags: (0x8000) ACC_MODULE
+  this_class: #1                          // "module-info"
+  super_class: #0
+  interfaces: 0, fields: 0, methods: 0, attributes: 2
+Constant pool:
+   #1 = Class              #2             // "module-info"
+   #2 = Utf8               module-info
+   #3 = Utf8               SourceFile
+   #4 = Utf8               module-info.java
+   #5 = Utf8               Module
+   #6 = Module             #7             // "demo.fixture"
+   #7 = Utf8               demo.fixture
+   #8 = Module             #9             // "java.base"
+   #9 = Utf8               java.base
+  #10 = Utf8               21.0.13.1
+  #11 = Module             #12            // "java.logging"
+  #12 = Utf8               java.logging
+  #13 = Package            #14            // demo
+  #14 = Utf8               demo
+  #15 = Package            #16            // demo/spi
+  #16 = Utf8               demo/spi
+  #17 = Package            #18            // demo/internal
+  #18 = Utf8               demo/internal
+  #19 = Class              #20            // demo/spi/Greeter
+  #20 = Utf8               demo/spi/Greeter
+  #21 = Class              #22            // demo/internal/DefaultGreeter
+  #22 = Utf8               demo/internal/DefaultGreeter
+{
+}
+SourceFile: "module-info.java"
+Module:
+  #6,0                                    // "demo.fixture"
+  #0
+  2                                       // requires
+    #8,8000                                 // "java.base" ACC_MANDATED
+    #10                                     // 21.0.13.1
+    #11,20                                  // "java.logging" ACC_TRANSITIVE
+    #10                                     // 21.0.13.1
+  2                                       // exports
+    #13,0                                   // demo
+    #15,0                                   // demo/spi
+  1                                       // opens
+    #17,0                                   // demo/internal to ... 1
+      #11                                     // ... to "java.logging"
+  1                                       // uses
+    #19                                     // demo/spi/Greeter
+  1                                       // provides
+    #19                                     // demo/spi/Greeter with ... 1
+      #21                                     // ... with demo/internal/DefaultGreeter

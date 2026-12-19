@@ -1,0 +1,7 @@
+{
+  "tool": "jarsigner",
+  "toolVersion": "21.0.13.1",
+  "command": "docker run eclipse-temurin:21-jdk jarsigner -keystore <throw-away keystore> -storepass <random> signed.jar fixture",
+  "producedAt": "2026-12-19T14:07:12.022Z",
+  "synthetic": false
+}

@@ -1,0 +1,74 @@
+[0.013s][info][gc] Using The Z Garbage Collector
+[0.151s][info][gc] GC(0) Garbage Collection (Warmup) 82M(32%)->80M(31%)
+[0.251s][info][gc] Allocation Stall (main) 2.472ms
+[0.266s][info][gc] GC(1) Garbage Collection (Warmup) 238M(93%)->154M(60%)
+[0.344s][info][gc] Allocation Stall (main) 11.502ms
+[0.358s][info][gc] GC(2) Garbage Collection (Allocation Stall) 256M(100%)->132M(52%)
+[0.397s][info][gc] Allocation Stall (main) 11.217ms
+[0.417s][info][gc] GC(3) Garbage Collection (Allocation Stall) 256M(100%)->158M(62%)
+[0.458s][info][gc] GC(4) Garbage Collection (Warmup) 208M(81%)->106M(41%)
+[0.527s][info][gc] Allocation Stall (main) 15.037ms
+[0.547s][info][gc] GC(5) Garbage Collection (Allocation Stall) 256M(100%)->166M(65%)
+[0.583s][info][gc] Allocation Stall (main) 15.819ms
+[0.605s][info][gc] GC(6) Garbage Collection (Allocation Stall) 256M(100%)->186M(73%)
+[0.646s][info][gc] GC(7) Garbage Collection (Allocation Rate) 200M(78%)->124M(48%)
+[0.689s][info][gc] Allocation Stall (main) 7.425ms
+[0.707s][info][gc] GC(8) Garbage Collection (Allocation Stall) 256M(100%)->192M(75%)
+[0.726s][info][gc] Allocation Stall (main) 6.807ms
+[0.745s][info][gc] GC(9) Garbage Collection (Allocation Stall) 256M(100%)->202M(79%)
+[0.820s][info][gc] Allocation Stall (main) 14.551ms
+[0.836s][info][gc] GC(10) Garbage Collection (Allocation Stall) 256M(100%)->182M(71%)
+[0.861s][info][gc] Allocation Stall (main) 9.464ms
+[0.886s][info][gc] GC(11) Garbage Collection (Allocation Stall) 256M(100%)->212M(83%)
+[0.905s][info][gc] Allocation Stall (main) 10.928ms
+[0.921s][info][gc] GC(12) Garbage Collection (Allocation Stall) 256M(100%)->192M(75%)
+[0.954s][info][gc] GC(13) Garbage Collection (Allocation Rate) 240M(94%)->146M(57%)
+[1.014s][info][gc] Allocation Stall (main) 8.597ms
+[1.037s][info][gc] GC(14) Garbage Collection (Allocation Stall) 256M(100%)->216M(84%)
+[1.056s][info][gc] Allocation Stall (main) 10.066ms
+[1.073s][info][gc] GC(15) Garbage Collection (Allocation Stall) 256M(100%)->186M(73%)
+[1.100s][info][gc] Allocation Stall (main) 12.393ms
+[1.115s][info][gc] GC(16) Garbage Collection (Allocation Stall) 256M(100%)->172M(67%)
+[1.146s][info][gc] GC(17) Garbage Collection (Allocation Rate) 172M(67%)->144M(56%)
+[1.194s][info][gc] Allocation Stall (main) 11.337ms
+[1.215s][info][gc] GC(18) Garbage Collection (Allocation Stall) 256M(100%)->218M(85%)
+[1.238s][info][gc] Allocation Stall (main) 13.192ms
+[1.259s][info][gc] GC(19) Garbage Collection (Allocation Stall) 256M(100%)->202M(79%)
+[1.302s][info][gc] Allocation Stall (main) 28.442ms
+[1.324s][info][gc] GC(20) Garbage Collection (Allocation Stall) 256M(100%)->180M(70%)
+[1.354s][info][gc] GC(21) Garbage Collection (Allocation Rate) 180M(70%)->146M(57%)
+[1.408s][info][gc] Allocation Stall (main) 15.591ms
+[1.430s][info][gc] GC(22) Garbage Collection (Allocation Stall) 256M(100%)->214M(84%)
+[1.452s][info][gc] Allocation Stall (main) 8.348ms
+[1.462s][info][gc] GC(23) Garbage Collection (Allocation Rate) 222M(87%)->202M(79%)
+[1.483s][info][gc] Allocation Stall (main) 9.354ms
+[1.503s][info][gc] GC(24) Garbage Collection (Allocation Stall) 256M(100%)->200M(78%)
+[1.552s][info][gc] GC(25) Garbage Collection (Allocation Rate) 208M(81%)->146M(57%)
+[1.600s][info][gc] Allocation Stall (main) 19.816ms
+[1.619s][info][gc] GC(26) Garbage Collection (Allocation Stall) 256M(100%)->206M(80%)
+[1.643s][info][gc] Allocation Stall (main) 10.709ms
+[1.661s][info][gc] GC(27) Garbage Collection (Allocation Rate) 256M(100%)->210M(82%)
+[1.689s][info][gc] Allocation Stall (main) 15.588ms
+[1.713s][info][gc] GC(28) Garbage Collection (Allocation Stall) 256M(100%)->192M(75%)
+[1.747s][info][gc] GC(29) Garbage Collection (Allocation Rate) 192M(75%)->146M(57%)
+[1.788s][info][gc] Allocation Stall (main) 11.902ms
+[1.806s][info][gc] GC(30) Garbage Collection (Allocation Stall) 256M(100%)->206M(80%)
+[1.830s][info][gc] Allocation Stall (main) 12.295ms
+[1.851s][info][gc] GC(31) Garbage Collection (Allocation Stall) 256M(100%)->206M(80%)
+[1.874s][info][gc] Allocation Stall (main) 11.512ms
+[1.888s][info][gc] GC(32) Garbage Collection (Allocation Stall) 256M(100%)->194M(76%)
+[1.946s][info][gc] GC(33) Garbage Collection (Allocation Rate) 194M(76%)->186M(73%)
+[1.966s][info][gc] Allocation Stall (main) 7.566ms
+[1.981s][info][gc] GC(34) Garbage Collection (Allocation Stall) 256M(100%)->208M(81%)
+[2.002s][info][gc] Allocation Stall (main) 9.225ms
+[2.019s][info][gc] GC(35) Garbage Collection (Allocation Stall) 256M(100%)->206M(80%)
+[2.036s][info][gc] Allocation Stall (main) 8.036ms
+[2.050s][info][gc] GC(36) Garbage Collection (Allocation Stall) 256M(100%)->196M(77%)
+[2.117s][info][gc] Allocation Stall (main) 8.283ms
+[2.129s][info][gc] GC(37) Garbage Collection (Allocation Stall) 256M(100%)->200M(78%)
+[2.143s][info][gc] Allocation Stall (main) 1.963ms
+[2.158s][info][gc] GC(38) Garbage Collection (Allocation Rate) 214M(84%)->226M(88%)
+[2.175s][info][gc] Allocation Stall (main) 11.633ms
+[2.194s][info][gc] GC(39) Garbage Collection (Allocation Stall) 256M(100%)->212M(83%)
+[2.220s][info][gc] Allocation Stall (main) 12.942ms
+[2.227s][info][gc] GC(40) Garbage Collection (Allocation Stall) Aborted

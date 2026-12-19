@@ -1,0 +1,7 @@
+{
+  "tool": "javap",
+  "toolVersion": "21.0.13.1",
+  "command": "docker run eclipse-temurin:21-jdk javap -v -p <every class of release-8>",
+  "producedAt": "2026-12-19T14:07:11.971Z",
+  "synthetic": false
+}
