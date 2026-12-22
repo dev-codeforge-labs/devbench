@@ -1,0 +1,8 @@
+{
+    "command":  "java -XX:+UnlockDiagnosticVMOptions -XX:+UnlockExperimentalVMOptions -XX:+PrintFlagsFinal -version",
+    "tool":  "java",
+    "toolVersion":  "21.0.11",
+    "producedAt":  "2026-12-19T14:47:01.6068959Z",
+    "synthetic":  false,
+    "platform":  "win32"
+}

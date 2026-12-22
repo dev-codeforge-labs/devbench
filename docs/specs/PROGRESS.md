@@ -56,7 +56,7 @@ Last updated: 2026-12-19 by Claude Code
 | P5.S1 | GC log and class file fixtures | DONE | P0.S4, P3.S1 | 463/463 unit |  | GC logs for JDK 8/11/17/21/25 (JDK 25 non-generational ZGC recorded as skipped), class files, javap output and four JARs. Unit, lint, i18n, licences, build and bundle tests pass with npm run from the PATH Node 20.9, using the Node 24 dev dependency (decision #51). Also fixed the palette test list and the initial bundle budget left by the P4 partial commits (349.91 of 350 kB, decision #50). |
 | P5.S2 | GC log parser | BLOCKED | P5.S1, P2.S1 | 54/54 focused (direct Vitest) | | Parser, worker and tests implemented. All 45 real logs parse with zero unparsed GC lines. The 200 MiB worker test passed in 12.5 s. TypeScript, lint and i18n passed. Run the full Angular unit suite and production build on the host. Angular could not start esbuild (spawn EPERM), and host approval requests failed. See decision #52. |
 | P5.S3 | GC analysis and UI | TODO | P5.S2 | | | |
-| P5.S4 | JVM flags calculator and linter | TODO | P2.S1 | | | |
+| P5.S4 | JVM flags calculator and linter | BLOCKED | P2.S1 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
 | P5.S5 | Class file parser | TODO | P5.S1, P2.S1 | | | |
 | P5.S6 | JAR inspector and class UI | TODO | P5.S5 | | | |
 | P6.S1 | Certificate fixtures | TODO | P0.S4 | | | |
