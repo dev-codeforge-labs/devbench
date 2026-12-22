@@ -57,7 +57,7 @@ Last updated: 2026-12-19 by Claude Code
 | P5.S2 | GC log parser | BLOCKED | P5.S1, P2.S1 | 54/54 focused (direct Vitest) | | Parser, worker and tests implemented. All 45 real logs parse with zero unparsed GC lines. The 200 MiB worker test passed in 12.5 s. TypeScript, lint and i18n passed. Run the full Angular unit suite and production build on the host. Angular could not start esbuild (spawn EPERM), and host approval requests failed. See decision #52. |
 | P5.S3 | GC analysis and UI | TODO | P5.S2 | | | |
 | P5.S4 | JVM flags calculator and linter | BLOCKED | P2.S1 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
-| P5.S5 | Class file parser | TODO | P5.S1, P2.S1 | | | |
+| P5.S5 | Class file parser | BLOCKED | P5.S1, P2.S1 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
 | P5.S6 | JAR inspector and class UI | TODO | P5.S5 | | | |
 | P6.S1 | Certificate fixtures | TODO | P0.S4 | | | |
 | P6.S2 | Certificate inspector | TODO | P6.S1, P2.S1 | | | |
