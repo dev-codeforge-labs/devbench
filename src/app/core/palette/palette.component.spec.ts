@@ -35,12 +35,13 @@ describe('Palette', () => {
     const key = (key: string) =>
       search.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }));
     const selected = () => search.getAttribute('aria-activedescendant');
-    expect(selected()).toBe('palette-tool-cron');
+    expect(selected()).toBe('palette-tool-cidr');
     const down = async (id: string) => {
       key('ArrowDown');
       await TestBed.inject(ApplicationRef).whenStable();
       expect(selected()).toBe(id);
     };
+    await down('palette-tool-cron');
     await down('palette-tool-decoder');
     await down('palette-tool-diff');
     await down('palette-tool-hash');
@@ -101,7 +102,10 @@ describe('Palette', () => {
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-cron');
-    for (let i = 0; i < 15; i++) key('ArrowDown');
+    key('ArrowUp');
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(selected()).toBe('palette-tool-cidr');
+    for (let i = 0; i < 16; i++) key('ArrowDown');
     key('Enter');
     expect(home).toHaveBeenCalledOnce();
     expect(settings).not.toHaveBeenCalled();

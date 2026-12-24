@@ -1,0 +1,211 @@
+<form (submit)="$event.preventDefault(); run()">
+  <label for="cidr-mode">{{ 'cidr.mode' | transloco }}</label>
+  <select id="cidr-mode" #selected (change)="mode.set(modes[selected.selectedIndex]); clear()">
+    @for (option of modes; track option) {
+      <option [selected]="mode() === option">{{ 'cidr.' + option | transloco }}</option>
+    }
+  </select>
+
+  <label for="cidr-source">{{
+    (mode() === 'checker' ? 'cidr.list' : 'cidr.subnet') | transloco
+  }}</label>
+  @if (mode() === 'checker') {
+    <textarea
+      id="cidr-source"
+      rows="5"
+      #sourceInput
+      [value]="source()"
+      (input)="source.set(sourceInput.value); clear()"
+    ></textarea>
+  } @else {
+    <input
+      id="cidr-source"
+      #sourceInput
+      [value]="source()"
+      (input)="source.set(sourceInput.value); clear()"
+      spellcheck="false"
+      autocapitalize="off"
+      placeholder="10.0.0.0/16"
+    />
+  }
+
+  @if (mode() === 'calculator') {
+    <label for="cidr-comparison">{{ 'cidr.comparison' | transloco }}</label>
+    <textarea
+      id="cidr-comparison"
+      rows="2"
+      #comparisonInput
+      [value]="comparison()"
+      (input)="comparison.set(comparisonInput.value); clear()"
+    ></textarea>
+  }
+  @if (mode() === 'planner') {
+    <label for="cidr-method">{{ 'cidr.method' | transloco }}</label>
+    <select
+      id="cidr-method"
+      #splitMethod
+      (change)="method.set(splitMethod.selectedIndex ? 'prefix' : 'count'); clear()"
+    >
+      <option [selected]="method() === 'count'">{{ 'cidr.count' | transloco }}</option>
+      <option [selected]="method() === 'prefix'">{{ 'cidr.prefix' | transloco }}</option>
+    </select>
+    <label for="cidr-amount">{{ 'cidr.' + method() | transloco }}</label>
+    <input
+      id="cidr-amount"
+      inputmode="numeric"
+      #amountInput
+      [value]="amount()"
+      (input)="amount.set(amountInput.value); clear()"
+    />
+  }
+  <button type="submit">{{ 'cidr.run' | transloco }}</button>
+</form>
+
+@if (error()) {
+  <p role="alert">{{ 'cidr.' + error() | transloco: { limit: splitLimit } }}</p>
+}
+
+@if (calculation(); as result) {
+  <h2>
+    <code>{{ result.report.subnet }}</code>
+  </h2>
+  <dl>
+    @for (field of fields; track field) {
+      @if (result.report[field]; as value) {
+        <dt>{{ 'cidr.' + field | transloco }}</dt>
+        <dd>
+          <code>{{ value }}</code>
+        </dd>
+      }
+    }
+    @if (result.classes.length) {
+      <dt>{{ 'cidr.classification' | transloco }}</dt>
+      <dd>
+        @for (label of result.classes; track label; let last = $last) {
+          {{ 'cidr.' + label | transloco }}{{ last ? '' : ', ' }}
+        }
+      </dd>
+    }
+  </dl>
+  @if (result.cloud.length) {
+    <h2>{{ 'cidr.cloud' | transloco }}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'cidr.provider' | transloco }}</th>
+            <th scope="col">{{ 'cidr.hostCount' | transloco }}</th>
+            <th scope="col">{{ 'cidr.reserved' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of result.cloud; track row.provider) {
+            <tr>
+              <th scope="row">
+                <a
+                  [href]="'cidr.' + row.provider + 'Url' | transloco"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >{{ 'cidr.' + row.provider | transloco }}</a
+                >
+              </th>
+              <td>
+                <code>{{ row.usable }}</code>
+              </td>
+              <td>
+                <code>{{ row.reserved }}</code>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (result.remainder; as remainder) {
+    <h2>{{ 'cidr.relations' | transloco }}</h2>
+    <ul>
+      @for (row of result.comparisons; track $index) {
+        <li>
+          <code>{{ row.subnet }}</code> {{ 'cidr.' + row.relation | transloco }}
+        </li>
+      }
+    </ul>
+    <h2>{{ 'cidr.remainder' | transloco }}</h2>
+    @if (remainder.length) {
+      <ul>
+        @for (subnet of remainder; track subnet) {
+          <li>
+            <code>{{ subnet }}</code>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>{{ 'cidr.empty' | transloco }}</p>
+    }
+  }
+}
+
+@if (plan().length) {
+  <div class="actions">
+    <button type="button" (click)="copy('csv')">{{ 'cidr.copyCsv' | transloco }}</button>
+    <button type="button" (click)="copy('markdown')">{{ 'cidr.copyMarkdown' | transloco }}</button>
+    <span role="status">{{ status() ? (status() | transloco) : '' }}</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>
+        {{
+          'cidr.planner' | transloco
+        }}
+      </caption>
+      <thead>
+        <tr>
+          @for (field of columns; track field) {
+            <th scope="col">{{ 'cidr.' + field | transloco }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of plan(); track row.subnet) {
+          <tr>
+            <th scope="row">
+              <code>{{ row.subnet }}</code>
+            </th>
+            <td>
+              <code>{{ row.firstHost }}</code>
+            </td>
+            <td>
+              <code>{{ row.lastHost }}</code>
+            </td>
+            <td>
+              <code>{{ row.hostCount }}</code>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (check(); as result) {
+  <h2>{{ 'cidr.overlapping' | transloco }}</h2>
+  @for (group of result.groups; track $index) {
+    <ul>
+      @for (subnet of group; track $index) {
+        <li>
+          <code>{{ subnet }}</code>
+        </li>
+      }
+    </ul>
+  } @empty {
+    <p>{{ 'cidr.noOverlap' | transloco }}</p>
+  }
+  <h2>{{ 'cidr.summary' | transloco }}</h2>
+  <ul>
+    @for (subnet of result.summary; track subnet) {
+      <li>
+        <code>{{ subnet }}</code>
+      </li>
+    }
+  </ul>
+}

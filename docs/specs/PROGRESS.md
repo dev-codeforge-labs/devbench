@@ -11,7 +11,7 @@ Last updated: 2026-12-19 by Claude Code
 | P3 Runtime diagnostics | DONE | 6/6 |
 | P4 Build and configuration | IN_PROGRESS | 0/6 |
 | P5 JVM internals | IN_PROGRESS | 1/6 |
-| P6 Security and operations | TODO | 0/5 |
+| P6 Security and operations | IN_PROGRESS | 0/5 |
 | P7 Data and workflow | TODO | 0/5 |
 | P8 Release | TODO | 0/3 |
 
@@ -62,7 +62,7 @@ Last updated: 2026-12-19 by Claude Code
 | P6.S1 | Certificate fixtures | BLOCKED | P0.S4 | | | OpenSSL is required by P6.S1 but is missing from PATH; Docker is installed but its daemon is unavailable. No fixtures or tests were generated. Install/enable OpenSSL, then resume this subtask. |
 | P6.S2 | Certificate inspector | TODO | P6.S1, P2.S1 | | | |
 | P6.S3 | Key and CSR generator | TODO | P6.S2 | | | |
-| P6.S4 | CIDR calculator | TODO | P2.S1 | | | |
+| P6.S4 | CIDR calculator | BLOCKED | P2.S1 | 38/42 | | Implemented calculator, planner, overlap checker, detection and six translations. Direct CIDR units (38/38), lint and isolated Angular and translation checks passed. All four browser cases were discovered. Full Angular tests, build and browser execution hit spawn EPERM and host approval requests failed. Repository checks also found missing JVM Flags dictionaries. Repair that prerequisite and rerun full checks and both browser projects. |
 | P6.S5 | HTTP header and CSP analyzer | TODO | P2.S1 | | | |
 | P7.S1 | SQL execution plan viewer | TODO | P2.S1, P0.S4 | | | |
 | P7.S2 | Hibernate SQL log formatter | TODO | P2.S1, P0.S4 | | | |

@@ -345,3 +345,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Date:** 2026-12-24 | **Who:** agent (OpenAI/GPT-6)
 - **Verification blocker:** OpenSSL is not installed or available on PATH. Docker is installed, but its daemon is unavailable, so the required OpenSSL-generated certificate fixtures cannot be produced and verified. Resume P6.S1 after OpenSSL is made available.
 - **Affects:** P6.S1.
+
+### #54 — CIDR planner behavior and P6.S4 verification
+- **Date:** 2026-12-24 · **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Split by count into exactly the requested number of CIDRs covering the parent. For counts between powers of two, split the lowest-addressed children once more. Cap displayed plans at 4,096 subnets.
+- **Decision:** For conventional IPv6 subnets through /126, reserve the subnet-router anycast address in the generic host count. Count both addresses in /127 and the single address in /128. Apply the requested AWS, Azure and Google Cloud reservation models to primary IPv4 subnets. [RFC 4291 §2.6.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6.1) · [RFC 6164](https://www.rfc-editor.org/rfc/rfc6164.html) · [AWS](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html) · [Azure](https://learn.microsoft.com/azure/networking/design-guide/vnets-subnets) · [Google Cloud](https://docs.cloud.google.com/vpc/docs/subnets)
+- **Verification blocker:** Angular's esbuild subprocess returned `spawn EPERM` for focused and full unit runs and the production build. Playwright also returned `spawn EPERM`. Requests to run the checks on the host failed. The repository translation audit and application type check also reported six existing missing translation files under `jvm-flags/i18n/`. Direct Vitest passed all 38 CIDR tests. Repository lint, the isolated CIDR Angular compiler and translation checks, and Playwright test discovery passed.
+- **Affects:** P6.S4.
