@@ -1,0 +1,229 @@
+{
+  "title": "Analisador de cabeçalhos HTTP e CSP",
+  "match": "Vários campos de cabeçalho de resposta HTTP",
+  "metaMode": "Analisar a CSP de um elemento meta",
+  "policyInput": "Conteúdo do elemento meta de CSP",
+  "responseInput": "Cabeçalhos da resposta",
+  "sensitive": "Esta resposta contém dados sensíveis",
+  "analyze": "Analisar",
+  "emptyPolicy": "Cole o valor de content do elemento meta de CSP.",
+  "emptyHeaders": "Cole os cabeçalhos da resposta no formato Nome: valor.",
+  "grade": "Nota {{grade}} ({{score}}/100)",
+  "method": "Como a nota é calculada",
+  "weights": "A pontuação começa em 100. Cada ocorrência distinta retira {{high}} pontos se a gravidade for alta, {{medium}} se for média e {{low}} se for baixa. As notas retiram {{info}} pontos. O mínimo é 0.",
+  "gradeScope": "Políticas apenas de relatório não afetam a pontuação. As políticas em vigor são avaliadas individualmente. No modo meta, a nota abrange só a política.",
+  "findings": "Resultados dos cabeçalhos da resposta",
+  "directives": "Diretivas analisadas",
+  "fallbacks": "Diretivas efetivas de carregamento",
+  "unrestricted": "Sem lista de origens",
+  "fix": "Correção",
+  "mode": {
+    "enforced": "CSP em vigor",
+    "report": "CSP apenas de relatório",
+    "meta": "CSP de elemento meta"
+  },
+  "severity": {
+    "high": "Alta",
+    "medium": "Média",
+    "low": "Baixa",
+    "info": "Nota"
+  },
+  "rules": {
+    "malformedHeaders": {
+      "explanation": "Não foi possível interpretar estas linhas como campos HTTP. A análise pode estar incompleta.",
+      "fix": "Copie os cabeçalhos brutos de uma só resposta."
+    },
+    "missingHsts": {
+      "explanation": "Sem HSTS, uma visita posterior ainda pode começar por HTTP.",
+      "fix": "Depois de verificar HTTPS, envie Strict-Transport-Security com max-age=31536000 nas respostas HTTPS."
+    },
+    "invalidHsts": {
+      "explanation": "max-age está ausente, é inválido ou está repetido, ou includeSubDomains está mal formado.",
+      "fix": "Envie um só max-age em segundos inteiros e use includeSubDomains como indicador."
+    },
+    "shortHsts": {
+      "explanation": "HSTS expira em menos de um ano.",
+      "fix": "Após verificar HTTPS, aumente max-age para pelo menos 31536000."
+    },
+    "hstsSubDomains": {
+      "explanation": "Os subdomínios ficam fora desta política HSTS.",
+      "fix": "Adicione includeSubDomains depois de verificar que todos os subdomínios suportam HTTPS."
+    },
+    "preloadRequirements": {
+      "explanation": "O indicador preload está presente, mas o cabeçalho não cumpre os requisitos de pré-carregamento.",
+      "fix": "Para pré-carregar, use max-age de pelo menos 31536000, includeSubDomains e um único indicador preload."
+    },
+    "preloadDeployment": {
+      "explanation": "O cabeçalho cumpre os requisitos de sintaxe. A inclusão na lista também depende da configuração HTTPS e de uma solicitação.",
+      "fix": "Verifique certificados, redirecionamentos HTTPS e subdomínios em hstspreload.org antes de fazer a solicitação."
+    },
+    "missingCsp": {
+      "explanation": "A resposta não inclui uma CSP em vigor que limite o conteúdo que o navegador pode carregar ou executar.",
+      "fix": "Envie Content-Security-Policy com um default-src restritivo e regras explícitas para scripts e frames."
+    },
+    "reportOnly": {
+      "explanation": "A resposta tem uma política apenas de relatório. Ainda podem ocorrer violações.",
+      "fix": "Teste a política e depois envie-a em Content-Security-Policy para a aplicar."
+    },
+    "cspSyntax": {
+      "explanation": "O navegador pode ignorar diretivas CSP vazias ou mal formadas.",
+      "fix": "Escreva os nomes das diretivas seguidos de valores separados por espaços. Separe as diretivas por ponto e vírgula."
+    },
+    "cspDuplicate": {
+      "explanation": "Só a primeira ocorrência desta diretiva na política é aplicada.",
+      "fix": "Mantenha uma única diretiva com a lista de origens pretendida."
+    },
+    "noScriptPolicy": {
+      "explanation": "A política deixa parte da execução de scripts sem uma lista de origens.",
+      "fix": "Defina script-src ou um default-src restritivo e reveja as exceções específicas para scripts."
+    },
+    "unsafeInlineScript": {
+      "explanation": "'unsafe-inline' permite JavaScript em linha nesta lista de origens.",
+      "fix": "Remova-o e autorize os scripts necessários com novos nonces ou hashes. Mova os manipuladores em linha para scripts."
+    },
+    "unsafeInlineStyle": {
+      "explanation": "'unsafe-inline' permite estilos em linha nesta lista de origens.",
+      "fix": "Use folhas de estilo externas ou autorize estilos em linha necessários com nonces ou hashes."
+    },
+    "ignoredInline": {
+      "explanation": "Navegadores modernos ignoram 'unsafe-inline' aqui por existir um nonce, um hash ou 'strict-dynamic' aplicável. Navegadores antigos ainda podem aceitá-lo.",
+      "fix": "Remova 'unsafe-inline' se não precisar dessa compatibilidade."
+    },
+    "unsafeEval": {
+      "explanation": "'unsafe-eval' permite executar cadeias de texto como JavaScript.",
+      "fix": "Remova-o e substitua o código que usa eval() ou o construtor Function."
+    },
+    "broadScript": {
+      "explanation": "A lista pode permitir scripts de muitos hosts.",
+      "fix": "Substitua o curinga ou esquema por origens específicas confiáveis ou por uma política com nonces ou hashes."
+    },
+    "broadSource": {
+      "explanation": "A lista permite recursos de muitos hosts.",
+      "fix": "Substitua curingas e esquemas genéricos pelas origens necessárias para este tipo de recurso."
+    },
+    "objectSource": {
+      "explanation": "O object-src efetivo não bloqueia todos os objetos incorporados.",
+      "fix": "Defina object-src 'none' se a resposta não precisar de objetos incorporados."
+    },
+    "objectFallback": {
+      "explanation": "object-src está ausente. A alternativa default-src bloqueia atualmente os objetos incorporados.",
+      "fix": "Defina object-src 'none' para manter a restrição caso a diretiva padrão mude."
+    },
+    "baseUri": {
+      "explanation": "A política não limita adequadamente a URL de base. A alteração dessa URL pode redirecionar links e recursos relativos.",
+      "fix": "Use base-uri 'none' ou base-uri 'self', conforme necessário."
+    },
+    "frameAncestors": {
+      "explanation": "Falta uma diretiva frame-ancestors restritiva. As outras diretivas CSP não a substituem.",
+      "fix": "Use frame-ancestors 'none' ou indique as origens autorizadas a incorporar a página."
+    },
+    "formAction": {
+      "explanation": "A política não restringe adequadamente os destinos de envio dos formulários.",
+      "fix": "Defina form-action 'none', 'self' ou os destinos necessários."
+    },
+    "strictDynamic": {
+      "explanation": "'strict-dynamic' permite que scripts confiáveis carreguem outros scripts. Neste contexto, navegadores modernos ignoram listas de hosts e esquemas para os scripts.",
+      "fix": "Reveja como scripts confiáveis constroem URLs e mantenha só as origens necessárias por compatibilidade."
+    },
+    "strictDynamicAnchor": {
+      "explanation": "'strict-dynamic' desativa listas de hosts e esquemas. Falta um nonce ou hash que autorize um script inicial.",
+      "fix": "Adicione um nonce ou hash aos scripts iniciais pretendidos ou remova 'strict-dynamic'."
+    },
+    "nonceOrHash": {
+      "explanation": "Um nonce ou hash pode autorizar conteúdo específico em linha.",
+      "fix": "Gere um nonce novo e imprevisível para cada resposta ou mantenha o hash alinhado com o conteúdo exato aprovado."
+    },
+    "deprecated": {
+      "explanation": "Esta diretiva está obsoleta e pode não ter efeito nos navegadores atuais.",
+      "fix": "Use HTTPS em todos os recursos e object-src 'none' para bloquear extensões obsoletas."
+    },
+    "reportUri": {
+      "explanation": "report-uri está obsoleto. O mecanismo de relatório atual usa um endpoint com nome.",
+      "fix": "Configure report-to e Reporting-Endpoints. Mantenha report-uri só se precisar de compatibilidade."
+    },
+    "metaLimits": {
+      "explanation": "A CSP num elemento meta aplica-se após a leitura desse elemento. frame-ancestors, sandbox, report-uri e políticas apenas de relatório exigem cabeçalhos da resposta.",
+      "fix": "Coloque o elemento meta no início de head. Use um cabeçalho de resposta HTTP se precisar dos controlos não suportados."
+    },
+    "frameOptions": {
+      "explanation": "A resposta não tem um X-Frame-Options reconhecido nem um frame-ancestors em vigor.",
+      "fix": "Use frame-ancestors numa CSP em vigor ou envie X-Frame-Options: DENY ou SAMEORIGIN."
+    },
+    "frameOptionsPrecedence": {
+      "explanation": "Navegadores que aplicam frame-ancestors dão-lhe prioridade sobre X-Frame-Options.",
+      "fix": "Use restrições coerentes de incorporação se mantiver X-Frame-Options para navegadores antigos."
+    },
+    "contentTypeOptions": {
+      "explanation": "Sem nosniff, o navegador pode inferir outro tipo MIME para alguns recursos.",
+      "fix": "Envie X-Content-Type-Options: nosniff e valores Content-Type corretos."
+    },
+    "referrerPolicy": {
+      "explanation": "A resposta usa a configuração padrão do navegador ou uma política que pode expor mais informações da página de referência.",
+      "fix": "Defina Referrer-Policy: strict-origin-when-cross-origin ou use uma política mais restritiva."
+    },
+    "permissionsMissing": {
+      "explanation": "A resposta usa as permissões padrão para funcionalidades do navegador.",
+      "fix": "Defina Permissions-Policy para as funcionalidades que a página precisa restringir."
+    },
+    "permissionsSyntax": {
+      "explanation": "Permissions-Policy não tem um formato válido de lista de origens autorizadas.",
+      "fix": "Use entradas separadas por vírgula como camera=(), geolocation=(self)."
+    },
+    "coop": {
+      "explanation": "Esta política permite relações entre janelas de origens diferentes ou não as limita de forma confiável.",
+      "fix": "Use Cross-Origin-Opener-Policy: same-origin se funcionar com os seus fluxos de janelas pop-up."
+    },
+    "coep": {
+      "explanation": "Esta política permite incorporações não autorizadas de outras origens ou não as limita de forma confiável.",
+      "fix": "Use Cross-Origin-Embedder-Policy: require-corp ou credentialless se a página precisar de isolamento."
+    },
+    "corp": {
+      "explanation": "Esta política permite a outras origens usar o recurso ou não limita esse uso de forma confiável.",
+      "fix": "Use Cross-Origin-Resource-Policy: same-origin ou same-site para recursos que não são públicos."
+    },
+    "isolation": {
+      "explanation": "Falta um ou mais cabeçalhos de isolamento entre origens. A sua utilidade depende da página e dos recursos.",
+      "fix": "Para isolamento, combine COOP same-origin com COEP require-corp ou credentialless. Defina CORP nos recursos cujo uso por outras origens deve ser limitado."
+    },
+    "corsCredentials": {
+      "explanation": "Os navegadores rejeitam CORS com credenciais quando Access-Control-Allow-Origin é *.",
+      "fix": "Devolva uma origem autorizada explícita. Use Vary: Origin quando a escolha variar com o pedido."
+    },
+    "sensitiveCache": {
+      "explanation": "Sem no-store, uma cache pode guardar esta resposta sensível.",
+      "fix": "Envie Cache-Control: no-store para respostas sensíveis."
+    },
+    "serverVersion": {
+      "explanation": "O cabeçalho Server revela uma versão do software.",
+      "fix": "Omita a versão na configuração do servidor ou do proxy inverso."
+    },
+    "poweredBy": {
+      "explanation": "X-Powered-By revela detalhes da plataforma da aplicação.",
+      "fix": "Desative o cabeçalho no framework ou remova-o no proxy inverso."
+    },
+    "invalidCookie": {
+      "explanation": "O campo Set-Cookie não começa com um par válido de nome e valor do cookie.",
+      "fix": "Envie cada cookie no seu próprio campo Set-Cookie, começando por name=value."
+    },
+    "cookieSecure": {
+      "explanation": "O cookie não tem Secure e pode ser enviado por uma ligação não cifrada.",
+      "fix": "Defina Secure e envie o cookie por HTTPS."
+    },
+    "cookieHttpOnly": {
+      "explanation": "Sem HttpOnly, scripts podem ler o cookie.",
+      "fix": "Adicione HttpOnly a cookies que scripts do lado do cliente não precisam de aceder."
+    },
+    "cookieSameSite": {
+      "explanation": "SameSite está ausente ou é inválido. O comportamento entre sites pode depender do navegador.",
+      "fix": "Defina SameSite=Lax ou SameSite=Strict, ou use SameSite=None; Secure se precisar de uso entre sites."
+    },
+    "cookieNoneSecure": {
+      "explanation": "Navegadores modernos exigem Secure para cookies com SameSite=None.",
+      "fix": "Adicione Secure e use HTTPS ou escolha um valor SameSite mais restritivo."
+    },
+    "cookieHost": {
+      "explanation": "O navegador pode rejeitar este cookie __Host- porque os seus atributos não cumprem os requisitos do prefixo.",
+      "fix": "Defina Secure e Path=/, omita Domain e envie o cookie por HTTPS."
+    }
+  }
+}

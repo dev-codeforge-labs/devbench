@@ -14,3 +14,4 @@ export { springConfig } from '../../tools/spring-config/tool';
 export { jakarta } from '../../tools/jakarta/tool';
 export { jvmFlags } from '../../tools/jvm-flags/tool';
 export { cidr } from '../../tools/cidr/tool';
+export { headers } from '../../tools/headers/tool';

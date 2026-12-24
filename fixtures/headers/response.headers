@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Content-Length: 0
+Strict-Transport-Security: max-age=86400
+Content-Security-Policy: default-src 'self';
+	script-src 'self' 'unsafe-eval'
+Set-Cookie: theme=dark; Path=/; SameSite=Lax
+Set-Cookie: layout=wide; Expires=Wed, 01 Jan 2031 00:00:00 GMT; Path=/
+Connection: close
+

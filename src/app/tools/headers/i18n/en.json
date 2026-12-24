@@ -1,0 +1,229 @@
+{
+  "title": "HTTP header and CSP analyzer",
+  "match": "Several HTTP response header fields",
+  "metaMode": "Analyze a CSP meta policy",
+  "policyInput": "CSP meta content",
+  "responseInput": "Response headers",
+  "sensitive": "This response contains sensitive data",
+  "analyze": "Analyze",
+  "emptyPolicy": "Paste the content value of the CSP meta element.",
+  "emptyHeaders": "Paste response headers in Name: value format.",
+  "grade": "Grade {{grade}} ({{score}}/100)",
+  "method": "How the grade is calculated",
+  "weights": "Start at 100. Subtract {{high}} points for each distinct high finding, {{medium}} for medium and {{low}} for low. Notes deduct {{info}} points. The minimum score is 0.",
+  "gradeScope": "Report-only policies do not affect the score. Enforced policies are reviewed individually. In meta mode the grade covers the policy only.",
+  "findings": "Response header findings",
+  "directives": "Parsed directives",
+  "fallbacks": "Effective fetch directives",
+  "unrestricted": "No source list",
+  "fix": "Fix",
+  "mode": {
+    "enforced": "Enforced CSP",
+    "report": "Report-only CSP",
+    "meta": "CSP meta policy"
+  },
+  "severity": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "info": "Note"
+  },
+  "rules": {
+    "malformedHeaders": {
+      "explanation": "These lines could not be read as HTTP fields. The findings may be incomplete.",
+      "fix": "Copy the raw response headers for a single response."
+    },
+    "missingHsts": {
+      "explanation": "Without HSTS, later visits can still begin over HTTP.",
+      "fix": "On HTTPS responses, send Strict-Transport-Security with max-age=31536000 after verifying HTTPS."
+    },
+    "invalidHsts": {
+      "explanation": "The HSTS max-age is missing, invalid or repeated, or includeSubDomains is malformed.",
+      "fix": "Send one max-age in whole seconds and write includeSubDomains as a flag."
+    },
+    "shortHsts": {
+      "explanation": "HSTS expires in less than one year.",
+      "fix": "After verifying HTTPS, raise max-age to at least 31536000."
+    },
+    "hstsSubDomains": {
+      "explanation": "Subdomains are outside this HSTS policy.",
+      "fix": "Add includeSubDomains after confirming every subdomain supports HTTPS."
+    },
+    "preloadRequirements": {
+      "explanation": "The preload flag is present but the header does not meet the preload requirements.",
+      "fix": "Use max-age=31536000 or greater, includeSubDomains and a single preload flag if you intend to preload."
+    },
+    "preloadDeployment": {
+      "explanation": "The header meets the preload syntax requirements. Inclusion also depends on your HTTPS deployment and submission.",
+      "fix": "Verify certificates, HTTPS redirects and subdomains at hstspreload.org before submitting."
+    },
+    "missingCsp": {
+      "explanation": "The response lacks an enforced CSP that limits what content the browser can run or load.",
+      "fix": "Send Content-Security-Policy with a restrictive default-src and explicit script and framing rules."
+    },
+    "reportOnly": {
+      "explanation": "This response has a reporting policy without an enforced CSP. Violations can still occur.",
+      "fix": "Test the policy, then deliver it in Content-Security-Policy to enforce it."
+    },
+    "cspSyntax": {
+      "explanation": "The browser may ignore malformed or empty CSP directives.",
+      "fix": "Use directive names followed by space-separated values, with semicolons between directives."
+    },
+    "cspDuplicate": {
+      "explanation": "Only the first occurrence of this directive applies within one policy.",
+      "fix": "Keep a single directive with the intended source list."
+    },
+    "noScriptPolicy": {
+      "explanation": "The policy leaves some script execution without a source list.",
+      "fix": "Set script-src or a restrictive default-src and review any script-specific overrides."
+    },
+    "unsafeInlineScript": {
+      "explanation": "'unsafe-inline' permits inline JavaScript in this source list.",
+      "fix": "Remove it and authorize required scripts with fresh nonces or hashes. Move inline handlers into scripts."
+    },
+    "unsafeInlineStyle": {
+      "explanation": "'unsafe-inline' permits inline styles in this source list.",
+      "fix": "Use external stylesheets or authorize the necessary inline styles with nonces or hashes."
+    },
+    "ignoredInline": {
+      "explanation": "Modern browsers ignore 'unsafe-inline' in this context because the list has a nonce, hash or applicable 'strict-dynamic'. Older browsers may still honor it.",
+      "fix": "Remove 'unsafe-inline' if you do not need that compatibility fallback."
+    },
+    "unsafeEval": {
+      "explanation": "'unsafe-eval' permits execution of strings as JavaScript.",
+      "fix": "Remove it and replace code that relies on eval() or the Function constructor."
+    },
+    "broadScript": {
+      "explanation": "The script source list can permit scripts from a broad set of hosts.",
+      "fix": "Replace the wildcard or scheme source with specific trusted sources or a nonce- or hash-based policy."
+    },
+    "broadSource": {
+      "explanation": "The source list permits resources from a broad set of hosts.",
+      "fix": "Replace wildcards and broad schemes with the specific origins needed for this resource type."
+    },
+    "objectSource": {
+      "explanation": "The effective object-src does not block all embedded objects.",
+      "fix": "Set object-src 'none' unless the response needs embedded objects."
+    },
+    "objectFallback": {
+      "explanation": "object-src is absent. The default-src fallback currently blocks embedded objects.",
+      "fix": "Set object-src 'none' to retain that restriction if the default changes."
+    },
+    "baseUri": {
+      "explanation": "The policy does not adequately restrict the document’s base URL. A changed base URL can redirect relative links and resources.",
+      "fix": "Use base-uri 'none' or base-uri 'self' as appropriate."
+    },
+    "frameAncestors": {
+      "explanation": "This policy lacks a restrictive frame-ancestors directive. Other CSP directives do not provide a fallback.",
+      "fix": "Use frame-ancestors 'none' or name the origins allowed to embed the page."
+    },
+    "formAction": {
+      "explanation": "The policy does not adequately restrict where forms can submit.",
+      "fix": "Set form-action 'none', 'self' or the specific required destinations."
+    },
+    "strictDynamic": {
+      "explanation": "'strict-dynamic' allows trusted scripts to load further scripts programmatically. Modern browsers ignore host and scheme allowlists for script loads in this context.",
+      "fix": "Review how trusted scripts construct URLs and keep only the compatibility sources you need."
+    },
+    "strictDynamicAnchor": {
+      "explanation": "'strict-dynamic' suppresses host and scheme allowlists. This list has no nonce or hash to establish an initial trusted script.",
+      "fix": "Add a nonce or hash for the intended script entry points, or remove 'strict-dynamic'."
+    },
+    "nonceOrHash": {
+      "explanation": "A nonce or hash can authorize specific inline content.",
+      "fix": "Generate a fresh unpredictable nonce for every response, or keep the hash aligned with the exact approved content."
+    },
+    "deprecated": {
+      "explanation": "This directive is deprecated and may have no effect in current browsers.",
+      "fix": "Use HTTPS for all resources and object-src 'none' to block obsolete plugins."
+    },
+    "reportUri": {
+      "explanation": "report-uri is deprecated. Current reporting uses a named endpoint.",
+      "fix": "Configure report-to and Reporting-Endpoints. Retain report-uri only where you need compatibility."
+    },
+    "metaLimits": {
+      "explanation": "CSP in a meta element applies after the element is parsed. frame-ancestors, sandbox, report-uri and report-only policies require response headers.",
+      "fix": "Place the meta element early in head. Use an HTTP response header if you need the unsupported controls."
+    },
+    "frameOptions": {
+      "explanation": "The response has no recognized X-Frame-Options protection and no enforced frame-ancestors directive.",
+      "fix": "Use frame-ancestors in an enforced CSP or send X-Frame-Options: DENY or SAMEORIGIN."
+    },
+    "frameOptionsPrecedence": {
+      "explanation": "Browsers that enforce frame-ancestors use it instead of X-Frame-Options.",
+      "fix": "Set consistent framing restrictions if you keep X-Frame-Options for older browsers."
+    },
+    "contentTypeOptions": {
+      "explanation": "The browser can infer a different MIME type for some resources without nosniff.",
+      "fix": "Send X-Content-Type-Options: nosniff and correct Content-Type values."
+    },
+    "referrerPolicy": {
+      "explanation": "The response relies on the browser default or uses a policy that can expose more referrer information.",
+      "fix": "Set Referrer-Policy: strict-origin-when-cross-origin or use a stricter policy."
+    },
+    "permissionsMissing": {
+      "explanation": "The response relies on default permissions for browser features.",
+      "fix": "Set Permissions-Policy for features the page needs to restrict."
+    },
+    "permissionsSyntax": {
+      "explanation": "Permissions-Policy does not use a valid header allowlist format.",
+      "fix": "Use comma-separated entries such as camera=(), geolocation=(self)."
+    },
+    "coop": {
+      "explanation": "This opener policy allows or fails to reliably restrict cross-origin window relationships.",
+      "fix": "Use Cross-Origin-Opener-Policy: same-origin where your popup flows permit it."
+    },
+    "coep": {
+      "explanation": "This embedder policy allows or fails to reliably restrict unapproved cross-origin embeds.",
+      "fix": "Use Cross-Origin-Embedder-Policy: require-corp or credentialless if the page requires isolation."
+    },
+    "corp": {
+      "explanation": "This resource policy allows or fails to reliably restrict cross-origin use of the resource.",
+      "fix": "Use Cross-Origin-Resource-Policy: same-origin or same-site for resources you do not share publicly."
+    },
+    "isolation": {
+      "explanation": "One or more cross-origin isolation headers are absent. Their usefulness depends on the page and its resources.",
+      "fix": "For cross-origin isolation, pair COOP same-origin with COEP require-corp or credentialless. Set CORP on resources that need to limit cross-origin use."
+    },
+    "corsCredentials": {
+      "explanation": "Browsers reject credentialed CORS when Access-Control-Allow-Origin is *.",
+      "fix": "Return an explicit allowlisted origin for credentialed requests. Use Vary: Origin when the choice varies by request."
+    },
+    "sensitiveCache": {
+      "explanation": "A cache can retain this sensitive response without an explicit no-store directive.",
+      "fix": "Send Cache-Control: no-store for sensitive responses."
+    },
+    "serverVersion": {
+      "explanation": "The Server header discloses a software version.",
+      "fix": "Omit the version in the server or reverse proxy configuration."
+    },
+    "poweredBy": {
+      "explanation": "X-Powered-By discloses details about the application stack.",
+      "fix": "Disable this header in the framework or strip it at the reverse proxy."
+    },
+    "invalidCookie": {
+      "explanation": "The Set-Cookie field does not begin with a valid cookie name and value pair.",
+      "fix": "Send each cookie in its own Set-Cookie field starting with name=value."
+    },
+    "cookieSecure": {
+      "explanation": "The cookie lacks Secure and can be sent over an unencrypted connection.",
+      "fix": "Set Secure and serve the cookie over HTTPS."
+    },
+    "cookieHttpOnly": {
+      "explanation": "Scripts can read the cookie without HttpOnly.",
+      "fix": "Add HttpOnly to cookies that client-side scripts do not need to access."
+    },
+    "cookieSameSite": {
+      "explanation": "SameSite is absent or invalid. Cross-site handling can depend on browser defaults.",
+      "fix": "Set SameSite=Lax or SameSite=Strict, or use SameSite=None; Secure for intended cross-site use."
+    },
+    "cookieNoneSecure": {
+      "explanation": "A cookie with SameSite=None requires Secure in modern browsers.",
+      "fix": "Add Secure and serve over HTTPS or choose a more restrictive SameSite value."
+    },
+    "cookieHost": {
+      "explanation": "The browser can reject this __Host- cookie because its attributes do not meet the prefix requirements.",
+      "fix": "Set Secure and Path=/, omit Domain, and send the cookie over HTTPS."
+    }
+  }
+}

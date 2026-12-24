@@ -1,0 +1,114 @@
+<form (submit)="$event.preventDefault(); run()">
+  <label>
+    <input
+      type="checkbox"
+      #metaInput
+      [checked]="meta()"
+      (change)="meta.set(metaInput.checked); clear()"
+    />
+    {{ 'headers.metaMode' | transloco }}
+  </label>
+  <label for="response-headers">{{
+    (meta() ? 'headers.policyInput' : 'headers.responseInput') | transloco
+  }}</label>
+  <textarea
+    id="response-headers"
+    #input
+    rows="9"
+    [value]="text()"
+    (input)="text.set(input.value); clear()"
+    autocapitalize="off"
+    spellcheck="false"
+  ></textarea>
+  @if (!meta()) {
+    <label>
+      <input
+        type="checkbox"
+        #sensitiveInput
+        [checked]="sensitive()"
+        (change)="sensitive.set(sensitiveInput.checked); clear()"
+      />
+      {{ 'headers.sensitive' | transloco }}
+    </label>
+  }
+  <button type="submit">{{ 'headers.analyze' | transloco }}</button>
+</form>
+
+@if (error()) {
+  <p role="alert">{{ error() | transloco }}</p>
+}
+
+<div role="status">
+  @if (result(); as report) {
+    <h2>{{ 'headers.grade' | transloco: { grade: report.grade, score: report.score } }}</h2>
+  }
+</div>
+@if (result(); as report) {
+  <details>
+    <summary>{{ 'headers.method' | transloco }}</summary>
+    <p>{{ 'headers.weights' | transloco: weights }}</p>
+    <p>{{ gradeBands }}</p>
+    <p>{{ 'headers.gradeScope' | transloco }}</p>
+  </details>
+
+  @if (report.findings.length) {
+    <h3>{{ 'headers.findings' | transloco }}</h3>
+    <ng-container *ngTemplateOutlet="findings; context: { $implicit: report.findings }" />
+  }
+  @for (entry of report.policies; track $index) {
+    <section>
+      <h3>{{ 'headers.mode.' + entry.mode | transloco }}</h3>
+      @if (entry.findings.length) {
+        <ng-container *ngTemplateOutlet="findings; context: { $implicit: entry.findings }" />
+      }
+      <details>
+        <summary>{{ 'headers.directives' | transloco }}</summary>
+        <dl>
+          @for (directive of entry.policy.directives; track directive[0]) {
+            <dt>
+              <code>{{ directive[0] }}</code>
+            </dt>
+            <dd>
+              <code>{{ directive[1].join(' ') }}</code>
+            </dd>
+          }
+        </dl>
+      </details>
+      <details>
+        <summary>{{ 'headers.fallbacks' | transloco }}</summary>
+        <dl>
+          @for (name of fetchDirectives; track name) {
+            <dt>
+              <code>{{ name }}</code>
+            </dt>
+            <dd>
+              @if (effectiveSource(entry.policy, name); as effective) {
+                <code>{{ effective.name }}</code>
+              } @else {
+                {{ 'headers.unrestricted' | transloco }}
+              }
+            </dd>
+          }
+        </dl>
+      </details>
+    </section>
+  }
+}
+
+<ng-template #findings let-items>
+  <ul class="findings">
+    @for (item of items; track $index) {
+      <li>
+        <strong>{{ 'headers.severity.' + item.severity | transloco }}</strong>
+        @if (item.subject) {
+          <code>{{ item.subject }}</code>
+        }
+        <p>{{ 'headers.rules.' + item.id + '.explanation' | transloco }}</p>
+        <p>
+          <strong>{{ 'headers.fix' | transloco }}</strong>
+          {{ 'headers.rules.' + item.id + '.fix' | transloco }}
+        </p>
+      </li>
+    }
+  </ul>
+</ng-template>

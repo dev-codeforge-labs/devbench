@@ -63,7 +63,7 @@ Last updated: 2026-12-19 by Claude Code
 | P6.S2 | Certificate inspector | TODO | P6.S1, P2.S1 | | | |
 | P6.S3 | Key and CSR generator | TODO | P6.S2 | | | |
 | P6.S4 | CIDR calculator | BLOCKED | P2.S1 | 38/42 | | Implemented calculator, planner, overlap checker, detection and six translations. Direct CIDR units (38/38), lint and isolated Angular and translation checks passed. All four browser cases were discovered. Full Angular tests, build and browser execution hit spawn EPERM and host approval requests failed. Repository checks also found missing JVM Flags dictionaries. Repair that prerequisite and rerun full checks and both browser projects. |
-| P6.S5 | HTTP header and CSP analyzer | TODO | P2.S1 | | | |
+| P6.S5 | HTTP header and CSP analyzer | BLOCKED | P2.S1 | 16/18 | | Implemented the analyzer, paste detection, six translations, raw HTTP fixture and all listed tests. Direct Vitest (16/16), lint, isolated Angular template compilation and the analyzer translation audit passed. Both browser cases were discovered. Angular unit tests, build and Playwright failed to start subprocesses with spawn EPERM. Host approval requests were rejected. Repository i18n and application type checks require the six missing JVM Flags dictionaries. Restore those dictionaries and rerun the full suite, build, i18n audit and both browser cases on the host. |
 | P7.S1 | SQL execution plan viewer | TODO | P2.S1, P0.S4 | | | |
 | P7.S2 | Hibernate SQL log formatter | TODO | P2.S1, P0.S4 | | | |
 | P7.S3 | curl converter | TODO | P2.S1 | | | |
