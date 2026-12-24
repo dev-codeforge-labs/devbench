@@ -59,7 +59,7 @@ Last updated: 2026-12-19 by Claude Code
 | P5.S4 | JVM flags calculator and linter | BLOCKED | P2.S1 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
 | P5.S5 | Class file parser | BLOCKED | P5.S1, P2.S1 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
 | P5.S6 | JAR inspector and class UI | TODO | P5.S5 | | | |
-| P6.S1 | Certificate fixtures | TODO | P0.S4 | | | |
+| P6.S1 | Certificate fixtures | BLOCKED | P0.S4 | | | OpenSSL is required by P6.S1 but is missing from PATH; Docker is installed but its daemon is unavailable. No fixtures or tests were generated. Install/enable OpenSSL, then resume this subtask. |
 | P6.S2 | Certificate inspector | TODO | P6.S1, P2.S1 | | | |
 | P6.S3 | Key and CSR generator | TODO | P6.S2 | | | |
 | P6.S4 | CIDR calculator | TODO | P2.S1 | | | |

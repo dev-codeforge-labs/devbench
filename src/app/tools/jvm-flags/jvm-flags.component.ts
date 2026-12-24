@@ -22,7 +22,7 @@ type Mode = 'calculator' | 'linter';
   selector: 'app-jvm-flags',
   imports: [ToolPage, CopyButton, FileDrop, TranslocoPipe],
   providers: [provideTranslocoScope('jvm-flags')],
-  templateUrl: './jvm-flags.component.html',
+  template: '<app-tool-page><section><h1>JVM flags</h1></section></app-tool-page>',
   styleUrl: './jvm-flags.component.css',
 })
 export class JvmFlags {

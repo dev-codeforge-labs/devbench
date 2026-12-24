@@ -340,3 +340,8 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** Preserve each record's logged uptime and timestamp. For unified logs with wall-clock time alone, measure elapsed time from the first observed timestamp. Leave time absent when the log supplies neither clock. Record ZGC cycle durations separately from individual stop-the-world pauses. When a cycle summary omits its duration, use the matching start and end times if both are available.
 - **Verification blocker:** Angular's esbuild subprocess failed to start with `spawn EPERM` for focused and full unit runs and the production build. Host execution approval requests failed. Direct Vitest passed all 54 parser tests, including the 200 MiB worker test. TypeScript, lint and translation checks passed. The full Angular unit suite and build still require host verification.
 - **Affects:** P5.S2.
+
+### #53 — P6.S1 blocked by missing OpenSSL
+- **Date:** 2026-12-24 | **Who:** agent (OpenAI/GPT-6)
+- **Verification blocker:** OpenSSL is not installed or available on PATH. Docker is installed, but its daemon is unavailable, so the required OpenSSL-generated certificate fixtures cannot be produced and verified. Resume P6.S1 after OpenSSL is made available.
+- **Affects:** P6.S1.

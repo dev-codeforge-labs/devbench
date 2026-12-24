@@ -196,5 +196,5 @@ export function lintCommand(source: string, java: JavaVersion): LintResult {
       conflict(row, other);
     }
   }
-  return { rows, unclosedQuote: next.done && next.value };
+  return { rows, unclosedQuote: next.done ? Boolean(next.value) : false };
 }
