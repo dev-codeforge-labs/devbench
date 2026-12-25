@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, computed, DOCUMENT, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
@@ -63,7 +64,7 @@ function readZones(storage: Storage | undefined): string[] {
 
 @Component({
   selector: 'app-time',
-  imports: [ToolPage, FormsModule, TranslocoPipe, CopyButton],
+  imports: [SendToMenu, ToolPage, FormsModule, TranslocoPipe, CopyButton],
   providers: [provideTranslocoScope('time')],
   templateUrl: './time.component.html',
   styleUrl: './time.component.css',

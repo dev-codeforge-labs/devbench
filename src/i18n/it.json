@@ -1,4 +1,13 @@
 {
+  "chain": {
+    "sendTo": "Invia a…",
+    "compare": "Confronta in Diff",
+    "finishCompare": "Invia come secondo input di Diff",
+    "cancelCompare": "Cancella il primo input di Diff",
+    "firstSaved": "Primo input salvato. Scegli un altro risultato da confrontare.",
+    "failed": "Impossibile inviare questo risultato.",
+    "trail": "Catena di strumenti"
+  },
   "language": "Lingua",
   "catalogue": {
     "search": "Cerca strumenti",

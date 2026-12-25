@@ -286,6 +286,7 @@
       </button>
       @if (patch(); as download) {
         <app-download-button [value]="download" filename="changes.diff" />
+        <app-send-to-menu [value]="download" />
       }
     </form>
   </section>

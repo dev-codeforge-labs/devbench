@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +16,7 @@ import type { Shell } from './engine/tokenize';
 
 @Component({
   selector: 'app-curl-converter',
-  imports: [FileDrop, FormsModule, TranslocoPipe],
+  imports: [SendToMenu, FileDrop, FormsModule, TranslocoPipe],
   providers: [provideTranslocoScope('curl')],
   templateUrl: './curl.component.html',
   styles: `

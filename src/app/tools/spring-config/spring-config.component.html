@@ -87,6 +87,7 @@
           <summary>{{ doc.name }} → {{ doc.format }}</summary>
           <p>{{ 'spring-config.comments' | transloco }}</p>
           <pre>{{ doc.converted }}</pre>
+          <app-send-to-menu [kind]="doc.format" [value]="doc.converted" />
         </details>
       }
     } @else {

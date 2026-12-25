@@ -43,6 +43,7 @@
     <ol>
       @for (execution of report.executions; track execution) {
         <li>
+          <app-send-to-menu kind="sql" [value]="execution.sql" />
           <button type="button" (click)="copy(execution.sql)">
             {{ 'hibernate-log.copy' | transloco }}
           </button>

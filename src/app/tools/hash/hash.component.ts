@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
@@ -20,7 +21,7 @@ import { processInput, type HashRequest } from './hash-input';
 
 @Component({
   selector: 'app-hash',
-  imports: [ToolPage, CopyButton, FileDrop, FormsModule, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, CopyButton, FileDrop, FormsModule, TranslocoPipe],
   providers: [provideTranslocoScope('hash')],
   templateUrl: './hash.component.html',
   styles: `

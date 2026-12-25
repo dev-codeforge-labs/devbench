@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Component, computed, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
@@ -8,7 +9,7 @@ import { parseHibernateLog } from './engine/parse';
 
 @Component({
   selector: 'app-hibernate-log',
-  imports: [CodeEditor, TranslocoPipe],
+  imports: [SendToMenu, CodeEditor, TranslocoPipe],
   providers: [provideTranslocoScope('hibernate-log')],
   templateUrl: './hibernate-log.component.html',
   styles: `

@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
@@ -17,7 +18,7 @@ import type { ChainOptions } from './engine/decode-chain';
 
 @Component({
   selector: 'app-decoder',
-  imports: [ToolPage, CodeEditor, DownloadButton, FileDrop, RouterLink, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, CodeEditor, DownloadButton, FileDrop, RouterLink, TranslocoPipe],
   providers: [provideTranslocoScope('decoder')],
   templateUrl: './decoder.component.html',
   styles: `

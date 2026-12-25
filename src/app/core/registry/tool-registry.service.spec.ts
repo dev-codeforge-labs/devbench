@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 import type { PayloadKind, ToolDefinition } from './tool-definition';
@@ -24,6 +25,22 @@ function registry(...tools: ToolDefinition[]) {
 }
 
 describe('ToolRegistry', () => {
+  it('registers a Send to menu in every component that produces textual output', () => {
+    const { tools } = TestBed.inject(ToolRegistry);
+    const textOutputs = tools.filter((tool) => tool.produces.some((kind) => kind !== 'binary'));
+    expect(textOutputs.length).toBeGreaterThan(0);
+    for (const { id } of textOutputs) {
+      const component = `src/app/tools/${id}/${id}.component`;
+      const metadata = readFileSync(component + '.ts', 'utf8');
+      const templateUrl = /templateUrl:\s*['"]\.\/(.+?)['"]/.exec(metadata)?.[1];
+      const template = templateUrl
+        ? readFileSync(`src/app/tools/${id}/${templateUrl}`, 'utf8')
+        : metadata;
+      expect(metadata, id).toMatch(/imports:\s*\[[^\]]*\bSendToMenu\b/);
+      expect(template, id).toMatch(/<app-send-to-menu\s+[^>]*\[value\]=/);
+    }
+  });
+
   it('rejects duplicate ids', () => {
     expect(() => registry(tool('one'), tool('one'))).toThrow(/duplicate/i);
   });

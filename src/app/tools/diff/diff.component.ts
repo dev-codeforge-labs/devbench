@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
@@ -23,7 +24,7 @@ import type { TextRow } from './engine/text-diff';
 
 @Component({
   selector: 'app-diff',
-  imports: [ToolPage, FormsModule, FileDrop, DownloadButton, NgTemplateOutlet, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, FormsModule, FileDrop, DownloadButton, NgTemplateOutlet, TranslocoPipe],
   providers: [provideTranslocoScope('diff')],
   templateUrl: './diff.component.html',
   styleUrl: './diff.component.css',
@@ -68,7 +69,9 @@ export class Diff {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.clear());
-    this.left.set(inject(PendingInputService).consume('diff') ?? '');
+    const pending = inject(PendingInputService).consumePair('diff');
+    this.left.set(pending?.input ?? '');
+    this.right.set(pending?.comparison ?? '');
   }
 
   protected isText(value: DiffSource): value is string {

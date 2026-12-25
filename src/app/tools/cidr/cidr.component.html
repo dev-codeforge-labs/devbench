@@ -87,6 +87,7 @@
       </dd>
     }
   </dl>
+  <app-send-to-menu [value]="result.report.subnet" />
   @if (result.cloud.length) {
     <h2>{{ 'cidr.cloud' | transloco }}</h2>
     <div class="table-wrap">
@@ -149,6 +150,7 @@
   <div class="actions">
     <button type="button" (click)="copy('csv')">{{ 'cidr.copyCsv' | transloco }}</button>
     <button type="button" (click)="copy('markdown')">{{ 'cidr.copyMarkdown' | transloco }}</button>
+    <app-send-to-menu [value]="planText('csv')" />
     <span role="status">{{ status() ? (status() | transloco) : '' }}</span>
   </div>
   <div class="table-wrap">
@@ -201,6 +203,7 @@
     <p>{{ 'cidr.noOverlap' | transloco }}</p>
   }
   <h2>{{ 'cidr.summary' | transloco }}</h2>
+  <app-send-to-menu [value]="result.summary.join('\n')" />
   <ul>
     @for (subnet of result.summary; track subnet) {
       <li>

@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
@@ -23,7 +24,7 @@ const defaultOptions: WorkbenchOptions = {
 
 @Component({
   selector: 'app-json-yaml',
-  imports: [ToolPage, FormsModule, CodeEditor, CopyButton, DownloadButton, FileDrop, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, FormsModule, CodeEditor, CopyButton, DownloadButton, FileDrop, TranslocoPipe],
   providers: [provideTranslocoScope('json-yaml')],
   templateUrl: './json-yaml.component.html',
   styles: `

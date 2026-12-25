@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
@@ -17,7 +18,7 @@ import {
 const formats: UuidFormat[] = ['canonical', 'upper', 'compact', 'braces', 'urn'];
 @Component({
   selector: 'app-uuid',
-  imports: [ToolPage, CopyButton, DownloadButton, FormsModule, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, CopyButton, DownloadButton, FormsModule, TranslocoPipe],
   providers: [provideTranslocoScope('uuid')],
   templateUrl: './uuid.component.html',
   styles: `

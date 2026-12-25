@@ -77,6 +77,7 @@
         [attr.aria-label]="'jakarta.output' | transloco"
         >{{ displayed().slice(0, previewLimit) }}</pre>
       <app-download-button [value]="output.text" filename="jakarta-migration.txt" />
+      <app-send-to-menu [value]="output.text" />
       <section data-testid="jakarta-report">
         <h3>{{ 'jakarta.report' | transloco }}</h3>
         <ul>

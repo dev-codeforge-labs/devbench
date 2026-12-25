@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Component, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -41,7 +42,7 @@ function report(block: Block) {
 
 @Component({
   selector: 'app-cidr',
-  imports: [TranslocoPipe],
+  imports: [SendToMenu, TranslocoPipe],
   providers: [provideTranslocoScope('cidr')],
   templateUrl: './cidr.component.html',
   styleUrl: './cidr.component.css',
@@ -153,7 +154,7 @@ export class Cidr {
     };
   }
 
-  protected async copy(format: 'csv' | 'markdown'): Promise<void> {
+  protected planText(format: 'csv' | 'markdown'): string {
     const headers = columns.map((column) => this.transloco.translate<string>(`cidr.${column}`));
     const data = this.plan().map(({ subnet, firstHost, lastHost, hostCount }) => [
       subnet,
@@ -161,7 +162,7 @@ export class Cidr {
       lastHost,
       hostCount,
     ]);
-    const value =
+    return (
       format === 'csv'
         ? [headers, ...data]
             .map((row) =>
@@ -172,7 +173,12 @@ export class Cidr {
             .join('\r\n')
         : [headers, columns.map(() => '---'), ...data]
             .map((row) => `| ${row.join(' | ')} |`)
-            .join('\n');
+            .join('\n')
+    );
+  }
+
+  protected async copy(format: 'csv' | 'markdown'): Promise<void> {
+    const value = this.planText(format);
     this.status.set('');
     try {
       await navigator.clipboard.writeText(value);

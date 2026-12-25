@@ -91,6 +91,7 @@
           @if (!output.download) {
             <app-copy-button [value]="output.text" />
           }
+          <app-send-to-menu [kind]="output.format" [value]="output.download ?? output.text" />
           <app-download-button
             [value]="output.download ?? output.text"
             [filename]="'output.' + output.format"

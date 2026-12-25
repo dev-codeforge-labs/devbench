@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { PendingInputService } from '../../core/detection/pending-input.service';
@@ -16,7 +17,7 @@ import { scanInput, type ScanRequest, type ScanResult } from './secrets-input';
 
 @Component({
   selector: 'app-secrets',
-  imports: [ToolPage, CopyButton, DownloadButton, FileDrop, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, CopyButton, DownloadButton, FileDrop, TranslocoPipe],
   providers: [provideTranslocoScope('secrets')],
   templateUrl: './secrets.component.html',
   styles: `

@@ -1,4 +1,13 @@
 {
+  "chain": {
+    "sendTo": "Send to…",
+    "compare": "Compare in diff",
+    "finishCompare": "Send as second diff input",
+    "cancelCompare": "Clear first diff input",
+    "firstSaved": "First diff input saved. Choose another output to compare.",
+    "failed": "Could not send this output.",
+    "trail": "Tool chain"
+  },
   "language": "Language",
   "catalogue": {
     "search": "Search tools",

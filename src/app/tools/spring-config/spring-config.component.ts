@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { PendingInputService } from '../../core/detection/pending-input.service';
@@ -17,7 +18,7 @@ interface Source {
 
 @Component({
   selector: 'app-spring-config',
-  imports: [ToolPage, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, TranslocoPipe],
   providers: [provideTranslocoScope('spring-config')],
   templateUrl: './spring-config.component.html',
   styleUrl: './spring-config.component.css',
@@ -51,7 +52,7 @@ export class SpringConfig {
             (file.documents.length > 1 || activation(doc)
               ? ' · ' + (activation(doc) || '#' + (i + 1))
               : ''),
-          format: /\.ya?ml$/i.test(file.name) ? 'properties' : 'yaml',
+          format: /\.ya?ml$/i.test(file.name) ? ('properties' as const) : ('yaml' as const),
         })),
       );
       const columns = documents.map((doc) => doc.values);

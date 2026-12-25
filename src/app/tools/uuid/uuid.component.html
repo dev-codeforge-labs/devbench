@@ -29,7 +29,9 @@
     @if (generated()) {
       <h3>{{ 'uuid.generated' | transloco }}</h3>
       <pre data-testid="generated">{{ generated() }}</pre>
-      <app-copy-button [value]="generated()" /><app-download-button
+      <app-copy-button [value]="generated()" />
+      <app-send-to-menu [value]="generated()" />
+      <app-download-button
         [value]="generated()"
         filename="identifiers.txt"
       />

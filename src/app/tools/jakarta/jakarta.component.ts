@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { PendingInputService } from '../../core/detection/pending-input.service';
@@ -12,7 +13,7 @@ import { processJakarta, type JakartaOutput, type JakartaRequest } from './jakar
 
 @Component({
   selector: 'app-jakarta',
-  imports: [ToolPage, CodeEditor, DownloadButton, FileDrop, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, CodeEditor, DownloadButton, FileDrop, TranslocoPipe],
   providers: [provideTranslocoScope('jakarta')],
   templateUrl: './jakarta.component.html',
   styles: `

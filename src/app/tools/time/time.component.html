@@ -96,12 +96,14 @@
         <dd>
           <code data-testid="iso-instant">{{ result.iso }}</code
           ><app-copy-button [value]="result.iso" />
+          <app-send-to-menu [value]="result.iso" />
         </dd>
         @for (value of result.epoch; track value.unit) {
           <dt>Epoch ({{ value.unit }})</dt>
           <dd>
             <code>{{ value.value }}</code
             ><app-copy-button [value]="value.value" />
+            <app-send-to-menu [value]="value.value" />
           </dd>
         }
       </dl>

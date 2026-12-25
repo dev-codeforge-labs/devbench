@@ -55,6 +55,7 @@
         }
       </ul>
     }
+    <app-send-to-menu [kind]="parsed.reverse ? 'curl' : 'text'" [value]="preview.code" />
     <button type="button" (click)="copy(preview.code)">{{ 'curl.copy' | transloco }}</button>
     <span role="status">{{ copied() ? ('curl.' + copied() | transloco) : '' }}</span>
     <pre><code>{{ preview.code }}</code></pre>

@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
@@ -28,7 +29,7 @@ function inferDialect(input: string): Dialect {
 
 @Component({
   selector: 'app-cron',
-  imports: [ToolPage, FormsModule, TranslocoPipe, CopyButton],
+  imports: [SendToMenu, ToolPage, FormsModule, TranslocoPipe, CopyButton],
   providers: [provideTranslocoScope('cron')],
   templateUrl: './cron.component.html',
   styles: [

@@ -26,6 +26,14 @@ In the routed component's constructor, call
 normal input handler if it is defined. The service delivers the full text
 once, in memory.
 
+## Tool chaining
+
+Declare each transferable output kind in `produces`. Add
+`<app-send-to-menu [value]="output" kind="json" />` next to that output's
+actions and import `SendToMenu` in the tool component. The default kind is
+`text`. For a shortened preview, bind the full text or its text Blob. Bind
+the same redacted output users can otherwise copy or download.
+
 ## Shareable state
 
 To enable the **Share link** action in `ToolPage`, inject `ToolStateService` in the

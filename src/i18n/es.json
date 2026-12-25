@@ -1,4 +1,13 @@
 {
+  "chain": {
+    "sendTo": "Enviar a…",
+    "compare": "Comparar en Diff",
+    "finishCompare": "Enviar como segunda entrada de Diff",
+    "cancelCompare": "Borrar la primera entrada de Diff",
+    "firstSaved": "Primera entrada guardada. Elige otro resultado para comparar.",
+    "failed": "No se pudo enviar este resultado.",
+    "trail": "Cadena de herramientas"
+  },
   "language": "Idioma",
   "catalogue": {
     "search": "Buscar herramientas",

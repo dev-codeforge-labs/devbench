@@ -1,3 +1,4 @@
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { PendingInputService } from '../../core/detection/pending-input.service';
@@ -15,7 +16,7 @@ import { inspectInput, type JwtInspection, type JwtRequest, type JwtResult } fro
 
 @Component({
   selector: 'app-jwt-inspector',
-  imports: [ToolPage, FileDrop, DownloadButton, TranslocoPipe],
+  imports: [SendToMenu, ToolPage, FileDrop, DownloadButton, TranslocoPipe],
   providers: [provideTranslocoScope('jwt')],
   templateUrl: './jwt.component.html',
   styleUrl: './jwt.component.css',

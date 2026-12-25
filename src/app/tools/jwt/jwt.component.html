@@ -74,6 +74,7 @@
     @if ('header' in result) {
       <h3>{{ 'jwt.header' | transloco }}</h3>
       <pre>{{ result.header.text }}</pre>
+      <app-send-to-menu kind="json" [value]="result.header.download ?? result.header.text" />
       @if (result.header.download; as download) {
         <p>{{ 'jwt.preview' | transloco }}</p>
         <app-download-button [value]="download" filename="jwt-header.json" />
@@ -84,6 +85,7 @@
       @if (result.payload; as payload) {
         <h3>{{ 'jwt.payload' | transloco }}</h3>
         <pre>{{ payload.text }}</pre>
+        <app-send-to-menu kind="json" [value]="payload.download ?? payload.text" />
         @if (payload.download; as download) {
           <p>{{ 'jwt.preview' | transloco }}</p>
           <app-download-button [value]="download" filename="jwt-payload.json" />

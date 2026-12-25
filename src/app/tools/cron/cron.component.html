@@ -41,6 +41,7 @@
           @for (run of runs; track run.iso) {
             <li>
               <time [attr.datetime]="run.iso">{{ run.local }}</time>
+              <app-send-to-menu [value]="run.iso" />
             </li>
           } @empty {
             <li>{{ 'cron.noRuns' | transloco }}</li>
@@ -69,6 +70,7 @@
           <dd>
             @if (c.expression; as expression) {
               <code>{{ expression }}</code><app-copy-button [value]="expression" />
+              <app-send-to-menu [value]="expression" />
             }
             @for (issue of c.issues; track issue) {
               <p>{{ 'cron.' + issue | transloco }}</p>
