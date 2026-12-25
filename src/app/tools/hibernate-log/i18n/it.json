@@ -1,0 +1,17 @@
+{
+  "title": "Formattatore di log SQL di Hibernate",
+  "input": "Log SQL",
+  "run": "Formatta log",
+  "unassociated": "Parametri non associati: {{ count }}",
+  "groups": "Gruppi di istruzioni",
+  "statement": "Istruzione",
+  "count": "Occorrenze",
+  "hint": "Avviso",
+  "nPlusOne": "Possibile schema di query N+1",
+  "executions": "Istruzioni eseguite",
+  "copy": "Copia SQL",
+  "copied": "SQL copiato.",
+  "copyFailed": "Impossibile copiare SQL.",
+  "empty": "Nessuna istruzione SQL trovata.",
+  "match": "Rilevato un log di Hibernate o di un proxy JDBC."
+}

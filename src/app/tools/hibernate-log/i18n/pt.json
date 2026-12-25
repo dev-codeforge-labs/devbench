@@ -1,0 +1,17 @@
+{
+  "title": "Formatador de logs SQL do Hibernate",
+  "input": "Log SQL",
+  "run": "Formatar log",
+  "unassociated": "Parâmetros sem associação: {{ count }}",
+  "groups": "Grupos de instruções",
+  "statement": "Instrução",
+  "count": "Ocorrências",
+  "hint": "Aviso",
+  "nPlusOne": "Possível padrão de consultas N+1",
+  "executions": "Instruções executadas",
+  "copy": "Copiar SQL",
+  "copied": "SQL copiado.",
+  "copyFailed": "Não foi possível copiar o SQL.",
+  "empty": "Nenhuma instrução SQL encontrada.",
+  "match": "Foi detetado um log do Hibernate ou de um proxy JDBC."
+}

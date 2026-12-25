@@ -15,3 +15,4 @@ export { jakarta } from '../../tools/jakarta/tool';
 export { jvmFlags } from '../../tools/jvm-flags/tool';
 export { cidr } from '../../tools/cidr/tool';
 export { headers } from '../../tools/headers/tool';
+export { hibernateLog } from '../../tools/hibernate-log/tool';

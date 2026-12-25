@@ -1,0 +1,56 @@
+<app-code-editor
+  [label]="'hibernate-log.input' | transloco"
+  [value]="input()"
+  (valueChange)="input.set($event)"
+/>
+<div class="controls">
+  <button type="button" (click)="run()">{{ 'hibernate-log.run' | transloco }}</button>
+</div>
+@if (result(); as report) {
+  @if (report.unassociated) {
+    <p role="status">
+      {{
+        'hibernate-log.unassociated' | transloco: { count: numbers().format(report.unassociated) }
+      }}
+    </p>
+  }
+  @if (report.executions.length) {
+    <h2>{{ 'hibernate-log.groups' | transloco }}</h2>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'hibernate-log.statement' | transloco }}</th>
+            <th scope="col">{{ 'hibernate-log.count' | transloco }}</th>
+            <th scope="col">{{ 'hibernate-log.hint' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (group of report.groups; track group) {
+            <tr>
+              <td>
+                <code>{{ group.template }}</code>
+              </td>
+              <td>{{ numbers().format(group.count) }}</td>
+              <td>{{ group.nPlusOne ? ('hibernate-log.nPlusOne' | transloco) : '' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <h2>{{ 'hibernate-log.executions' | transloco }}</h2>
+    <p role="status">{{ copyStatus() ? (copyStatus() | transloco) : '' }}</p>
+    <ol>
+      @for (execution of report.executions; track execution) {
+        <li>
+          <button type="button" (click)="copy(execution.sql)">
+            {{ 'hibernate-log.copy' | transloco }}
+          </button>
+          <pre><code>{{ execution.sql }}</code></pre>
+        </li>
+      }
+    </ol>
+  } @else {
+    <p role="status">{{ 'hibernate-log.empty' | transloco }}</p>
+  }
+}

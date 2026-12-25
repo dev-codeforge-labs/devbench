@@ -1,0 +1,17 @@
+{
+  "title": "Formateur de journaux SQL Hibernate",
+  "input": "Journal SQL",
+  "run": "Formater le journal",
+  "unassociated": "Paramètres non associés : {{ count }}",
+  "groups": "Groupes de requêtes",
+  "statement": "Requête",
+  "count": "Occurrences",
+  "hint": "Indication",
+  "nPlusOne": "Motif de requêtes N+1 possible",
+  "executions": "Requêtes exécutées",
+  "copy": "Copier le SQL",
+  "copied": "SQL copié.",
+  "copyFailed": "Impossible de copier le SQL.",
+  "empty": "Aucune requête SQL trouvée.",
+  "match": "Journal Hibernate ou de proxy JDBC détecté."
+}

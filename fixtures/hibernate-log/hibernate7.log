@@ -1,0 +1,208 @@
+19:33:31.224 [demo.Workload.main()] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.18.Final
+19:33:44.969 [demo.Workload.main()] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:catalog]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.3.232
+	Default catalog/schema: CATALOG/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+19:33:45.877 [demo.Workload.main()] WARN  org.hibernate.orm.deprecation - HHH90000028: Support for `<hibernate-mappings/>` is deprecated [RESOURCE : catalog.hbm.xml]; migrate to orm.xml or mapping.xml, or enable `hibernate.transform_hbm_xml.enabled` for on the fly transformation
+19:33:54.117 [demo.Workload.main()] INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+19:33:54.228 [demo.Workload.main()] INFO  org.hibernate.orm.jdbc.batch - HHH100501: Automatic JDBC statement batching enabled (maximum batch size 8)
+19:33:54.383 [demo.Workload.main()] DEBUG org.hibernate.SQL - drop table if exists authors cascade 
+19:33:54.390 [demo.Workload.main()] DEBUG org.hibernate.SQL - drop table if exists books cascade 
+19:33:54.441 [demo.Workload.main()] DEBUG org.hibernate.SQL - create table authors (id bigint not null, joined timestamp(6), name varchar(255), primary key (id))
+19:33:54.489 [demo.Workload.main()] DEBUG org.hibernate.SQL - create table books (author_id bigint, id bigint not null, title varchar(255), primary key (id))
+19:33:54.501 [demo.Workload.main()] DEBUG org.hibernate.SQL - alter table if exists books add constraint FKfjixh2vym2cvfj3ufxj91jem7 foreign key (author_id) references authors
+19:33:55.512 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.518 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.534 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [O'Brien]
+19:33:55.537 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [1]
+19:33:55.669 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.671 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [1]
+19:33:55.671 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 1]
+19:33:55.675 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [1]
+19:33:55.691 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.694 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.703 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 2]
+19:33:55.708 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [2]
+19:33:55.715 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.717 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [2]
+19:33:55.717 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 2]
+19:33:55.717 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [2]
+19:33:55.721 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.721 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.721 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 3]
+19:33:55.721 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [3]
+19:33:55.724 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.724 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [3]
+19:33:55.724 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 3]
+19:33:55.724 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [3]
+19:33:55.729 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.731 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.731 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 4]
+19:33:55.731 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [4]
+19:33:55.733 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.735 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [4]
+19:33:55.736 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 4]
+19:33:55.736 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [4]
+19:33:55.739 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.740 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.741 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 5]
+19:33:55.741 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [5]
+19:33:55.743 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.744 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [5]
+19:33:55.744 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 5]
+19:33:55.744 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [5]
+19:33:55.746 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.747 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.747 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 6]
+19:33:55.748 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [6]
+19:33:55.748 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.748 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [6]
+19:33:55.748 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 6]
+19:33:55.748 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [6]
+19:33:55.750 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.750 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.750 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 7]
+19:33:55.750 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [7]
+19:33:55.752 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.752 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [7]
+19:33:55.753 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 7]
+19:33:55.753 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [7]
+19:33:55.755 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.757 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.757 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 8]
+19:33:55.757 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [8]
+19:33:55.759 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.759 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [8]
+19:33:55.760 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 8]
+19:33:55.760 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [8]
+19:33:55.762 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.764 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.766 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 9]
+19:33:55.769 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [9]
+19:33:55.779 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.779 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [9]
+19:33:55.780 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 9]
+19:33:55.780 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [9]
+19:33:55.783 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.783 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.783 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 10]
+19:33:55.783 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [10]
+19:33:55.783 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.783 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [10]
+19:33:55.785 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 10]
+19:33:55.785 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [10]
+19:33:55.788 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.788 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.790 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 11]
+19:33:55.790 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [11]
+19:33:55.793 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.795 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [11]
+19:33:55.796 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 11]
+19:33:55.796 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [11]
+19:33:55.801 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.801 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.801 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 12]
+19:33:55.801 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [12]
+19:33:55.806 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.806 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [12]
+19:33:55.808 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 12]
+19:33:55.808 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [12]
+19:33:55.810 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (joined,name,id) values (?,?,?)
+19:33:55.814 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:55.815 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 13]
+19:33:55.815 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [13]
+19:33:55.817 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (author_id,title,id) values (?,?,?)
+19:33:55.817 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [13]
+19:33:55.817 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Book 13]
+19:33:55.817 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [13]
+19:33:58.845 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.id,a1_0.id,a1_0.joined,a1_0.name,b1_0.title from books b1_0 join authors a1_0 on a1_0.id=b1_0.author_id where a1_0.name=?
+19:33:58.874 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:VARCHAR) <- [O'Brien]
+19:33:59.129 [demo.Workload.main()] DEBUG org.hibernate.SQL - select a1_0.id,a1_0.joined,a1_0.name from authors a1_0 order by a1_0.id
+19:33:59.179 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.181 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [1]
+19:33:59.217 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.217 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [2]
+19:33:59.232 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.234 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [3]
+19:33:59.236 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.236 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [4]
+19:33:59.248 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.250 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [5]
+19:33:59.255 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.257 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [6]
+19:33:59.260 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.260 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [7]
+19:33:59.262 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.262 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [8]
+19:33:59.265 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.265 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [9]
+19:33:59.268 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.268 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [10]
+19:33:59.270 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.270 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [11]
+19:33:59.274 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.279 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [12]
+19:33:59.284 [demo.Workload.main()] DEBUG org.hibernate.SQL - select b1_0.author_id,b1_0.id,b1_0.title from books b1_0 where b1_0.author_id=?
+19:33:59.286 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:BIGINT) <- [13]
+19:33:59.360 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.362 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.364 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [O'Brien updated]
+19:33:59.385 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [1]
+19:33:59.412 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.414 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.416 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 2 updated]
+19:33:59.418 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [2]
+19:33:59.418 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.418 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.420 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 3 updated]
+19:33:59.420 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [3]
+19:33:59.422 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.422 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.422 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 4 updated]
+19:33:59.422 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [4]
+19:33:59.422 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.422 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.422 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 5 updated]
+19:33:59.422 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [5]
+19:33:59.424 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.424 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.426 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 6 updated]
+19:33:59.426 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [6]
+19:33:59.426 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.426 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.428 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 7 updated]
+19:33:59.431 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [7]
+19:33:59.438 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.438 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.438 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 8 updated]
+19:33:59.438 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [8]
+19:33:59.446 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.448 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.452 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 9 updated]
+19:33:59.452 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [9]
+19:33:59.456 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.458 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.459 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 10 updated]
+19:33:59.459 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [10]
+19:33:59.461 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.462 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.462 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 11 updated]
+19:33:59.462 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [11]
+19:33:59.464 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.464 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.464 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 12 updated]
+19:33:59.464 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [12]
+19:33:59.466 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set joined=?,name=? where id=?
+19:33:59.466 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (1:TIMESTAMP) <- [2024-01-02 03:04:05.0]
+19:33:59.466 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (2:VARCHAR) <- [Author 13 updated]
+19:33:59.466 [demo.Workload.main()] TRACE org.hibernate.orm.jdbc.bind - binding parameter (3:BIGINT) <- [13]
+19:33:59.498 [demo.Workload.main()] DEBUG org.hibernate.SQL - drop table if exists authors cascade 
+19:33:59.521 [demo.Workload.main()] DEBUG org.hibernate.SQL - drop table if exists books cascade 

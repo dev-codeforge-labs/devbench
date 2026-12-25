@@ -1,0 +1,17 @@
+{
+  "title": "Hibernate-SQL-Protokollformatierer",
+  "input": "SQL-Protokoll",
+  "run": "Protokoll formatieren",
+  "unassociated": "Nicht zugeordnete Parameter: {{ count }}",
+  "groups": "Anweisungsgruppen",
+  "statement": "Anweisung",
+  "count": "Anzahl",
+  "hint": "Hinweis",
+  "nPlusOne": "Mögliches N+1-Abfragemuster",
+  "executions": "Ausgeführte Anweisungen",
+  "copy": "SQL kopieren",
+  "copied": "SQL kopiert.",
+  "copyFailed": "SQL konnte nicht kopiert werden.",
+  "empty": "Keine SQL-Anweisungen gefunden.",
+  "match": "Hibernate- oder JDBC-Proxy-Protokoll erkannt."
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Formateador de registros SQL de Hibernate",
+  "input": "Registro SQL",
+  "run": "Formatear registro",
+  "unassociated": "Parámetros sin asociar: {{ count }}",
+  "groups": "Grupos de sentencias",
+  "statement": "Sentencia",
+  "count": "Repeticiones",
+  "hint": "Aviso",
+  "nPlusOne": "Posible patrón de consultas N+1",
+  "executions": "Sentencias ejecutadas",
+  "copy": "Copiar SQL",
+  "copied": "SQL copiado.",
+  "copyFailed": "No se pudo copiar el SQL.",
+  "empty": "No se encontraron sentencias SQL.",
+  "match": "Se detectó un registro de Hibernate o de un proxy JDBC."
+}

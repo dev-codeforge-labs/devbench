@@ -1,0 +1,17 @@
+{
+  "title": "Hibernate SQL log formatter",
+  "input": "SQL log",
+  "run": "Format log",
+  "unassociated": "Unassociated parameters: {{ count }}",
+  "groups": "Statement groups",
+  "statement": "Statement",
+  "count": "Count",
+  "hint": "Hint",
+  "nPlusOne": "Possible N+1 query pattern",
+  "executions": "Executed statements",
+  "copy": "Copy SQL",
+  "copied": "SQL copied.",
+  "copyFailed": "Could not copy SQL.",
+  "empty": "No SQL statements found.",
+  "match": "Hibernate or JDBC proxy log detected."
+}

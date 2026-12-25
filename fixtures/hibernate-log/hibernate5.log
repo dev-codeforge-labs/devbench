@@ -1,0 +1,197 @@
+19:30:11.844 [demo.Workload.main()] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+19:30:19.911 [demo.Workload.main()] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+19:30:24.527 [demo.Workload.main()] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+19:30:30.332 [demo.Workload.main()] DEBUG org.hibernate.SQL - drop table if exists authors CASCADE 
+19:30:30.357 [demo.Workload.main()] DEBUG org.hibernate.SQL - drop table if exists books CASCADE 
+19:30:30.375 [demo.Workload.main()] DEBUG org.hibernate.SQL - create table authors (id bigint not null, name varchar(255), joined timestamp, primary key (id))
+19:30:30.412 [demo.Workload.main()] DEBUG org.hibernate.SQL - create table books (id bigint not null, title varchar(255), author_id bigint, primary key (id))
+19:30:30.416 [demo.Workload.main()] DEBUG org.hibernate.SQL - alter table books add constraint FKfjixh2vym2cvfj3ufxj91jem7 foreign key (author_id) references authors
+19:30:30.522 [demo.Workload.main()] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+19:30:31.992 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.060 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [O'Brien]
+19:30:32.063 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.066 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [1]
+19:30:32.242 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.247 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 1]
+19:30:32.249 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [1]
+19:30:32.253 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [1]
+19:30:32.258 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.260 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 2]
+19:30:32.261 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.262 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [2]
+19:30:32.266 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.266 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 2]
+19:30:32.267 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [2]
+19:30:32.267 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [2]
+19:30:32.268 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.268 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 3]
+19:30:32.268 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.269 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [3]
+19:30:32.271 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.290 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 3]
+19:30:32.292 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [3]
+19:30:32.293 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [3]
+19:30:32.298 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.299 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 4]
+19:30:32.300 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.300 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [4]
+19:30:32.303 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.305 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 4]
+19:30:32.306 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [4]
+19:30:32.306 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [4]
+19:30:32.313 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.317 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 5]
+19:30:32.318 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.318 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [5]
+19:30:32.320 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.320 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 5]
+19:30:32.320 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [5]
+19:30:32.320 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [5]
+19:30:32.321 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.321 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 6]
+19:30:32.321 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.322 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [6]
+19:30:32.322 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.322 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 6]
+19:30:32.322 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [6]
+19:30:32.322 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [6]
+19:30:32.323 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.324 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 7]
+19:30:32.324 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.324 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [7]
+19:30:32.325 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.325 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 7]
+19:30:32.326 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [7]
+19:30:32.327 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [7]
+19:30:32.330 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.332 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 8]
+19:30:32.336 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.338 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [8]
+19:30:32.338 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.339 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 8]
+19:30:32.339 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [8]
+19:30:32.340 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [8]
+19:30:32.341 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.341 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 9]
+19:30:32.341 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.341 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [9]
+19:30:32.342 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.342 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 9]
+19:30:32.343 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [9]
+19:30:32.343 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [9]
+19:30:32.344 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.344 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 10]
+19:30:32.345 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.345 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [10]
+19:30:32.345 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.345 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 10]
+19:30:32.346 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [10]
+19:30:32.347 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [10]
+19:30:32.347 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.348 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 11]
+19:30:32.348 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.348 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [11]
+19:30:32.349 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.349 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 11]
+19:30:32.349 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [11]
+19:30:32.349 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [11]
+19:30:32.350 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.350 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 12]
+19:30:32.351 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.351 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [12]
+19:30:32.353 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.354 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 12]
+19:30:32.355 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [12]
+19:30:32.364 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [12]
+19:30:32.367 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into authors (name, joined, id) values (?, ?, ?)
+19:30:32.408 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 13]
+19:30:32.409 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:32.411 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [13]
+19:30:32.419 [demo.Workload.main()] DEBUG org.hibernate.SQL - insert into books (title, author_id, id) values (?, ?, ?)
+19:30:32.420 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Book 13]
+19:30:32.420 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [BIGINT] - [13]
+19:30:32.420 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [13]
+19:30:33.601 [demo.Workload.main()] DEBUG org.hibernate.SQL - select workload_b0_.id as id1_1_0_, workload_a1_.id as id1_0_1_, workload_b0_.title as title2_1_0_, workload_b0_.author_id as author_i3_1_0_, workload_a1_.name as name2_0_1_, workload_a1_.joined as joined3_0_1_ from books workload_b0_ inner join authors workload_a1_ on workload_b0_.author_id=workload_a1_.id where workload_a1_.name=?
+19:30:33.660 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [O'Brien]
+19:30:33.791 [demo.Workload.main()] DEBUG org.hibernate.SQL - select workload_a0_.id as id1_0_, workload_a0_.name as name2_0_, workload_a0_.joined as joined3_0_ from authors workload_a0_ order by workload_a0_.id
+19:30:33.803 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.805 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [1]
+19:30:33.817 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.817 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [2]
+19:30:33.820 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.820 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [3]
+19:30:33.836 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.837 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [4]
+19:30:33.839 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.844 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [5]
+19:30:33.848 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.848 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [6]
+19:30:33.862 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.863 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [7]
+19:30:33.894 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.896 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [8]
+19:30:33.898 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.900 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [9]
+19:30:33.918 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.920 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [10]
+19:30:33.923 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.925 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [11]
+19:30:33.929 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.931 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [12]
+19:30:33.934 [demo.Workload.main()] DEBUG org.hibernate.SQL - select books0_.author_id as author_i3_1_0_, books0_.id as id1_1_0_, books0_.id as id1_1_1_, books0_.title as title2_1_1_, books0_.author_id as author_i3_1_1_ from books books0_ where books0_.author_id=?
+19:30:33.934 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [BIGINT] - [13]
+19:30:33.950 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:33.967 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [O'Brien updated]
+19:30:33.969 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:33.969 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [1]
+19:30:34.007 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.007 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 2 updated]
+19:30:34.007 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.007 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [2]
+19:30:34.008 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.010 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 3 updated]
+19:30:34.011 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.011 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [3]
+19:30:34.013 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.015 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 4 updated]
+19:30:34.017 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.017 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [4]
+19:30:34.019 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.019 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 5 updated]
+19:30:34.019 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.019 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [5]
+19:30:34.022 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.022 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 6 updated]
+19:30:34.022 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.022 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [6]
+19:30:34.022 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.022 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 7 updated]
+19:30:34.022 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.022 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [7]
+19:30:34.023 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.023 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 8 updated]
+19:30:34.023 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.023 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [8]
+19:30:34.027 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.027 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 9 updated]
+19:30:34.027 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.028 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [9]
+19:30:34.028 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.028 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 10 updated]
+19:30:34.028 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.028 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [10]
+19:30:34.028 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.028 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 11 updated]
+19:30:34.028 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.028 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [11]
+19:30:34.029 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.029 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 12 updated]
+19:30:34.029 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.029 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [12]
+19:30:34.029 [demo.Workload.main()] DEBUG org.hibernate.SQL - update authors set name=?, joined=? where id=?
+19:30:34.029 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [1] as [VARCHAR] - [Author 13 updated]
+19:30:34.029 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [2] as [TIMESTAMP] - [2024-01-02 03:04:05.0]
+19:30:34.029 [demo.Workload.main()] TRACE o.h.type.descriptor.sql.BasicBinder - binding parameter [3] as [BIGINT] - [13]
+19:30:34.032 [demo.Workload.main()] INFO  o.h.t.s.i.SchemaDropperImpl$DelayedDropActionImpl - HHH000477: Starting delayed evictData of schema as part of SessionFactory shut-down'
+19:30:34.035 [demo.Workload.main()] DEBUG org.hibernate.SQL - drop table if exists authors CASCADE 
+19:30:34.046 [demo.Workload.main()] DEBUG org.hibernate.SQL - drop table if exists books CASCADE 

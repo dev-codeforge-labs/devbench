@@ -1,0 +1,5 @@
+{
+  "command": "cd fixtures/generators/hibernate && mvn -B -q -Dstyle.color=never -Phibernate6 compile exec:java -Dexec.args=hibernate",
+  "toolVersion": "6.6.59.Final",
+  "date": "2026-12-25"
+}

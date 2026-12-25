@@ -360,3 +360,15 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **References:** [CSP Level 3](https://www.w3.org/TR/CSP3/), [HSTS preload requirements](https://hstspreload.org/), [Permissions Policy](https://www.w3.org/TR/permissions-policy-1/), [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie).
 - **Verification blocker:** Angular's esbuild subprocess returned `spawn EPERM` for focused and full unit runs and the production build. Playwright also returned `spawn EPERM`. Automatic host approval requests were rejected. The repository translation audit and application type check report six existing missing JVM Flags dictionaries. Direct Vitest passed all 16 analyzer tests. Lint, isolated strict Angular compilation, the analyzer translation audit and discovery of both browser cases passed.
 - **Affects:** P6.S5.
+
+### #56 — P7.S1 blocked by unavailable Docker daemon access
+- **Date:** 2026-12-24 · **Who:** agent (OpenAI/GPT-6)
+- **Verification blocker:** The Docker CLI is installed, but `docker version` returned `Access is denied` on the daemon pipes for both the `default` and `desktop-linux` contexts. The automatic approval request to check the daemon on the host failed. P7.S1 requires real PostgreSQL fixtures from `postgres:17` in Docker, so the subtask stopped before implementation and testing.
+- **Affects:** P7.S1.
+
+### #57 — Hibernate log inference, formatter dependency and verification
+- **Date:** 2026-12-25 · **Who:** agent (OpenAI/gpt-6.2-sol)
+- **Decision:** Flag a read group when more than ten logged instances with at least two distinct inlined statements fit within one second. Use 100 input lines when either timestamp is missing. Count p6spy batch records as logged because its single-line format labels both adding and executing a batch as `batch`. Infer datasource-proxy values from the printed text because the listener does not log their JDBC types. Keep placeholders when the parameter count is ambiguous.
+- **Decision:** Pin MIT-licensed `sql-formatter` 3.1.0 under #11. Its `argparse` 1.0.10 and `sprintf-js` 1.0.3 dependencies pass the licence allow-list. The trial with 15.10.1 pulled in dependencies under Python-2.0 and CC0-1.0. Preserve the inlined SQL when formatting changes its normalized tokens, including binary literal prefixes.
+- **Verification blocker:** Angular's focused and full unit runs and production build failed to start esbuild with `spawn EPERM`. Automatic host execution approval failed. The repository translation audit reports six existing missing JVM Flags dictionaries. Playwright discovered both browser cases, but could not start because port 4300 was reported in use. Direct Vitest passed all ten formatter tests and all five captures produced zero unassociated parameters. Lint, isolated strict Angular compilation and the production dependency licence validation passed.
+- **Affects:** P7.S2.
