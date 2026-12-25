@@ -1,0 +1,28 @@
+{
+  "title": "Convertitore curl",
+  "match": "Riconosce un comando curl o una chiamata fetch",
+  "input": "Comando curl o chiamata fetch",
+  "shell": "Shell",
+  "auto": "Rilevamento automatico",
+  "convert": "Converti",
+  "cancel": "Annulla",
+  "invalid": "Inserisci una sola richiesta HTTP o HTTPS con argomenti letterali. Controlla le virgolette e la shell selezionata.",
+  "unsupported": "Opzioni non supportate",
+  "target": "Formato di output",
+  "reveal": "Mostra autorizzazione e cookie",
+  "copy": "Copia codice",
+  "copied": "Codice copiato.",
+  "copyFailed": "Impossibile copiare il codice.",
+  "notice": {
+    "file": "Sostituisci i segnaposto dei file con il contenuto originale. Le intestazioni e i cookie letti da file richiedono una configurazione manuale.",
+    "password": "Sostituisci il segnaposto della password prima di eseguire il codice.",
+    "multipart": "Aggiungi il contenuto di ogni file indicato nel modulo multipart.",
+    "insecure": "Il comando usa -k. Il client generato verifica i certificati TLS.",
+    "fetchHeaders": "I browser gestiscono intestazioni come Cookie e Origin e possono ignorare i valori forniti.",
+    "fetchBody": "fetch non invia un corpo nelle richieste GET o HEAD.",
+    "fetchMethod": "I browser rifiutano questo metodo di richiesta in fetch.",
+    "javaHeaders": "Il client Java gestisce le intestazioni riservate come Host e Content-Length.",
+    "compression": "Il codice Java decodifica gzip. Le altre codifiche della risposta richiedono un decodificatore.",
+    "fetchOptions": "Le opzioni fetch specifiche del browser possono richiedere modifiche manuali in curl."
+  }
+}

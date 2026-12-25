@@ -12,7 +12,7 @@ Last updated: 2026-12-19 by Claude Code
 | P4 Build and configuration | IN_PROGRESS | 0/6 |
 | P5 JVM internals | IN_PROGRESS | 1/6 |
 | P6 Security and operations | IN_PROGRESS | 0/5 |
-| P7 Data and workflow | TODO | 0/5 |
+| P7 Data and workflow | IN_PROGRESS | 0/5 |
 | P8 Release | TODO | 0/3 |
 
 ## Subtasks
@@ -66,7 +66,7 @@ Last updated: 2026-12-19 by Claude Code
 | P6.S5 | HTTP header and CSP analyzer | BLOCKED | P2.S1 | 16/18 | | Implemented the analyzer, paste detection, six translations, raw HTTP fixture and all listed tests. Direct Vitest (16/16), lint, isolated Angular template compilation and the analyzer translation audit passed. Both browser cases were discovered. Angular unit tests, build and Playwright failed to start subprocesses with spawn EPERM. Host approval requests were rejected. Repository i18n and application type checks require the six missing JVM Flags dictionaries. Restore those dictionaries and rerun the full suite, build, i18n audit and both browser cases on the host. |
 | P7.S1 | SQL execution plan viewer | BLOCKED | P2.S1, P0.S4 | | | Read the requirements and checked both Docker contexts. Both daemon pipes denied access, and host execution approval failed. No implementation, fixtures or tests were started. Resume with access to the Docker daemon for the required postgres:17 fixtures. |
 | P7.S2 | Hibernate SQL log formatter | BLOCKED | P2.S1, P0.S4 | 10/12 | | Implemented the formatter, detector, six translations, re-runnable Maven generator and five complete captures. Direct Vitest passed 10/10 and all captures have zero unassociated parameters. Lint, isolated Angular compilation and dependency licence validation passed. Both browser cases were discovered. Angular unit tests and build hit spawn EPERM and host approval failed. The translation audit needs the six existing missing JVM Flags dictionaries, and Playwright reported port 4300 in use. Restore the dictionaries and rerun full checks and both browser cases on the host. |
-| P7.S3 | curl converter | TODO | P2.S1 | | | |
+| P7.S3 | curl converter | BLOCKED | P2.S1 | 11/13 | | Implemented the converter, Chrome captures, six dictionaries and all listed tests. Direct Vitest passed 10/10 and offline Maven with JDK 21 compiled all 84 snippets. Lint, isolated strict Angular compilation, curl translations and discovery of both browser cases passed. Focused and full Angular tests and the build hit spawn EPERM. The Vitest Maven subprocess also hit EPERM, and Playwright reported port 4300 in use. Automatic host execution requests failed. Repository checks also found missing JVM Flags dictionaries and invalid existing HTTP headers fixture metadata. Repair those prerequisites and rerun the full suite, build, translation audit and both browser cases on the host. |
 | P7.S4 | Tool chaining ("Send to…") | TODO | P2.S1, P2.S3, P2.S8 | | | |
 | P7.S5 | Local history (opt-in) | TODO | P7.S4 | | | |
 | P8.S1 | Accessibility and i18n audit | TODO | P7.S5, P7.S1, P7.S2, P7.S3, P6.S3, P6.S4, P6.S5, P5.S3, P5.S4, P5.S6, P4.S3, P4.S5, P4.S6, P3.S4, P3.S5, P2.S7 | | | |

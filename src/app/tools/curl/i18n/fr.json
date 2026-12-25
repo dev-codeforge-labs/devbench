@@ -1,0 +1,28 @@
+{
+  "title": "Convertisseur curl",
+  "match": "Correspond à une commande curl ou à un appel fetch",
+  "input": "Commande curl ou appel fetch",
+  "shell": "Interpréteur de commandes",
+  "auto": "Détection automatique",
+  "convert": "Convertir",
+  "cancel": "Annuler",
+  "invalid": "Saisissez une seule requête HTTP ou HTTPS avec des arguments littéraux. Vérifiez les guillemets et l’interpréteur sélectionné.",
+  "unsupported": "Options non prises en charge",
+  "target": "Format de sortie",
+  "reveal": "Afficher l’autorisation et les cookies",
+  "copy": "Copier le code",
+  "copied": "Code copié.",
+  "copyFailed": "Impossible de copier le code.",
+  "notice": {
+    "file": "Remplacez les valeurs de remplacement des fichiers par leur contenu d’origine. Les en-têtes et cookies lus depuis un fichier exigent une configuration manuelle.",
+    "password": "Renseignez le mot de passe avant d’exécuter le code.",
+    "multipart": "Fournissez le contenu de chaque fichier indiqué dans le formulaire multipart.",
+    "insecure": "La requête utilise -k. Le client généré vérifie les certificats TLS.",
+    "fetchHeaders": "Les navigateurs gèrent les en-têtes tels que Cookie et Origin et peuvent ignorer les valeurs fournies.",
+    "fetchBody": "fetch n’envoie pas de corps avec GET ou HEAD.",
+    "fetchMethod": "Les navigateurs refusent cette méthode de requête dans fetch.",
+    "javaHeaders": "Le client Java gère les en-têtes réservés tels que Host et Content-Length.",
+    "compression": "Le code Java décode gzip. Les autres encodages de réponse nécessitent un décodeur.",
+    "fetchOptions": "Les options fetch propres au navigateur peuvent nécessiter des réglages manuels dans curl."
+  }
+}

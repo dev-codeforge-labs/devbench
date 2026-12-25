@@ -16,3 +16,4 @@ export { jvmFlags } from '../../tools/jvm-flags/tool';
 export { cidr } from '../../tools/cidr/tool';
 export { headers } from '../../tools/headers/tool';
 export { hibernateLog } from '../../tools/hibernate-log/tool';
+export { curl } from '../../tools/curl/tool';

@@ -1,0 +1,28 @@
+{
+  "title": "curl-Konverter",
+  "match": "Erkennt einen curl-Befehl oder einen fetch-Aufruf",
+  "input": "curl-Befehl oder fetch-Aufruf",
+  "shell": "Shell",
+  "auto": "Automatisch erkennen",
+  "convert": "Konvertieren",
+  "cancel": "Abbrechen",
+  "invalid": "Gib eine einzelne HTTP- oder HTTPS-Anfrage mit literalen Argumenten ein. Prüfe Anführungszeichen und Shell-Auswahl.",
+  "unsupported": "Nicht unterstützte Optionen",
+  "target": "Ausgabeformat",
+  "reveal": "Autorisierung und Cookies anzeigen",
+  "copy": "Code kopieren",
+  "copied": "Code kopiert.",
+  "copyFailed": "Der Code konnte nicht kopiert werden.",
+  "notice": {
+    "file": "Ersetze Dateiplatzhalter durch den ursprünglichen Inhalt. Header und Cookies aus Dateien erfordern eine manuelle Einrichtung.",
+    "password": "Ersetze den Passwortplatzhalter vor dem Ausführen des Codes.",
+    "multipart": "Ergänze den Dateiinhalt für jeden Dateiplatzhalter im Multipart-Formular.",
+    "insecure": "Die Eingabe verwendet -k. Der generierte Client prüft TLS-Zertifikate.",
+    "fetchHeaders": "Browser verwalten Header wie Cookie und Origin und können die angegebenen Werte ignorieren.",
+    "fetchBody": "fetch sendet bei GET oder HEAD keinen Anfrageinhalt.",
+    "fetchMethod": "Browser lehnen diese Anfragemethode in fetch ab.",
+    "javaHeaders": "Der Java-Client verwaltet reservierte Header wie Host und Content-Length.",
+    "compression": "Der Java-Code dekodiert gzip. Andere Antwortkodierungen benötigen einen Decoder.",
+    "fetchOptions": "Browserspezifische fetch-Optionen müssen in curl gegebenenfalls manuell angepasst werden."
+  }
+}

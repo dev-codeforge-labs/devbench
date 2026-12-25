@@ -1,0 +1,62 @@
+<label for="curl-input">{{ 'curl.input' | transloco }}</label>
+<textarea id="curl-input" rows="8" [ngModel]="text()" (ngModelChange)="edit($event)"></textarea>
+<app-file-drop (fileSelected)="pick($event)" />
+@if (filename()) {
+  <p>{{ filename() }}</p>
+}
+<div class="controls">
+  <label>
+    {{ 'curl.shell' | transloco }}
+    <select [ngModel]="shell()" (ngModelChange)="shell.set($event); clear()">
+      <option value="auto">{{ 'curl.auto' | transloco }}</option>
+      <option value="posix">POSIX</option>
+      <option value="cmd">cmd</option>
+      <option value="powershell">PowerShell</option>
+    </select>
+  </label>
+  <button type="button" (click)="run()">{{ 'curl.convert' | transloco }}</button>
+</div>
+@if (busy()) {
+  <div class="controls">
+    <progress [value]="progress()" max="1" [attr.aria-label]="'curl.convert' | transloco"></progress>
+    <button type="button" (click)="cancel()">{{ 'curl.cancel' | transloco }}</button>
+  </div>
+}
+@if (invalid()) {
+  <p role="alert">{{ 'curl.invalid' | transloco }}</p>
+}
+@if (report(); as parsed) {
+  @if (parsed.unsupported.length) {
+    <p>{{ 'curl.unsupported' | transloco }} <code>{{ parsed.unsupported.join(', ') }}</code></p>
+  }
+  <div class="controls">
+    @if (!parsed.reverse) {
+      <label>
+        {{ 'curl.target' | transloco }}
+        <select [ngModel]="target()" (ngModelChange)="target.set($event); copied.set('')">
+          <option value="fetch">fetch</option>
+          <option value="httpClient">HttpClient (Java 11+)</option>
+          <option value="restTemplate">RestTemplate (Spring)</option>
+          <option value="webClient">WebClient (Spring)</option>
+          <option value="restClient">RestClient (Spring 6.1+)</option>
+        </select>
+      </label>
+    }
+    <label>
+      <input type="checkbox" [ngModel]="reveal()" (ngModelChange)="reveal.set($event); copied.set('')" />
+      {{ 'curl.reveal' | transloco }}
+    </label>
+  </div>
+  @if (output(); as preview) {
+    @if (preview.notices.length) {
+      <ul>
+        @for (notice of preview.notices; track notice) {
+          <li>{{ 'curl.notice.' + notice | transloco }}</li>
+        }
+      </ul>
+    }
+    <button type="button" (click)="copy(preview.code)">{{ 'curl.copy' | transloco }}</button>
+    <span role="status">{{ copied() ? ('curl.' + copied() | transloco) : '' }}</span>
+    <pre><code>{{ preview.code }}</code></pre>
+  }
+}

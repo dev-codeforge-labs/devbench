@@ -1,0 +1,5 @@
+curl --url ^"https://example.test/search?q=one^%^20two^&tag=red^" ^
+  -X ^"PATCH^" ^
+  -H ^"Content-Type: application/json^" ^
+  -H ^"X-Example: hello world^" ^
+  --data-raw ^"^{^"^"label^"^":^"^"one two^"^",^"^"path^"^":^"^"C:^\^\^\^\work^"^"^}^"

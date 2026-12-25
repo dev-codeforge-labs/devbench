@@ -1,0 +1,147 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`snapshot for the corpus 1`] = `
+{
+  "binary": "fetch("https://example.test/", {
+  method: "POST",
+  headers: [
+    ["Content-Type","application/x-www-form-urlencoded"]
+  ],
+  redirect: "manual",
+  body: "first\\nsecond",
+});",
+  "cmd": "fetch("https://example.test/", {
+  method: "GET",
+  headers: [
+    ["X-Tag","a&b"]
+  ],
+  redirect: "manual",
+});",
+  "compression": "fetch("https://example.test/", {
+  method: "GET",
+  redirect: "manual",
+});",
+  "custom": "fetch("https://example.test/", {
+  method: "PROPFIND",
+  headers: [
+    ["Content-Type","application/x-www-form-urlencoded"]
+  ],
+  redirect: "manual",
+  body: "<test/>",
+});",
+  "escaped": "fetch("https://example.test/", {
+  method: "POST",
+  headers: [
+    ["Content-Type","application/x-www-form-urlencoded"]
+  ],
+  redirect: "manual",
+  body: "quote: \\" \\\\u000a \\u0001 Café 😃",
+});",
+  "explicitHost": "fetch("https://example.test/", {
+  method: "GET",
+  headers: [
+    ["Host","example.test"]
+  ],
+  redirect: "manual",
+});",
+  "file": "fetch("https://example.test/", {
+  method: "POST",
+  headers: [
+    ["Content-Type","application/x-www-form-urlencoded"]
+  ],
+  redirect: "manual",
+  body: "REPLACE_WITH_FILE_CONTENTS",
+});",
+  "formData": "fetch("https://example.test/", {
+  method: "POST",
+  headers: [
+    ["Content-Type","application/x-www-form-urlencoded"]
+  ],
+  redirect: "manual",
+  body: "name=Peter&city=Paris",
+});",
+  "get": "fetch("https://example.test/", {
+  method: "GET",
+  redirect: "manual",
+});",
+  "head": "fetch("https://example.test/health", {
+  method: "HEAD",
+  redirect: "manual",
+});",
+  "headers": "fetch("https://example.test/", {
+  method: "GET",
+  headers: [
+    ["X-Tag","red"],
+    ["X-Tag","blue"],
+    ["X-Empty",""]
+  ],
+  redirect: "manual",
+});",
+  "json": "fetch("https://example.test/", {
+  method: "POST",
+  headers: [
+    ["Content-Type","application/json"],
+    ["Accept","application/json"]
+  ],
+  redirect: "manual",
+  body: "{\\"hello\\":\\"world\\"}",
+});",
+  "method": "fetch("https://example.test/items/9", {
+  method: "DELETE",
+  redirect: "manual",
+});",
+  "multipart": "const body = new FormData();
+body.append("name", "Peter");
+body.append("name", "Jo");
+body.append("avatar", new Blob([/* Add file bytes here */], { type: "image/jpeg" }), "portrait.jpg");
+fetch("https://example.test/", {
+  method: "POST",
+  redirect: "manual",
+  body,
+});",
+  "powershell": "fetch("https://example.test/", {
+  method: "POST",
+  headers: [
+    ["Content-Type","application/x-www-form-urlencoded"]
+  ],
+  redirect: "manual",
+  body: "{\\"message\\":\\"Hello\\"}",
+});",
+  "query": "fetch("https://example.test/?a=b&name=a%20%26%20b#anchor", {
+  method: "GET",
+  redirect: "manual",
+});",
+  "raw": "fetch("https://example.test/", {
+  method: "POST",
+  headers: [
+    ["Content-Type","application/x-www-form-urlencoded"]
+  ],
+  redirect: "manual",
+  body: "@text",
+});",
+  "redirect": "fetch("https://example.test/", {
+  method: "GET",
+  signal: AbortSignal.timeout(1250),
+});",
+  "tlsFlag": "fetch("https://example.test/", {
+  method: "GET",
+  redirect: "manual",
+});",
+  "urlencode": "fetch("https://example.test/", {
+  method: "POST",
+  headers: [
+    ["Content-Type","application/x-www-form-urlencoded"]
+  ],
+  redirect: "manual",
+  body: "name=one%20two%20%2B%20three",
+});",
+  "userAgent": "fetch("https://example.test/", {
+  method: "GET",
+  headers: [
+    ["User-Agent","Test client"]
+  ],
+  referrer: "https://example.test/start",
+  redirect: "manual",
+});",
+}
+`;

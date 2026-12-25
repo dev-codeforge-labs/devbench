@@ -1,0 +1,9 @@
+{
+  "command": "node fixtures/generators/curl-compile/chrome.mjs",
+  "tool": "Chrome DevTools frontend generateCurlCommand",
+  "toolVersion": "15245625a55babb955e4af601a71e96592d9792b",
+  "producedAt": "2026-12-25T19:05:40.823Z",
+  "synthetic": false,
+  "platform": "unix",
+  "source": "https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/15245625a55babb955e4af601a71e96592d9792b/front_end/panels/network/NetworkLogView.ts"
+}
