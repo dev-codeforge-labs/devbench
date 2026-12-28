@@ -445,3 +445,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Verification:** All 38 CIDR unit tests passed with Vitest's thread pool. Angular template compilation, spec TypeScript compilation, lint and the six-language translation audit passed. Playwright discovered both CIDR scenarios in Chromium and Firefox.
 - **Blocker:** The focused and full Angular unit commands and production build failed to launch esbuild with `spawn EPERM`. Automatic approval review rejected host execution with “approval request failed.” Playwright reported port 4300 in use and failed to spawn the server on an alternate port. The full unit suite, production build and four browser cases require host verification.
 - **Affects:** P6.S4.
+
+### #68 - P6.S5 verification on resume
+- **Date:** 2026-12-28. **Who:** agent (OpenAI/GPT-6)
+- **Verification:** All 16 analyzer unit tests passed using the Vitest thread pool. Angular template and spec TypeScript checks, lint and the repository i18n audit passed. All 49 finding explanations and fixes are present in each language. Playwright discovered the analyzer scenario in Chromium and Firefox.
+- **Verification blocker:** The focused and full Angular unit commands and the production build failed to launch esbuild with `spawn EPERM`. Port 4300 was occupied. Playwright failed to start its test server with `spawn EPERM` on an alternate port. Automatic approval review rejected host execution with "approval request failed". The full unit suite, production build and both browser runs still require host verification.
+- **Affects:** P6.S5.
