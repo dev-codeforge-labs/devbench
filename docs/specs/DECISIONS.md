@@ -412,3 +412,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Verification:** Offline regeneration succeeded for all nine reports after downloading the dependencies. All three dependency fixture tests passed in direct Vitest, and lint and the i18n audit passed.
 - **Verification blocker:** The Angular focused and full unit runs and the production build failed to start esbuild with `spawn EPERM`. Automatic approval review rejected host execution with "approval request failed." The separate repository-wide fixture metadata test failed on the existing Hibernate `datasource-proxy.log` metadata, which lacks `tool`.
 - **Affects:** P4.S1.
+
+### #63 ? P4.S4 verification on resume
+- **Date:** 2026-12-28 ? **Who:** agent (OpenAI/GPT-6)
+- **Verification:** Direct Vitest passed all ten Spring engine tests, including the complete JDK properties reference. The application Angular compiler, lint and the six-language translation audit passed. Playwright discovered both Spring browser cases.
+- **Blocker:** The focused and full Angular test commands and production build failed to launch esbuild with `spawn EPERM`. Playwright reported port 4300 in use and failed to spawn its server on an alternate port. Automatic approval review rejected host execution with "approval request failed." P4.S4 remains blocked pending the full unit suite, build and Spring browser checks.
+- **Affects:** P4.S4.
