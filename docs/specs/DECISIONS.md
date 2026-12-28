@@ -431,3 +431,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Verification:** Direct Vitest passed all 54 parser tests, including the 45 real fixtures and the 200 MiB worker progress test with its 15-second limit. Repository lint and the six-language translation audit passed.
 - **Blocker:** The focused Angular test command, full unit command and production build all failed to launch esbuild with `spawn EPERM`. Automatic approval review rejected host execution with “approval request failed.” The full unit suite and build still require verification.
 - **Affects:** P5.S2.
+
+### #66 - P5.S5 class file parser verification
+
+- **Date:** 2026-12-28. **Who:** agent (OpenAI/GPT-6)
+- **Verification:** Direct Vitest passed 13/13 focused tests, including comparisons with all 45 saved javap class headers and 1,000 deterministic fixture mutations. Spec TypeScript compilation, repository lint and the six-language translation audit passed.
+- **Blocker:** The focused Angular test command, full unit suite and production build could not start esbuild (spawn EPERM). Automatic approval review rejected the host run with the reason: approval request failed. The full unit suite and production build require host verification.
+- **Affects:** P5.S5.

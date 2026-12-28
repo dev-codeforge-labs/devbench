@@ -57,7 +57,7 @@ Last updated: 2026-12-28 by Claude Code
 | P5.S2 | GC log parser | BLOCKED | P5.S1, P2.S1 | 54/54 focused (direct Vitest) | | Verified the existing parser on all 45 real logs with zero unparsed GC lines. The 200 MiB worker progress and timing test, lint and i18n passed. Run the full Angular unit suite and production build on the host. Both stopped before verification because esbuild could not start. See decision #65. |
 | P5.S3 | GC analysis and UI | TODO | P5.S2 | | | |
 | P5.S4 | JVM flags calculator and linter | DONE | P2.S1 | 621/621 unit, 115/115 E2E | | Data checked against PrintFlagsFinal captures and local JDK 8, 11, 17 and 21. Full unit suite, lint, i18n and build pass on the host. Full Chromium and Firefox E2E passed on alternative ports because port 4300 was in use. See decisions #60 and #61. |
-| P5.S5 | Class file parser | TODO | P5.S1, P2.S1 |  |  | orchestrator: failed verification after 3 attempts, see .orchestrator/logs |
+| P5.S5 | Class file parser | BLOCKED | P5.S1, P2.S1 | 13/13 focused |  | Parser and required tests implemented. Direct Vitest passed all javap comparisons across 45 fixtures and the 1,000-case fuzz test. TypeScript, lint and i18n passed. Run the full Angular unit suite and build on the host. Sandbox esbuild spawn EPERM and failed host approval recorded in decision #66. |
 | P5.S6 | JAR inspector and class UI | TODO | P5.S5 | | | |
 | P6.S1 | Certificate fixtures | TODO | P0.S4 | | | OpenSSL is required by P6.S1 but is missing from PATH; Docker is installed but its daemon is unavailable. No fixtures or tests were generated. Install/enable OpenSSL, then resume this subtask. |
 | P6.S2 | Certificate inspector | TODO | P6.S1, P2.S1 | | | |
