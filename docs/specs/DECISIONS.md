@@ -438,3 +438,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Verification:** Direct Vitest passed 13/13 focused tests, including comparisons with all 45 saved javap class headers and 1,000 deterministic fixture mutations. Spec TypeScript compilation, repository lint and the six-language translation audit passed.
 - **Blocker:** The focused Angular test command, full unit suite and production build could not start esbuild (spawn EPERM). Automatic approval review rejected the host run with the reason: approval request failed. The full unit suite and production build require host verification.
 - **Affects:** P5.S5.
+
+### #67 — P6.S4 verification on resume
+
+- **Date:** 2026-12-28 · **Who:** agent (OpenAI/GPT-6)
+- **Verification:** All 38 CIDR unit tests passed with Vitest's thread pool. Angular template compilation, spec TypeScript compilation, lint and the six-language translation audit passed. Playwright discovered both CIDR scenarios in Chromium and Firefox.
+- **Blocker:** The focused and full Angular unit commands and production build failed to launch esbuild with `spawn EPERM`. Automatic approval review rejected host execution with “approval request failed.” Playwright reported port 4300 in use and failed to spawn the server on an alternate port. The full unit suite, production build and four browser cases require host verification.
+- **Affects:** P6.S4.
