@@ -451,3 +451,25 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Verification:** All 16 analyzer unit tests passed using the Vitest thread pool. Angular template and spec TypeScript checks, lint and the repository i18n audit passed. All 49 finding explanations and fixes are present in each language. Playwright discovered the analyzer scenario in Chromium and Firefox.
 - **Verification blocker:** The focused and full Angular unit commands and the production build failed to launch esbuild with `spawn EPERM`. Port 4300 was occupied. Playwright failed to start its test server with `spawn EPERM` on an alternate port. Automatic approval review rejected host execution with "approval request failed". The full unit suite, production build and both browser runs still require host verification.
 - **Affects:** P6.S5.
+
+### #69 — P7.S1 Docker access recheck
+
+- **Date:** 2026-12-28 · **Who:** agent (OpenAI/GPT-6)
+- **Verification blocker:** `docker version` and `docker --context desktop-linux version` both returned `Access is denied` on their daemon pipes. Automatic approval review rejected the host check with `approval request failed`. The required `postgres:17` fixture generation could not start, so the subtask stopped before implementation and tests.
+- **Affects:** P7.S1.
+
+### #70 — Host verification of the blocked subtasks
+
+- **Date:** 2026-12-28 · **Who:** agent (Claude Code), at the user's request
+- **Verification:** The checks that hit `spawn EPERM` in the Codex sandbox pass on the host: 641/641 unit tests, 117/117 E2E tests, build, lint, i18n and licences. E2E ran on alternative ports because another container holds port 4300. P4.S1, P4.S4, P4.S6, P5.S2, P5.S5, P6.S4, P6.S5, P7.S2, P7.S3 and P7.S4 are therefore `DONE`.
+- **Decision:** The repository secret scan reads the tracked and new files that git does not ignore. It had been scanning the ignored Gradle cache of the P4.S1 generator and reporting false positives. The Hibernate captures and their generator now use the standard fixture metadata fields.
+- **Unblocked:** P6.S1 can use the OpenSSL 3.1.2 bundled with Git for Windows. P7.S1 needs an agent that can reach Docker, which the Codex sandbox cannot.
+- **Known gap:** `npm run test:ci` does not run `test-support/`. Run directly, 3 of its 45 tests fail: the java-escape fixtures lack standard metadata, and two stack trace tests expect LF but the Windows checkout has CRLF.
+- **Affects:** P4.S1, P4.S4, P4.S6, P5.S2, P5.S5, P6.S1, P6.S4, P6.S5, P7.S1, P7.S2, P7.S3, P7.S4.
+
+### #71 — `test-support/` specs run in the unit suite
+
+- **Date:** 2026-12-28 · **Who:** agent (Claude Code), at the user's request
+- **Decision:** `ng test` includes `test-support/**/*.spec.ts`, so `npm run test:ci` and CI run the fixture checks. This closes the gap noted in #70.
+- **Fixtures:** The java-escape reference was recompiled with JDK 21.0.11 and is identical to the previous 21.0.10 capture. Its sidecars use the standard fields and its source moved to `fixtures/generators/java-escape/`. The stack trace check accepts the CRLF line endings of a Windows checkout.
+- **Affects:** P0.S4 and all fixture subtasks.

@@ -36,8 +36,10 @@ def main():
         (OUTPUT / f"{name}.log").write_bytes(run.stdout)
         metadata = {
             "command": f"cd fixtures/generators/hibernate && mvn {' '.join(command)}",
+            "tool": "Hibernate ORM" if mode == "hibernate" else mode,
             "toolVersion": version,
-            "date": datetime.date.today().isoformat(),
+            "producedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "synthetic": False,
         }
         (OUTPUT / f"{name}.log.meta.json").write_text(json.dumps(metadata, indent=2) + "\n",
                                                       encoding="utf-8")

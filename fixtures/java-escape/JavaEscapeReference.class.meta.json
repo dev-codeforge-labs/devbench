@@ -1,0 +1,7 @@
+{
+  "command": "javac -encoding UTF-8 -d fixtures/java-escape fixtures/generators/java-escape/JavaEscapeReference.java",
+  "tool": "javac",
+  "toolVersion": "21.0.11",
+  "producedAt": "2026-12-28T13:15:44.141Z",
+  "synthetic": false
+}

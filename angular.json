@@ -114,6 +114,7 @@
             "runner": "vitest",
             "runnerConfig": "vitest-base.config.mts",
             "tsConfig": "tsconfig.spec.json",
+            "include": ["**/*.spec.ts", "**/*.test.ts", "../test-support/**/*.spec.ts"],
             "coverageInclude": ["src/app/**/*.ts"]
           }
         },

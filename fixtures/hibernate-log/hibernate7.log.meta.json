@@ -1,5 +1,7 @@
 {
   "command": "cd fixtures/generators/hibernate && mvn -B -q -Dstyle.color=never compile exec:java -Dexec.args=hibernate",
+  "tool": "Hibernate ORM",
   "toolVersion": "7.4.18.Final",
-  "date": "2026-12-25"
+  "producedAt": "2026-12-25T18:33:59.767Z",
+  "synthetic": false
 }

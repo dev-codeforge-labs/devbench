@@ -47,7 +47,8 @@ describe('thread dump fixtures', () => {
 describe('stack trace fixtures', () => {
   for (const jdk of ['8', '21']) {
     it(`jdk${jdk} nested traces include Caused by, Suppressed, ... n more and multi-line messages`, () => {
-      const text = loadFixture(`fixtures/stacktraces/jdk${jdk}/nested.txt`);
+      // Git can check the capture out with CRLF on Windows.
+      const text = loadFixture(`fixtures/stacktraces/jdk${jdk}/nested.txt`).replace(/\r\n/g, '\n');
       expect(text.match(/^Caused by: /gm)).toHaveLength(3);
       expect(text).toContain('\tSuppressed: ');
       expect(text).toMatch(/\.\.\. \d+ more/);
