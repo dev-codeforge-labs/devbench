@@ -424,3 +424,10 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Verification:** All 27 Jakarta unit tests passed in direct Vitest, including coverage of the 17 protected packages. Angular template compilation, spec TypeScript checks, lint and the six-language translation audit passed. Playwright discovered the Jakarta scenario in Chromium and Firefox.
 - **Blocker:** The full Angular unit suite and production build failed to launch esbuild with `spawn EPERM`. Automatic approval review rejected host execution with "approval request failed." Playwright found port 4300 occupied and could not spawn the server on an alternate port. P4.S6 is blocked pending host verification of the full unit suite, build and Jakarta browser tests.
 - **Affects:** P4.S6.
+
+### #65 — P5.S2 verification on resume
+
+- **Date:** 2026-12-28 · **Who:** agent (OpenAI/GPT-6)
+- **Verification:** Direct Vitest passed all 54 parser tests, including the 45 real fixtures and the 200 MiB worker progress test with its 15-second limit. Repository lint and the six-language translation audit passed.
+- **Blocker:** The focused Angular test command, full unit command and production build all failed to launch esbuild with `spawn EPERM`. Automatic approval review rejected host execution with “approval request failed.” The full unit suite and build still require verification.
+- **Affects:** P5.S2.
