@@ -1,0 +1,55 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] api                                                                [jar]
+[INFO] service                                                            [jar]
+[INFO] app                                                                [jar]
+[INFO] 
+[INFO] ---------------------< dev.devbench.fixtures:api >----------------------
+[INFO] Building api 1.0.0                                                 [1/3]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.6.1:tree (default-cli) @ api ---
+[INFO] dev.devbench.fixtures:api:jar:1.0.0
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.15.4:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.15.4:compile
+[INFO] |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.15.4:compile - omitted for conflict with 2.13.5)
+[INFO] \- com.fasterxml.jackson.core:jackson-core:jar:2.13.5:compile
+[INFO] 
+[INFO] -------------------< dev.devbench.fixtures:service >--------------------
+[INFO] Building service 1.0.0                                             [2/3]
+[INFO]   from C:\work\ws\wsClaude\devbench\fixtures\generators\deps\reactor\service\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.6.1:tree (default-cli) @ service ---
+[INFO] dev.devbench.fixtures:service:jar:1.0.0
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.15.4:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.15.4:compile
+[INFO] |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.15.4:compile - omitted for conflict with 2.13.5)
+[INFO] \- com.fasterxml.jackson.core:jackson-core:jar:2.13.5:compile
+[INFO] 
+[INFO] ---------------------< dev.devbench.fixtures:app >----------------------
+[INFO] Building app 1.0.0                                                 [3/3]
+[INFO]   from C:\work\ws\wsClaude\devbench\fixtures\generators\deps\reactor\app\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.6.1:tree (default-cli) @ app ---
+[INFO] dev.devbench.fixtures:app:jar:1.0.0
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.15.4:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.15.4:compile
+[INFO] |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.15.4:compile - omitted for conflict with 2.13.5)
+[INFO] \- com.fasterxml.jackson.core:jackson-core:jar:2.13.5:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for api 1.0.0:
+[INFO] 
+[INFO] api ................................................ SUCCESS [  2.096 s]
+[INFO] service ............................................ SUCCESS [  0.005 s]
+[INFO] app ................................................ SUCCESS [  0.005 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.382 s
+[INFO] Finished at: 2026-12-28T13:23:51+01:00
+[INFO] ------------------------------------------------------------------------

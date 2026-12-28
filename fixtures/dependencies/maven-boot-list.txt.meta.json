@@ -1,0 +1,8 @@
+{
+    "command":  "mvn.cmd -B -Dstyle.color=never -Dmaven.repo.local=../.maven-repository org.apache.maven.plugins:maven-dependency-plugin:3.6.1:list",
+    "project":  "boot",
+    "tool":  "Maven",
+    "toolVersion":  "3.9.4",
+    "producedAt":  "2026-12-28T12:23:42.6355482Z",
+    "synthetic":  false
+}

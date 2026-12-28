@@ -1,0 +1,4 @@
+/.maven-repository/
+/.gradle-home/
+/gradle/.gradle/
+/gradle/build/

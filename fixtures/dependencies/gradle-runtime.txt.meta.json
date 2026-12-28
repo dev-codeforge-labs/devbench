@@ -1,0 +1,8 @@
+{
+    "command":  ".\\gradlew.bat --no-daemon --console=plain dependencies --configuration runtimeClasspath",
+    "project":  "gradle",
+    "tool":  "Gradle",
+    "toolVersion":  "8.4",
+    "producedAt":  "2026-12-28T12:24:20.1028859Z",
+    "synthetic":  false
+}

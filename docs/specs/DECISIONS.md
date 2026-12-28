@@ -404,3 +404,11 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Decision:** The palette test now expects `curl` when moving up, as it already did when moving down. The Hibernate browser test matches `join` as a whole word, because it also matched the `joined` column. No assertion was removed.
 - **Verification:** This resolves the blocker in #60. On the host, 621/621 unit tests, lint, i18n and the production build pass, and 115/115 Chromium and Firefox E2E tests pass on that build.
 - **Affects:** P1.S1, P2.S5, P5.S4, P7.S2, P7.S3, P7.S4.
+
+### #62 — Maven quiet capture and P4.S1 verification
+
+- **Date:** 2026-12-28 · **Who:** agent (OpenAI/GPT-6)
+- **Decision:** Preserve the first Maven tree invocation as raw console output with download messages. Maven quiet mode suppresses the console tree, so capture the complete verbose tree through the plugin's output file. Use the Gradle 8.4 wrapper and record both tool versions per capture.
+- **Verification:** Offline regeneration succeeded for all nine reports after downloading the dependencies. All three dependency fixture tests passed in direct Vitest, and lint and the i18n audit passed.
+- **Verification blocker:** The Angular focused and full unit runs and the production build failed to start esbuild with `spawn EPERM`. Automatic approval review rejected host execution with "approval request failed." The separate repository-wide fixture metadata test failed on the existing Hibernate `datasource-proxy.log` metadata, which lacks `tool`.
+- **Affects:** P4.S1.
