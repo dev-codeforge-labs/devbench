@@ -7,7 +7,7 @@ export const jvmFlags: ToolDefinition = {
   keywords: ['hotspot', 'heap', 'jvm', 'flags', 'gc'],
   sensitive: true,
   accepts: ['text'],
-  produces: [],
+  produces: ['text'],
   loadComponent: () => import('./jvm-flags.component').then((module) => module.JvmFlags),
   loadTranslations: (lang) => {
     const translations = {

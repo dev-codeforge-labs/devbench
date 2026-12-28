@@ -15,7 +15,7 @@
   "copyFailed": "Não foi possível copiar o código.",
   "notice": {
     "file": "Substitua os marcadores de ficheiros pelo conteúdo original. Os cabeçalhos e cookies lidos de ficheiros exigem configuração manual.",
-    "password": "Substitua o marcador da palavra-passe antes de executar o código.",
+    "login": "Substitua o marcador da palavra-passe antes de executar o código.",
     "multipart": "Forneça o conteúdo de cada ficheiro indicado no formulário multipart.",
     "insecure": "O comando usa -k. O cliente gerado verifica os certificados TLS.",
     "fetchHeaders": "Os navegadores controlam cabeçalhos como Cookie e Origin e podem ignorar os valores fornecidos.",

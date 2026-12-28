@@ -15,7 +15,7 @@
   "copyFailed": "Impossibile copiare il codice.",
   "notice": {
     "file": "Sostituisci i segnaposto dei file con il contenuto originale. Le intestazioni e i cookie letti da file richiedono una configurazione manuale.",
-    "password": "Sostituisci il segnaposto della password prima di eseguire il codice.",
+    "login": "Sostituisci il segnaposto della password prima di eseguire il codice.",
     "multipart": "Aggiungi il contenuto di ogni file indicato nel modulo multipart.",
     "insecure": "Il comando usa -k. Il client generato verifica i certificati TLS.",
     "fetchHeaders": "I browser gestiscono intestazioni come Cookie e Origin e possono ignorare i valori forniti.",

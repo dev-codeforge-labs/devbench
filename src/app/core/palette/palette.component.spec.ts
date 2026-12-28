@@ -110,6 +110,9 @@ describe('Palette', () => {
     expect(selected()).toBe('palette-tool-decoder');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();
+    expect(selected()).toBe('palette-tool-curl');
+    key('ArrowUp');
+    await TestBed.inject(ApplicationRef).whenStable();
     expect(selected()).toBe('palette-tool-cron');
     key('ArrowUp');
     await TestBed.inject(ApplicationRef).whenStable();

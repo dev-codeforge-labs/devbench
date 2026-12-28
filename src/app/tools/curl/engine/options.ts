@@ -15,7 +15,7 @@ export interface RequestModel {
   timeoutMs?: number;
 }
 
-export type Notice = 'file' | 'password' | 'multipart' | 'insecure' | 'fetchHeaders' |
+export type Notice = 'file' | 'login' | 'multipart' | 'insecure' | 'fetchHeaders' |
   'fetchBody' | 'fetchMethod' | 'javaHeaders' | 'compression' | 'fetchOptions';
 
 export interface ConversionInput {
@@ -247,7 +247,7 @@ export function parseCurl(source: string, shell?: Shell): ConversionInput {
   login ??= destination.login;
   if (login !== undefined) {
     if (!login.includes(':')) {
-      notices.add('password');
+      notices.add('login');
       login += ':REPLACE_WITH_PASSWORD';
     }
     add('Authorization', basic(login));

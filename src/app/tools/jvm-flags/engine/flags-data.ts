@@ -21,7 +21,7 @@ export interface FlagDefinition extends Lifecycle {
 
 const container = { since8Update: 191 };
 const containerLinux = { ...container, linuxOnly: true };
-const perm = { obsolete: 8, expired: 9 };
+const perm = { obsolete: 8, expired: 17 };
 const parallelOld = { deprecated: 14, obsolete: 15, expired: 16 };
 const cmsMain = { deprecated: 9, obsolete: 14, expired: 15 };
 const cms = { obsolete: 14, expired: 15 };
@@ -29,6 +29,8 @@ const zgen = { deprecated: 23, obsolete: 24 };
 const scavenge = { obsolete: 23, expired: 24 };
 const cgroup = { since8Update: 131, deprecated: 10, expired: 11 };
 const biased = { deprecated: 15, obsolete: 18, expired: 19 };
+const jfr = { since8Update: 262 };
+const compressedClasses = { deprecated: 25 };
 const oom = { since8Update: 92 };
 const legacyGc = { deprecated: 9 };
 const oldGcLogging = { expired: 9 };
@@ -40,7 +42,7 @@ function flag(
   introduced = 8,
   lifecycle: Lifecycle = {},
 ): FlagDefinition {
-  return { name, descriptionKey: `jvmFlags.flag.${name}`, category, type, introduced, ...lifecycle };
+  return { name, descriptionKey: `jvm-flags.flag.${name}`, category, type, introduced, ...lifecycle };
 }
 
 // Java 8 is the catalogue baseline. Entries already present then use 8 as their lower bound.
@@ -65,7 +67,8 @@ export const flagsData: readonly FlagDefinition[] = [
   flag('MaxTenuringThreshold', 'memory', 'number'),
   flag('AlwaysPreTouch', 'memory', 'bool'),
   flag('UseCompressedOops', 'memory', 'bool'),
-  flag('UseCompressedClassPointers', 'memory', 'bool'),
+  // JDK-8350753: deprecated in 25.
+  flag('UseCompressedClassPointers', 'memory', 'bool', 8, compressedClasses),
   flag('ObjectAlignmentInBytes', 'memory', 'number'),
   flag('MetaspaceSize', 'memory', 'size'),
   flag('MaxMetaspaceSize', 'memory', 'size'),
@@ -75,9 +78,9 @@ export const flagsData: readonly FlagDefinition[] = [
   flag('MinHeapFreeRatio', 'memory', 'number'),
   flag('MaxHeapFreeRatio', 'memory', 'number'),
   flag('UseLargePages', 'memory', 'bool'),
-  // JEP 122 removed the permanent generation in 8. JDK-8179018 expired the ignored options in 9.
+  // JEP 122 removed the permanent generation in 8. JDK-8236225 expired the ignored options in 17.
   flag('PermSize', 'memory', 'size', 1, perm),
-  // JEP 122 removed the permanent generation in 8. JDK-8179018 expired the ignored options in 9.
+  // JEP 122 removed the permanent generation in 8. JDK-8236225 expired the ignored options in 17.
   flag('MaxPermSize', 'memory', 'size', 1, perm),
   // Gc
   flag('UseSerialGC', 'gc', 'bool'),
@@ -175,7 +178,8 @@ export const flagsData: readonly FlagDefinition[] = [
   flag('PrintFlagsFinal', 'diagnostics', 'bool'),
   flag('UnlockDiagnosticVMOptions', 'diagnostics', 'bool'),
   flag('UnlockExperimentalVMOptions', 'diagnostics', 'bool'),
-  flag('StartFlightRecording', 'diagnostics', 'string', 11),
+  // JEP 328; JDK-8223147 backported Flight Recorder to 8u262.
+  flag('StartFlightRecording', 'diagnostics', 'string', 11, jfr),
   flag('FlightRecorderOptions', 'diagnostics', 'string'),
   // Compiler
   flag('TieredCompilation', 'compiler', 'bool'),

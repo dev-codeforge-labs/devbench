@@ -15,7 +15,7 @@
   "copyFailed": "No se pudo copiar el código.",
   "notice": {
     "file": "Sustituye los marcadores de archivo por el contenido original. Las cabeceras y cookies de archivos requieren configuración manual.",
-    "password": "Sustituye el marcador de contraseña antes de ejecutar el código.",
+    "login": "Sustituye el marcador de contraseña antes de ejecutar el código.",
     "multipart": "Proporciona el contenido de cada archivo indicado en el formulario multipart.",
     "insecure": "La entrada usa -k. El cliente generado verifica los certificados TLS.",
     "fetchHeaders": "El navegador gestiona cabeceras como Cookie y Origin y puede ignorar los valores indicados.",

@@ -1,3 +1,6 @@
+import { ULID_RE, UUID_RE } from './patterns';
+
+export { detectUuidOrUlid } from './patterns';
 export type UuidFormat = 'canonical' | 'upper' | 'compact' | 'braces' | 'urn';
 export type DecodedId =
   | {
@@ -11,8 +14,6 @@ export type DecodedId =
     }
   | { kind: 'ulid'; timestamp: number; randomness: string; canonical: string };
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const ULID_RE = /^[0-9A-HJKMNP-TV-Z]{26}$/i;
 let last7 = -1,
   lastU = -1,
   r7 = 0n,
@@ -152,8 +153,4 @@ export function decodeId(input: string): DecodedId {
     randomness: enc(n & ((1n << 80n) - 1n), 16),
     canonical: x,
   };
-}
-export function detectUuidOrUlid(s: string) {
-  s = s.trim();
-  return UUID_RE.test(s) || ULID_RE.test(s);
 }

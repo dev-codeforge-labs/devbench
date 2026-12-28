@@ -15,7 +15,7 @@
   "copyFailed": "Impossible de copier le code.",
   "notice": {
     "file": "Remplacez les valeurs de remplacement des fichiers par leur contenu d’origine. Les en-têtes et cookies lus depuis un fichier exigent une configuration manuelle.",
-    "password": "Renseignez le mot de passe avant d’exécuter le code.",
+    "login": "Renseignez le mot de passe avant d’exécuter le code.",
     "multipart": "Fournissez le contenu de chaque fichier indiqué dans le formulaire multipart.",
     "insecure": "La requête utilise -k. Le client généré vérifie les certificats TLS.",
     "fetchHeaders": "Les navigateurs gèrent les en-têtes tels que Cookie et Origin et peuvent ignorer les valeurs fournies.",

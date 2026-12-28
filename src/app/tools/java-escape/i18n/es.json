@@ -5,14 +5,14 @@
   "textBlock": "Bloque de texto",
   "unicode": "Escapes Unicode",
   "properties": "Valor de properties",
-  "direction": "Direcci?n",
+  "direction": "Dirección",
   "encode": "Codificar",
   "decode": "Decodificar",
-  "joinLines": "Unir l?neas con continuaci?n",
+  "joinLines": "Unir líneas con continuación",
   "escapeNonAscii": "Escapar caracteres no ASCII",
   "input": "Entrada",
   "output": "Salida",
-  "swap": "Cambiar direcci?n",
-  "invalid": "Entrada de escape Java no v?lida",
+  "swap": "Cambiar dirección",
+  "invalid": "Entrada de escape Java no válida",
   "match": "Parece que hay escapes Unicode Java"
 }

@@ -1,5 +1,7 @@
 {
   "command": "node fixtures/generators/http-headers.mjs",
-  "toolVersion": "Node.js v26.15.1",
-  "date": "2026-12-24"
+  "tool": "node",
+  "toolVersion": "v26.15.1",
+  "producedAt": "2026-12-28T10:15:36.224Z",
+  "synthetic": false
 }

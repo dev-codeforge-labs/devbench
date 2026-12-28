@@ -38,8 +38,10 @@ try {
     JSON.stringify(
       {
         command: 'node fixtures/generators/http-headers.mjs',
-        toolVersion: `Node.js ${process.version}`,
-        date: new Date().toISOString().slice(0, 10),
+        tool: 'node',
+        toolVersion: process.version,
+        producedAt: new Date().toISOString(),
+        synthetic: false,
       },
       null,
       2,

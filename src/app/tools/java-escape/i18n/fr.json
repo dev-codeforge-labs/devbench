@@ -1,18 +1,18 @@
 {
-  "title": "?chappement des cha?nes Java",
+  "title": "Échappement des chaînes Java",
   "mode": "Mode",
-  "literal": "Litt?ral Java",
+  "literal": "Littéral Java",
   "textBlock": "Bloc de texte",
-  "unicode": "?chappements Unicode",
+  "unicode": "Échappements Unicode",
   "properties": "Valeur properties",
   "direction": "Direction",
   "encode": "Encoder",
-  "decode": "D?coder",
+  "decode": "Décoder",
   "joinLines": "Joindre les lignes avec continuation",
-  "escapeNonAscii": "?chapper les caract?res non ASCII",
-  "input": "Entr?e",
+  "escapeNonAscii": "Échapper les caractères non ASCII",
+  "input": "Entrée",
   "output": "Sortie",
   "swap": "Inverser le sens",
-  "invalid": "Entr?e Java invalide",
-  "match": "Ressemble ? des ?chappements Unicode Java"
+  "invalid": "Entrée Java invalide",
+  "match": "Ressemble à des échappements Unicode Java"
 }

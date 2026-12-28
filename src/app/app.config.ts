@@ -1,6 +1,7 @@
 import {
   ApplicationConfig,
   inject,
+  Injector,
   isDevMode,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
@@ -12,7 +13,7 @@ import { routes } from './app.routes';
 import { BundledTranslationLoader } from './core/i18n/bundled-translation-loader';
 import { languageNames } from './core/i18n/detect-language';
 import { LocaleService } from './core/i18n/locale.service';
-import { ToolRegistry } from './core/registry/tool-registry.service';
+import { loadToolRegistry } from './core/registry/load-tool-registry';
 import { trustedWorkerURL } from './core/worker/trusted-worker-url';
 
 // Angular passes the script URL to register() unchanged. Keep the trusted object at runtime.
@@ -23,9 +24,11 @@ const serviceWorkerScript = isDevMode()
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideAppInitializer(() => {
-      inject(ToolRegistry);
-      return inject(LocaleService).initialize();
+    provideAppInitializer(async () => {
+      const injector = inject(Injector);
+      await inject(LocaleService).initialize();
+      // The registry validates the tool definitions in development.
+      if (isDevMode()) await loadToolRegistry(injector);
     }),
     provideTransloco({
       config: {

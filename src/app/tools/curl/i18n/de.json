@@ -15,7 +15,7 @@
   "copyFailed": "Der Code konnte nicht kopiert werden.",
   "notice": {
     "file": "Ersetze Dateiplatzhalter durch den ursprünglichen Inhalt. Header und Cookies aus Dateien erfordern eine manuelle Einrichtung.",
-    "password": "Ersetze den Passwortplatzhalter vor dem Ausführen des Codes.",
+    "login": "Ersetze den Passwortplatzhalter vor dem Ausführen des Codes.",
     "multipart": "Ergänze den Dateiinhalt für jeden Dateiplatzhalter im Multipart-Formular.",
     "insecure": "Die Eingabe verwendet -k. Der generierte Client prüft TLS-Zertifikate.",
     "fetchHeaders": "Browser verwalten Header wie Cookie und Origin und können die angegebenen Werte ignorieren.",

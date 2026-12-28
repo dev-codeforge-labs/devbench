@@ -1,5 +1,6 @@
 import type { Lang } from '../../core/i18n/detect-language';
 import type { ToolDefinition } from '../../core/registry/tool-definition';
+import { detectUnicodeEscapes } from './java-escape.detector';
 async function loadTranslations(lang: Lang): Promise<Record<string, unknown>> {
   switch (lang) {
     case 'en': return (await import('./i18n/en.json')).default;
@@ -12,6 +13,6 @@ async function loadTranslations(lang: Lang): Promise<Record<string, unknown>> {
 }
 export const javaEscape: ToolDefinition = {
   id: 'java-escape', category: 'everyday', icon: 'data_object', keywords: ['java','string','escape','literal','text block','properties','unicode'], sensitive: false, accepts: ['text','properties'], produces: ['text'],
-  detect: (text) => /^(?:\\u[\da-fA-F]{4}){2,}$/.test(text.trim()) ? { toolId: 'java-escape', confidence: 0.8, reasonKey: 'javaEscape.match' } : null,
+  detect: detectUnicodeEscapes,
   loadComponent: () => import('./java-escape.component').then((m) => m.JavaEscape), loadTranslations,
 };

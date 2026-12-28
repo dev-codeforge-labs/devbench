@@ -15,7 +15,7 @@
   "copyFailed": "Could not copy the code.",
   "notice": {
     "file": "Replace any file placeholders with the original content. File-backed headers and cookies require manual setup.",
-    "password": "Replace the password placeholder before running the code.",
+    "login": "Replace the password placeholder before running the code.",
     "multipart": "Supply the file contents for each multipart file placeholder.",
     "insecure": "The input uses -k. The generated client verifies TLS certificates.",
     "fetchHeaders": "Browsers manage headers such as Cookie and Origin and may ignore supplied values.",

@@ -1,0 +1,250 @@
+<app-tool-page [title]="'jvm-flags.title' | transloco" [stacked]="true">
+  <div tool-input>
+    <div class="fields">
+      <label>
+        {{ 'jvm-flags.mode' | transloco }}
+        <select #modeSelect (change)="mode.set(modeSelect.selectedIndex ? 'linter' : 'calculator')">
+          <option [selected]="mode() === 'calculator'">
+            {{ 'jvm-flags.calculator' | transloco }}
+          </option>
+          <option [selected]="mode() === 'linter'">{{ 'jvm-flags.linter' | transloco }}</option>
+        </select>
+      </label>
+      <label>
+        {{ 'jvm-flags.java' | transloco }}
+        <select #javaSelect (change)="setJava(versions[javaSelect.selectedIndex])">
+          @for (version of versions; track version) {
+            <option [selected]="options().java.major === version">{{ version }}</option>
+          }
+        </select>
+      </label>
+      @if (options().java.major === 8) {
+        <label>
+          {{ 'jvm-flags.update' | transloco }}
+          <input
+            #updateInput
+            type="number"
+            min="0"
+            [value]="options().java.update ?? ''"
+            (change)="setJava(8, updateInput.value ? updateInput.valueAsNumber : undefined)"
+          />
+        </label>
+      }
+      @if (mode() === 'calculator') {
+        <label>
+          {{ 'jvm-flags.memory' | transloco }}
+          <input
+            #memoryInput
+            type="number"
+            min="1"
+            [value]="options().memory"
+            (input)="update('memory', memoryInput.valueAsNumber)"
+          />
+        </label>
+        <label>
+          {{ 'jvm-flags.cpus' | transloco }}
+          <input
+            #cpuInput
+            type="number"
+            min="0.1"
+            step="any"
+            [value]="options().cpus"
+            (input)="update('cpus', cpuInput.valueAsNumber)"
+          />
+        </label>
+        <label>
+          {{ 'jvm-flags.threadCount' | transloco }}
+          <input
+            #threadInput
+            type="number"
+            min="1"
+            [value]="options().threads"
+            (input)="update('threads', threadInput.valueAsNumber)"
+          />
+        </label>
+        <label>
+          {{ 'jvm-flags.gc' | transloco }}
+          <select #gcSelect (change)="update('gc', collectors[gcSelect.selectedIndex])">
+            @for (gc of collectors; track gc) {
+              <option [selected]="options().gc === gc">
+                {{ gc === 'auto' ? ('jvm-flags.auto' | transloco) : gc }}
+              </option>
+            }
+          </select>
+        </label>
+        <label>
+          {{ 'jvm-flags.workload' | transloco }}
+          <select
+            #workloadSelect
+            (change)="update('workload', workloads[workloadSelect.selectedIndex])"
+          >
+            @for (workload of workloads; track workload) {
+              <option [selected]="options().workload === workload">
+                {{ 'jvm-flags.workloads.' + workload | transloco }}
+              </option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+    @if (mode() === 'linter') {
+      <form (submit)="$event.preventDefault(); lint()">
+        <label for="jvm-flags-command">{{ 'jvm-flags.command' | transloco }}</label>
+        <textarea
+          id="jvm-flags-command"
+          #command
+          rows="6"
+          [value]="text()"
+          (input)="setText(command.value)"
+          autocapitalize="off"
+          spellcheck="false"
+        ></textarea>
+        <app-file-drop (fileSelected)="openFile($event)" />
+        @if (file(); as selected) {
+          <p class="filename">{{ selected.name }}</p>
+          <button type="button" (click)="setText('')">
+            {{ 'jvm-flags.clearFile' | transloco }}
+          </button>
+        }
+        <button type="submit">{{ 'jvm-flags.lint' | transloco }}</button>
+      </form>
+    }
+  </div>
+
+  <div tool-output>
+    @if (mode() === 'calculator') {
+      @for (warning of sizing().warnings; track warning) {
+        <p role="alert">{{ 'jvm-flags.warning.' + warning | transloco }}</p>
+      }
+      @if (sizing().budget; as budget) {
+        <h3>{{ 'jvm-flags.recommended' | transloco }}</h3>
+        <pre data-testid="jvm-flags-output">{{ flags() }}</pre>
+        <div class="controls">
+          <app-copy-button [value]="flags()" />
+          <app-send-to-menu [value]="flags()" />
+        </div>
+        <dl>
+          @for (row of explained(); track row.text) {
+            <dt>
+              <code>{{ row.text }}</code>
+            </dt>
+            <dd>{{ row.descriptionKey ? (row.descriptionKey | transloco) : '' }}</dd>
+          }
+        </dl>
+        <p>{{ 'jvm-flags.estimate' | transloco }}</p>
+        <div class="table-wrap">
+          <table>
+            <caption>
+              {{
+                'jvm-flags.budget' | transloco
+              }}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'jvm-flags.area' | transloco }}</th>
+                <th scope="col">MiB</th>
+                <th scope="col">{{ 'jvm-flags.share' | transloco }}</th>
+                <th scope="col">{{ 'jvm-flags.purpose' | transloco }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (part of budgetParts; track part) {
+                <tr>
+                  <th scope="row">{{ 'jvm-flags.part.' + part | transloco }}</th>
+                  <td>{{ format(budget[part]) }}</td>
+                  <td>{{ percent(budget[part]) }}</td>
+                  <td>{{ 'jvm-flags.partHelp.' + part | transloco }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    } @else {
+      @if (busy()) {
+        <div class="controls">
+          <progress
+            [value]="progress()"
+            max="1"
+            [attr.aria-label]="'jvm-flags.progress' | transloco"
+          ></progress>
+          <button type="button" (click)="cancel()">{{ 'jvm-flags.cancel' | transloco }}</button>
+        </div>
+      }
+      @if (failed()) {
+        <p role="alert">{{ 'jvm-flags.failed' | transloco }}</p>
+      }
+      @if (result(); as output) {
+        @if (output.unclosedQuote) {
+          <p role="alert">{{ 'jvm-flags.unclosedQuote' | transloco }}</p>
+        }
+        @if (output.rows.length) {
+          <div class="table-wrap">
+            <table>
+              <caption>
+                {{
+                  'jvm-flags.results' | transloco
+                }}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'jvm-flags.option' | transloco }}</th>
+                  <th scope="col">{{ 'jvm-flags.purpose' | transloco }}</th>
+                  <th scope="col">{{ 'jvm-flags.findings' | transloco }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of rows(); track $index) {
+                  <tr>
+                    <th scope="row">
+                      <code>{{ row.text }}</code>
+                    </th>
+                    <td>{{ row.descriptionKey ? (row.descriptionKey | transloco) : '—' }}</td>
+                    <td>
+                      @for (issue of row.issues; track $index) {
+                        <p class="issue">
+                          <app-severity-chip [severity]="severities[issue.kind]" />
+                          {{
+                            issueKey(issue)
+                              | transloco
+                                : {
+                                    version: issue.version,
+                                    update: issue.update,
+                                    other: issue.other,
+                                  }
+                          }}
+                        </p>
+                      } @empty {
+                        {{ 'jvm-flags.noIssues' | transloco }}
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (pageCount() > 1) {
+            <div class="controls">
+              <button type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
+                {{ 'jvm-flags.previous' | transloco }}
+              </button>
+              <span>{{
+                'jvm-flags.page'
+                  | transloco: { page: format(page() + 1), total: format(pageCount()) }
+              }}</span>
+              <button
+                type="button"
+                [disabled]="page() + 1 === pageCount()"
+                (click)="page.set(page() + 1)"
+              >
+                {{ 'jvm-flags.next' | transloco }}
+              </button>
+            </div>
+          }
+        } @else if (!output.unclosedQuote) {
+          <p role="status">{{ 'jvm-flags.empty' | transloco }}</p>
+        }
+      }
+    }
+  </div>
+</app-tool-page>

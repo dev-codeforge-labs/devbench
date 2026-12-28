@@ -1,11 +1,11 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, Injector } from '@angular/core';
 import type { TranslocoLoader } from '@jsverse/transloco';
-import { ToolRegistry } from '../registry/tool-registry.service';
+import { loadToolRegistry } from '../registry/load-tool-registry';
 import { isLanguage } from './detect-language';
 
 @Injectable()
 export class BundledTranslationLoader implements TranslocoLoader {
-  private readonly registry = inject(ToolRegistry);
+  private readonly injector = inject(Injector);
 
   async getTranslation(path: string) {
     if (isLanguage(path)) {
@@ -13,9 +13,9 @@ export class BundledTranslationLoader implements TranslocoLoader {
     }
 
     const [scope, language, extra] = path.split('/');
-    const tool = this.registry.get(scope);
-    if (tool && isLanguage(language) && extra === undefined) {
-      return tool.loadTranslations(language);
+    if (isLanguage(language) && extra === undefined) {
+      const tool = (await loadToolRegistry(this.injector)).get(scope);
+      if (tool) return tool.loadTranslations(language);
     }
     throw new Error(`Unknown translation path: ${path}`);
   }

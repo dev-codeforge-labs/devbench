@@ -1,5 +1,6 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+import { SendToMenu } from '../../core/chaining/send-to-menu.component';
 import { PendingInputService } from '../../core/detection/pending-input.service';
 import { LocaleService } from '../../core/i18n/locale.service';
 import { ToolStateService } from '../../core/state/tool-state.service';
@@ -8,21 +9,27 @@ import { runEngine } from '../../core/worker/run-engine';
 import { WorkerClient } from '../../core/worker/worker-client';
 import { CopyButton } from '../../shared/copy-button/copy-button.component';
 import { FileDrop } from '../../shared/file-drop/file-drop.component';
+import { SeverityChip } from '../../shared/severity-chip/severity-chip.component';
 import { ToolPage } from '../../shared/tool-page/tool-page.component';
 import {
   budgetParts, calculateSizing, collectors, validJavaVersion, workloads, type SizingInput,
 } from './engine/calculator';
-import { lintCommand, type LintResult } from './engine/lint';
+import { lintCommand, type Issue, type LintResult } from './engine/lint';
 import type { LintRequest } from './jvm-flags.worker';
 
 const pageSize = 50;
 type Mode = 'calculator' | 'linter';
 
+const severities: Record<Issue['kind'], 'info' | 'warn' | 'error'> = {
+  duplicate: 'warn', conflict: 'error', unknown: 'warn', invalid: 'error', unavailable: 'error',
+  deprecated: 'warn', obsolete: 'warn', expired: 'error', platform: 'info',
+};
+
 @Component({
   selector: 'app-jvm-flags',
-  imports: [ToolPage, CopyButton, FileDrop, TranslocoPipe],
+  imports: [ToolPage, CopyButton, FileDrop, SendToMenu, SeverityChip, TranslocoPipe],
   providers: [provideTranslocoScope('jvm-flags')],
-  template: '<app-tool-page><section><h1>JVM flags</h1></section></app-tool-page>',
+  templateUrl: './jvm-flags.component.html',
   styleUrl: './jvm-flags.component.css',
 })
 export class JvmFlags {
@@ -36,6 +43,9 @@ export class JvmFlags {
   protected readonly budgetParts = budgetParts;
   protected readonly sizing = computed(() => calculateSizing(this.options()));
   protected readonly flags = computed(() => this.sizing().flags.join(' '));
+  /** The linter's catalogue also explains each recommended flag. */
+  protected readonly explained = computed(() => lintCommand(this.flags(), this.options().java).rows);
+  protected readonly severities = severities;
   protected readonly text = signal('');
   protected readonly file = signal<File | undefined>(undefined);
   protected readonly result = signal<LintResult | undefined>(undefined);
@@ -73,6 +83,16 @@ export class JvmFlags {
 
   protected format(value: number): string {
     return this.formatter().format(value);
+  }
+
+  protected percent(value: number): string {
+    return new Intl.NumberFormat(this.locale.intlLocale(), {
+      style: 'percent', maximumFractionDigits: 1,
+    }).format(value / this.options().memory);
+  }
+
+  protected issueKey({ kind, update }: Issue): string {
+    return `jvm-flags.issue.${kind === 'unavailable' && update ? 'unavailableUpdate' : kind}`;
   }
 
   protected update<K extends keyof SizingInput>(key: K, value: SizingInput[K]): void {

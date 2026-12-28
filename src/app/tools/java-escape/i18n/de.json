@@ -13,6 +13,6 @@
   "input": "Eingabe",
   "output": "Ausgabe",
   "swap": "Richtung wechseln",
-  "invalid": "Ung?ltige Java-Eingabe",
+  "invalid": "Ungültige Java-Eingabe",
   "match": "Sieht wie Java-Unicode-Escapes aus"
 }
