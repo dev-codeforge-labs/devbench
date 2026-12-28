@@ -418,3 +418,9 @@ Append-only. Each entry records the date, context, decision, the alternatives co
 - **Verification:** Direct Vitest passed all ten Spring engine tests, including the complete JDK properties reference. The application Angular compiler, lint and the six-language translation audit passed. Playwright discovered both Spring browser cases.
 - **Blocker:** The focused and full Angular test commands and production build failed to launch esbuild with `spawn EPERM`. Playwright reported port 4300 in use and failed to spawn its server on an alternate port. Automatic approval review rejected host execution with "approval request failed." P4.S4 remains blocked pending the full unit suite, build and Spring browser checks.
 - **Affects:** P4.S4.
+
+### #64 ? P4.S6 verification on resume
+- **Date:** 2026-12-28 ? **Who:** agent (OpenAI/GPT-6)
+- **Verification:** All 27 Jakarta unit tests passed in direct Vitest, including coverage of the 17 protected packages. Angular template compilation, spec TypeScript checks, lint and the six-language translation audit passed. Playwright discovered the Jakarta scenario in Chromium and Firefox.
+- **Blocker:** The full Angular unit suite and production build failed to launch esbuild with `spawn EPERM`. Automatic approval review rejected host execution with "approval request failed." Playwright found port 4300 occupied and could not spawn the server on an alternate port. P4.S6 is blocked pending host verification of the full unit suite, build and Jakarta browser tests.
+- **Affects:** P4.S6.
